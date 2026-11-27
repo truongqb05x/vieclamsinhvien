@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về chúng tôi - PartTime Hue | Kết nối việc làm - Lan tỏa cơ hội</title>
+    <!-- Google Fonts: Be Vietnam Pro & Dancing Script / Caveat for cursive slogan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        cursive: ['"Caveat"', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1256bb',
+                        primaryHover: '#0e4ca7',
+                        navyHeader: '#1256bb',
+                        bgSlate: '#edf3f8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #edf3f8;
+            color: #334155;
+            -webkit-font-smoothing: antialiased;
+        }
+        .curved-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .curved-underline::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 6px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q50,0 100,8' stroke='%230f52ba' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom;
+            background-size: 100% 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#edf3f8]">
+
+    <!-- Khởi tạo màn hình Loading giả lập ngay khi bắt đầu nạp trang -->
+    <script src="../static/js/utils/loading_screen.js"></script>
+    <script src="../static/js/app.js"></script>
+
+    <!-- Top Navigation Header -->
+    <header class="bg-[#eaf2fc] border-b-[1.5px] border-[#9ec5f7] sticky top-0 z-40">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+            
+            <!-- Left: Logo & Slogan + Nav links -->
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
+                    <!-- Briefcase Logo Icon -->
+                    <div class="flex-shrink-0">
+                        <svg width="40" height="34" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-8 sm:w-10 sm:h-9">
+                            <!-- Top Handle -->
+                            <path d="M15 10V5.5C15 4.12 16.12 3 17.5 3H24.5C25.88 3 27 4.12 27 5.5V10" stroke="#0f52ba" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Bag Body -->
+                            <rect x="1" y="9.5" width="40" height="24" rx="4.5" fill="#0f52ba"/>
+                            <!-- Horizontal Line Cut -->
+                            <line x1="1" y1="21.5" x2="41" y2="21.5" stroke="#0b3e8c" stroke-width="1.2"/>
+                            <!-- White Center Clasp / Button -->
+                            <circle cx="21" cy="21.5" r="3" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-[19px] sm:text-[21px] font-bold text-[#0f52ba] leading-none tracking-tight">
+                            PartTime Hue
+                        </div>
+                        <div class="text-[10.5px] sm:text-[11.5px] text-[#334155] font-normal mt-0.5 sm:mt-1">
+                            Kết nối việc làm - Lan tỏa cơ hội
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Vertical divider -->
+                <div class="hidden lg:block h-7 w-[1.5px] bg-[#cbdff8] mx-5"></div>
+
+                <!-- Navigation menu (desktop) -->
+                <nav class="hidden lg:flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-house text-[#0f52ba] text-xs"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    <a href="groups.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-users text-[#0f52ba] text-xs"></i>
+                        <span>Nhóm Facebook</span>
+                    </a>
+                    <!-- Về chúng tôi (Active pill matching screenshot) -->
+                    <a href="about.html" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
+                        <i class="fa-solid fa-circle-info text-xs"></i>
+                        <span>Về chúng tôi</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Right: Search Bar (Desktop) & Hamburger Button (Mobile) -->
+            <div class="flex items-center gap-2.5">
+                <!-- Desktop Search Bar -->
+                <div class="hidden lg:block w-[320px] md:max-w-[360px]">
+                    <form id="desktop-search-form" action="index.html" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                        <input 
+                            id="desktop-search-input"
+                            name="q"
+                            type="text" 
+                            placeholder="Tìm kiếm công việc..." 
+                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
+                        >
+                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Dấu 3 gạch (Mobile Hamburger Menu Button) -->
+                <button id="menu-btn" type="button" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 bg-[#0f52ba] text-white rounded-lg flex items-center justify-center hover:bg-[#0c4399] active:scale-95 transition shadow-xs focus:outline-none" title="Mở danh mục & tiện ích">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- ================= LEFT COLUMN (Chiếm khoảng 70-75%) ================= -->
+            <div class="lg:col-span-8 space-y-4 sm:space-y-5">
+                
+                <!-- 1. BANNER HERO: PartTime Hue - Về chúng tôi (Kèm ảnh Ngọ Môn Huế) -->
+                <div class="bg-gradient-to-r from-[#d9ebff] via-[#e6f1fc] to-[#f4f8fe] rounded-2xl border border-[#cbe1f9] p-6 sm:p-8 relative overflow-hidden shadow-xs min-h-[160px] sm:min-h-[190px] flex items-center">
+                    
+                    <!-- Left Text content -->
+                    <div class="relative z-10 max-w-[58%] sm:max-w-[62%]">
+                        <div class="text-[15px] sm:text-[17px] font-bold text-[#0f52ba] tracking-tight">
+                            PartTime Hue
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#0d2a57] leading-tight my-1 sm:my-2 tracking-tight">
+                            Về chúng tôi
+                        </h1>
+                        <div class="text-[13.5px] sm:text-[15.5px] italic text-[#1e3a66] font-medium mt-1">
+                            <span class="curved-underline">Kết nối việc làm - Lan tỏa cơ hội</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Image: Ngọ Môn Huế với hiệu ứng lồng nền mềm mại -->
+                    <div class="absolute right-0 top-0 bottom-0 w-[45%] sm:w-[48%] overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&h=450&fit=crop" 
+                            alt="Kinh thành Huế - Ngọ Môn" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <!-- Gradient fade over image on the left -->
+                        <div class="absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-[#e6f1fc] via-[#e6f1fc]/80 to-transparent"></div>
+                    </div>
+
+                </div>
+
+                <!-- 2. CARD: Giới thiệu về PartTime Hue (Kèm hình minh họa 2 sinh viên) -->
+                <div class="bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-7 shadow-xs">
+                    
+                    <!-- Header Tab Pill -->
+                    <div class="inline-flex items-center gap-2 bg-[#1256bb] text-white px-4 py-2 rounded-lg text-[13px] sm:text-[14px] font-bold shadow-2xs mb-4">
+                        <i class="fa-solid fa-bullhorn text-xs"></i>
+                        <span>Giới thiệu về PartTime Hue</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                        
+                        <!-- Text description -->
+                        <div class="space-y-3.5 text-[13px] sm:text-[13.5px] text-[#475569] leading-relaxed flex-1">
+                            <p>
+                                PartTime Hue là nền tảng kết nối việc làm part-time dành riêng cho cộng đồng sinh viên và người trẻ tại Huế. Chúng tôi mong muốn tạo ra một không gian an toàn, tiện lợi và hiệu quả để các bạn dễ dàng tìm kiếm công việc phù hợp, đồng thời giúp nhà tuyển dụng tiếp cận nguồn nhân lực trẻ năng động, đầy nhiệt huyết.
+                            </p>
+                            <p>
+                                Với sứ mệnh <strong class="text-[#1e293b]">“Kết nối việc làm – Lan tỏa cơ hội”</strong>, PartTime Hue luôn nỗ lực mang đến những thông tin việc làm chất lượng, minh bạch và hoàn toàn miễn phí.
+                            </p>
+                        </div>
+
+                        <!-- Illustration: Hai bạn sinh viên (Vẽ minh họa phong cách chibi/anime trẻ trung) -->
+                        <div class="w-56 sm:w-64 flex-shrink-0 flex items-center justify-center relative">
+                            <svg viewBox="0 0 240 200" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sparkles decorative -->
+                                <path d="M40 80L44 86L50 90L44 94L40 100L36 94L30 90L36 86Z" fill="#3b82f6" opacity="0.6"/>
+                                <path d="M195 70L198 75L203 78L198 81L195 86L192 81L187 78L192 75Z" fill="#3b82f6" opacity="0.6"/>
+                                <path d="M48 65L50 69L54 71L50 73L48 77L46 73L42 71L46 69Z" fill="#60a5fa" opacity="0.5"/>
+
+                                <!-- Boy (left) -->
+                                <g id="student-boy">
+                                    <!-- Backpack strap -->
+                                    <path d="M68 135 C65 155 72 175 75 190" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+                                    <!-- Body / Hoodie -->
+                                    <path d="M82 135 C70 145 60 165 58 200 L125 200 C123 165 115 145 105 135 Z" fill="#2563eb"/>
+                                    <!-- Hoodie detail -->
+                                    <path d="M88 135 L93 160 L98 135" stroke="#1d4ed8" stroke-width="2"/>
+                                    <!-- Neck -->
+                                    <rect x="88" y="122" width="16" height="18" rx="4" fill="#fed7aa"/>
+                                    <!-- Boy Head -->
+                                    <ellipse cx="96" cy="98" rx="26" ry="28" fill="#fed7aa"/>
+                                    <!-- Boy Hair -->
+                                    <path d="M68 95 C66 75 80 62 98 62 C116 62 126 75 124 95 C120 86 115 82 108 82 C100 82 98 86 92 84 C85 82 76 86 68 95 Z" fill="#1e293b"/>
+                                    <path d="M68 95 C66 102 70 110 72 114 L75 98 Z" fill="#1e293b"/>
+                                    <!-- Boy Eyes (smiling lines) -->
+                                    <path d="M85 97 Q90 94 95 97" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                    <path d="M103 97 Q108 94 113 97" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                    <!-- Boy Smile -->
+                                    <path d="M95 108 Q99 114 105 108" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                                    <!-- Blush -->
+                                    <ellipse cx="82" cy="103" rx="4" ry="2.5" fill="#fca5a5" opacity="0.6"/>
+                                    <ellipse cx="116" cy="103" rx="4" ry="2.5" fill="#fca5a5" opacity="0.6"/>
+                                </g>
+
+                                <!-- Girl (right) -->
+                                <g id="student-girl">
+                                    <!-- Girl Body / White Shirt -->
+                                    <path d="M128 140 C118 150 112 170 110 200 L175 200 C173 170 167 150 157 140 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <!-- Girl Neck -->
+                                    <rect x="137" y="125" width="14" height="18" rx="4" fill="#fed7aa"/>
+                                    <!-- Girl Long Hair (back) -->
+                                    <path d="M120 95 C116 125 118 165 125 180 L168 180 C175 165 178 125 174 95 Z" fill="#1e293b"/>
+                                    <!-- Girl Head -->
+                                    <ellipse cx="144" cy="102" rx="24" ry="26" fill="#fed7aa"/>
+                                    <!-- Girl Bangs / Hair Front -->
+                                    <path d="M120 98 C120 78 132 68 146 68 C160 68 168 78 168 98 C164 88 158 84 150 84 C142 84 138 88 132 85 C126 84 122 90 120 98 Z" fill="#1e293b"/>
+                                    <!-- Girl Eyes (sparkling anime style) -->
+                                    <ellipse cx="136" cy="101" rx="2.8" ry="3.5" fill="#1e293b"/>
+                                    <circle cx="137" cy="100" r="1.2" fill="#ffffff"/>
+                                    <ellipse cx="152" cy="101" rx="2.8" ry="3.5" fill="#1e293b"/>
+                                    <circle cx="153" cy="100" r="1.2" fill="#ffffff"/>
+                                    <!-- Eyebrows -->
+                                    <path d="M133 94 Q137 91 140 94" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                                    <path d="M148 94 Q152 91 156 94" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                                    <!-- Girl Smile -->
+                                    <path d="M141 110 Q145 116 150 110" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                    <!-- Girl Blush -->
+                                    <ellipse cx="130" cy="106" rx="4" ry="2.5" fill="#fca5a5" opacity="0.7"/>
+                                    <ellipse cx="158" cy="106" rx="4" ry="2.5" fill="#fca5a5" opacity="0.7"/>
+                                    <!-- Girl Holding Blue Notebook/Folder -->
+                                    <path d="M132 155 L165 145 L172 195 L138 200 Z" fill="#0284c7" stroke="#0369a1" stroke-width="1.5" rx="3"/>
+                                    <line x1="138" y1="158" x2="168" y2="149" stroke="#bae6fd" stroke-width="2"/>
+                                    <!-- Hands holding book -->
+                                    <ellipse cx="138" cy="175" rx="6" ry="4" fill="#fed7aa" transform="rotate(-10 138 175)"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 3. CARD: Tại sao chọn PartTime Hue? -->
+                <div class="bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 shadow-xs">
+                    
+                    <!-- Header Tab Pill -->
+                    <div class="inline-flex items-center gap-2 bg-[#1256bb] text-white px-4 py-2 rounded-lg text-[13px] sm:text-[14px] font-bold shadow-2xs mb-5">
+                        <i class="fa-solid fa-star text-xs text-amber-300"></i>
+                        <span>Tại sao chọn PartTime Hue?</span>
+                    </div>
+
+                    <!-- 4 Columns Grid với Divider dọc -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                        
+                        <!-- Col 1: Cập nhật nhanh chóng -->
+                        <div class="p-3 sm:p-4 text-center space-y-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center mx-auto text-lg">
+                                <i class="fa-solid fa-bolt text-[#1256bb]"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[14px] text-[#1e293b]">Cập nhật</div>
+                                <div class="text-[12.5px] text-[#64748b]">nhanh chóng</div>
+                            </div>
+                        </div>
+
+                        <!-- Col 2: An toàn & Đáng tin cậy -->
+                        <div class="p-3 sm:p-4 text-center space-y-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center mx-auto text-lg">
+                                <i class="fa-solid fa-shield-halved text-[#1256bb]"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[14px] text-[#1e293b]">An toàn</div>
+                                <div class="text-[12.5px] text-[#64748b]">và đáng tin cậy</div>
+                            </div>
+                        </div>
+
+                        <!-- Col 3: Cộng đồng năng động -->
+                        <div class="p-3 sm:p-4 text-center space-y-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center mx-auto text-lg">
+                                <i class="fa-solid fa-users text-[#1256bb]"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[14px] text-[#1e293b]">Cộng đồng</div>
+                                <div class="text-[12.5px] text-[#64748b]">năng động</div>
+                            </div>
+                        </div>
+
+                        <!-- Col 4: Hoàn toàn miễn phí -->
+                        <div class="p-3 sm:p-4 text-center space-y-2">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center mx-auto text-lg">
+                                <i class="fa-solid fa-heart text-[#1256bb]"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-[14px] text-[#1e293b]">Hoàn toàn</div>
+                                <div class="text-[12.5px] text-[#64748b]">miễn phí</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 4. BOTTOM 2 CARDS: Sứ mệnh & Tầm nhìn -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Box Sứ mệnh -->
+                    <div class="bg-gradient-to-br from-[#f0f6fe] to-[#e6f0fd] rounded-2xl border border-[#d2e4f9] p-5 sm:p-6 shadow-xs relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+                        <div>
+                            <div class="flex items-center gap-2 text-[#0f52ba] font-bold text-[15px] mb-2">
+                                <i class="fa-solid fa-bullseye text-base"></i>
+                                <span>Sứ mệnh</span>
+                            </div>
+                            <p class="text-[12.5px] sm:text-[13px] text-[#475569] leading-relaxed max-w-[70%]">
+                                Mang đến cơ hội việc làm tốt nhất cho sinh viên và người trẻ, góp phần xây dựng cộng đồng năng động, phát triển tại Huế.
+                            </p>
+                        </div>
+                        <!-- Decorative Target Graphic -->
+                        <div class="absolute right-3 bottom-3 opacity-30 pointer-events-none text-[#0f52ba]">
+                            <svg width="84" height="84" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7">
+                                <circle cx="50" cy="50" r="42" />
+                                <circle cx="50" cy="50" r="28" />
+                                <circle cx="50" cy="50" r="14" fill="currentColor" />
+                                <path d="M70 30 L95 5" stroke-width="8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Box Tầm nhìn -->
+                    <div class="bg-gradient-to-br from-[#f0f6fe] to-[#e6f0fd] rounded-2xl border border-[#d2e4f9] p-5 sm:p-6 shadow-xs relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+                        <div>
+                            <div class="flex items-center gap-2 text-[#0f52ba] font-bold text-[15px] mb-2">
+                                <i class="fa-solid fa-gem text-base"></i>
+                                <span>Tầm nhìn</span>
+                            </div>
+                            <p class="text-[12.5px] sm:text-[13px] text-[#475569] leading-relaxed max-w-[70%]">
+                                Trở thành nền tảng việc làm part-time hàng đầu cho sinh viên tại Huế và khu vực miền Trung.
+                            </p>
+                        </div>
+                        <!-- Decorative Growth Chart Graphic -->
+                        <div class="absolute right-3 bottom-3 opacity-30 pointer-events-none text-[#0f52ba]">
+                            <svg width="84" height="84" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M10 85 L90 85 L90 92 L10 92 Z" />
+                                <rect x="20" y="55" width="12" height="30" rx="2"/>
+                                <rect x="40" y="40" width="12" height="45" rx="2"/>
+                                <rect x="60" y="25" width="12" height="60" rx="2"/>
+                                <rect x="80" y="10" width="12" height="75" rx="2"/>
+                                <path d="M15 50 L42 35 L62 20 L88 5" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= RIGHT COLUMN (Chiếm khoảng 25-30%) ================= -->
+            <div class="lg:col-span-4 space-y-4 sm:space-y-5">
+                
+                <!-- 1. CARD: Thông tin chung -->
+                <div class="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden shadow-xs">
+                    
+                    <!-- Blue Header -->
+                    <div class="bg-[#1256bb] text-white px-4 py-3 flex items-center gap-2.5 font-bold text-[14px]">
+                        <i class="fa-solid fa-users text-sm"></i>
+                        <span>Thông tin chung</span>
+                    </div>
+
+                    <!-- Body List items -->
+                    <div class="p-4 sm:p-5 space-y-3.5 text-[12.5px] text-[#334155]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="font-medium">Đại học Huế, Thành phố Huế</span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <a href="mailto:contact@parttimehue.vn" class="font-medium text-[#1e293b] hover:text-[#1256bb] transition">
+                                contact@parttimehue.vn
+                            </a>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <a href="https://parttimehue.vn" class="font-medium text-[#1e293b] hover:text-[#1256bb] transition">
+                                www.parttimehue.vn
+                            </a>
+                        </div>
+
+                        <!-- Divider & Theo dõi chúng tôi -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <div class="text-[13px] font-bold text-[#1e293b] mb-3">
+                                Theo dõi chúng tôi
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <!-- Facebook Icon Button -->
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-[#1877f2] hover:bg-[#166fe5] text-white flex items-center justify-center transition shadow-xs" title="Facebook">
+                                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                                </a>
+                                <!-- Youtube Icon Button -->
+                                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-[#ef4444] hover:bg-[#dc2626] text-white flex items-center justify-center transition shadow-xs" title="YouTube">
+                                    <i class="fa-brands fa-youtube text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 2. CARD: Mascot Banner (Cùng PartTime Hue khám phá thêm nhiều cơ hội việc làm hấp dẫn nhé!) -->
+                <div class="bg-gradient-to-b from-[#e3effd] via-[#e8f2fe] to-[#d6e7fc] rounded-2xl border border-[#c2ddfb] p-5 sm:p-6 text-center shadow-xs relative overflow-hidden">
+                    
+                    <!-- Cursive calligraphic message matching image -->
+                    <div class="font-cursive text-2xl sm:text-[27px] font-bold text-[#0c4399] leading-tight select-none px-2 mb-2">
+                        Cùng PartTime Hue<br>
+                        khám phá thêm nhiều<br>
+                        cơ hội việc làm hấp dẫn nhé! <span class="text-[#0c4399] font-sans text-xl">♡</span>
+                    </div>
+
+                    <!-- Mascot Illustration (Chibi character wearing 'H' cap holding heart in front of Hue Pagoda) -->
+                    <div class="w-48 sm:w-56 mx-auto mt-2 relative">
+                        <svg viewBox="0 0 200 190" class="w-full h-auto drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Hue Pagoda Silhouette -->
+                            <g opacity="0.3" fill="#60a5fa">
+                                <!-- Pagoda tiers -->
+                                <path d="M10 170 L10 185 L50 185 L50 170 Z"/>
+                                <path d="M5 165 L55 165 L48 150 L12 150 Z"/>
+                                <path d="M15 150 L15 138 L45 138 L45 150 Z"/>
+                                <path d="M10 138 L50 138 L44 125 L16 125 Z"/>
+                                <path d="M18 125 L18 115 L42 115 L42 125 Z"/>
+                                <path d="M14 115 L46 115 L40 102 L20 102 Z"/>
+                                <path d="M28 102 L28 85 L32 85 L32 102 Z"/>
+                            </g>
+
+                            <!-- Mascot Bear/Cat Face with Cap -->
+                            <g id="mascot-character">
+                                <!-- Ears -->
+                                <path d="M55 70 C45 45 68 40 75 58 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                                <path d="M145 70 C155 45 132 40 125 58 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+
+                                <!-- Cap (Blue with 'H' logo) -->
+                                <path d="M56 70 C56 35 144 35 144 70 Z" fill="#1d4ed8" stroke="#1e293b" stroke-width="3.5"/>
+                                <!-- Cap Visor / Brim -->
+                                <path d="M48 68 C48 60 152 60 152 68 C152 76 48 76 48 68 Z" fill="#1e40af" stroke="#1e293b" stroke-width="3.5"/>
+                                <!-- Letter 'H' on Cap -->
+                                <text x="100" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="20" fill="#ffffff" text-anchor="middle">H</text>
+
+                                <!-- Round White Head -->
+                                <ellipse cx="100" cy="108" rx="48" ry="42" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+
+                                <!-- Cute Eyes -->
+                                <ellipse cx="82" cy="106" rx="4" ry="5.5" fill="#1e293b"/>
+                                <circle cx="83.5" cy="104.5" r="1.5" fill="#ffffff"/>
+                                <ellipse cx="118" cy="106" rx="4" ry="5.5" fill="#1e293b"/>
+                                <circle cx="119.5" cy="104.5" r="1.5" fill="#ffffff"/>
+
+                                <!-- Pink Cheeks / Blush -->
+                                <ellipse cx="73" cy="116" rx="6" ry="3.5" fill="#fca5a5" opacity="0.8"/>
+                                <ellipse cx="127" cy="116" rx="6" ry="3.5" fill="#fca5a5" opacity="0.8"/>
+
+                                <!-- Tiny Nose & Mouth -->
+                                <circle cx="100" cy="112" r="2.5" fill="#1e293b"/>
+                                <path d="M96 116 Q100 120 104 116" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+                                <!-- Paws Holding Heart -->
+                                <g id="mascot-heart-hands">
+                                    <!-- Blue Heart Card/Icon -->
+                                    <path d="M100 138 C100 138 72 120 72 142 C72 155 100 178 100 178 C100 178 128 155 128 142 C128 120 100 138 100 138 Z" fill="#1e40af" stroke="#1e293b" stroke-width="3"/>
+                                    <!-- White Heart Inlay -->
+                                    <path d="M100 144 C100 144 85 132 85 146 C85 154 100 168 100 168 C100 168 115 154 115 146 C115 132 100 144 100 144 Z" fill="#ffffff"/>
+
+                                    <!-- White Paws holding heart -->
+                                    <ellipse cx="76" cy="148" rx="8" ry="6" fill="#ffffff" stroke="#1e293b" stroke-width="3" transform="rotate(-15 76 148)"/>
+                                    <ellipse cx="124" cy="148" rx="8" ry="6" fill="#ffffff" stroke="#1e293b" stroke-width="3" transform="rotate(15 124 148)"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================= FOOTER ĐỒNG BỘ 100% ================= -->
+    <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
+            <div>
+                © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. Copyright.
+            </div>
+            <!-- Các mục liên kết nhanh -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
+                <a href="index.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-house text-[#1256bb] text-xs"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="groups.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-brands fa-facebook text-[#1256bb] text-xs"></i>
+                    <span>Nhóm Facebook</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="about.html" class="text-[#0f52ba] font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
+                    <span>Về chúng tôi</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="#lien-he" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-envelope text-[#1256bb] text-xs"></i>
+                    <span>Liên hệ</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MOBILE DRAWER MENU ================= -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-black/40 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-[85%] max-w-[340px] bg-[#edf3f8] z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+        
+        <!-- Header Drawer -->
+        <div class="p-3.5 bg-[#eaf2fc] border-b border-[#9ec5f7] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-[#0f52ba] text-base"></i>
+                <span class="font-bold text-[15px] text-[#0f52ba]">Về chúng tôi</span>
+            </div>
+            <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#64748b] hover:text-black shadow-xs transition" title="Đóng">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Nội dung cuộn bên trong Drawer -->
+        <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
+            <!-- Tìm kiếm việc làm trên mobile -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
+                <form id="mobile-search-form" action="index.html" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                    <input 
+                        id="mobile-search-input"
+                        name="q"
+                        type="text" 
+                        placeholder="Tìm kiếm công việc..." 
+                        class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
+                    >
+                    <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Điều hướng nhanh -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
+                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="groups.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-users text-[#0f52ba] text-sm"></i>
+                    <span>Nhóm FB</span>
+                </a>
+                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-2 text-[#0f52ba] font-bold">
+                    <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
+                    <span>Về chúng tôi</span>
+                </a>
+            </div>
+
+            <!-- Box Thông tin ngắn gọn -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-3 space-y-2 text-[12px] text-[#334155]">
+                <div class="font-bold text-[#0f52ba]">PartTime Hue</div>
+                <p class="text-[#64748b]">Nền tảng kết nối việc làm part-time phi lợi nhuận cho sinh viên tại Huế.</p>
+                <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-[#1256bb]"></i>
+                    <span>Đại học Huế, TP Huế</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script Drawer Menu di động -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuBtn = document.getElementById('menu-btn');
+            const closeDrawerBtn = document.getElementById('close-drawer-btn');
+            const drawer = document.getElementById('mobile-drawer');
+            const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+            function openDrawer() {
+                if (!drawer || !drawerBackdrop) return;
+                drawer.classList.remove('translate-x-full');
+                drawer.classList.add('translate-x-0');
+                drawerBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+                drawerBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDrawer() {
+                if (!drawer || !drawerBackdrop) return;
+                drawer.classList.remove('translate-x-0');
+                drawer.classList.add('translate-x-full');
+                drawerBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+                drawerBackdrop.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+            }
+
+            if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+            if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+            if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+        });
+    </script>
+</body>
+</html>

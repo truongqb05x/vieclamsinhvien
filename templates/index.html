@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PartTime Hue - Kết nối việc làm - Lan tỏa cơ hội</title>
+    <!-- Google Fonts: Inter / Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1256bb',
+                        primaryHover: '#0e4ca7',
+                        navyHeader: '#1256bb',
+                        cardHeaderBg: '#1256bb',
+                        bgSlate: '#edf3f8',
+                        tagGreen: '#dff6e7',
+                        tagGreenText: '#15803d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #edf3f8;
+            color: #334155;
+            -webkit-font-smoothing: antialiased;
+        }
+        .job-item {
+            transition: background-color 0.15s ease;
+        }
+        .job-item:hover {
+            background-color: #f8fafc;
+        }
+        .badge-count {
+            background-color: #f1f5f9;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            min-width: 32px;
+            text-align: center;
+        }
+        .salary-badge {
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Khởi tạo màn hình Loading giả lập ngay khi bắt đầu nạp trang -->
+    <script src="../static/js/utils/loading_screen.js"></script>
+    <script src="../static/js/app.js"></script>
+
+    <!-- Top Navigation Header -->
+    <header class="bg-[#eaf2fc] border-b-[1.5px] border-[#9ec5f7] sticky top-0 z-40">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+            
+            <!-- Left: Logo & Slogan + Nav links -->
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
+                    <!-- Briefcase Logo Icon (Solid Blue with White Center Clasp) -->
+                    <div class="flex-shrink-0">
+                        <svg width="40" height="34" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-8 sm:w-10 sm:h-9">
+                            <!-- Top Handle -->
+                            <path d="M15 10V5.5C15 4.12 16.12 3 17.5 3H24.5C25.88 3 27 4.12 27 5.5V10" stroke="#0f52ba" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Bag Body -->
+                            <rect x="1" y="9.5" width="40" height="24" rx="4.5" fill="#0f52ba"/>
+                            <!-- Horizontal Line Cut -->
+                            <line x1="1" y1="21.5" x2="41" y2="21.5" stroke="#0b3e8c" stroke-width="1.2"/>
+                            <!-- White Center Clasp / Button -->
+                            <circle cx="21" cy="21.5" r="3" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-[19px] sm:text-[21px] font-bold text-[#0f52ba] leading-none tracking-tight">
+                            PartTime Hue
+                        </div>
+                        <div class="text-[10.5px] sm:text-[11.5px] text-[#334155] font-normal mt-0.5 sm:mt-1">
+                            Kết nối việc làm - Lan tỏa cơ hội
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Vertical divider -->
+                <div class="hidden lg:block h-7 w-[1.5px] bg-[#cbdff8] mx-5"></div>
+
+                <!-- Navigation menu (desktop) -->
+                <nav class="hidden lg:flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
+                        <i class="fa-solid fa-house text-xs"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    <a href="groups.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-users text-[#0f52ba] text-[13px]"></i>
+                        <span>Nhóm Facebook</span>
+                    </a>
+                    <a href="about.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
+                        <span>Về chúng tôi</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Right: Search Bar (Desktop) & Hamburger Button (Mobile) -->
+            <div class="flex items-center gap-2.5">
+                <!-- Desktop Search Bar -->
+                <div class="hidden lg:block w-[320px] md:max-w-[360px]">
+                    <form id="desktop-search-form" action="index.html" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                        <input 
+                            id="desktop-search-input"
+                            name="q"
+                            type="text" 
+                            placeholder="Tìm kiếm công việc..." 
+                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
+                        >
+                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Dấu 3 gạch (Mobile Hamburger Menu Button) -->
+                <button id="menu-btn" type="button" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 bg-[#0f52ba] text-white rounded-lg flex items-center justify-center hover:bg-[#0c4399] active:scale-95 transition shadow-xs focus:outline-none" title="Mở danh mục & tiện ích">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-3.5 sm:py-4">
+        <div class="grid grid-cols-1 lg:grid-cols-[235px_1fr_235px] xl:grid-cols-[245px_1fr_245px] gap-4 items-start">
+            
+            <!-- ================= LEFT COLUMN (Desktop only) ================= -->
+            <aside class="hidden lg:block w-full space-y-4">
+                
+                <!-- Box 1: Danh mục -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                        <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
+                            <i class="fa-solid fa-bars-staggered text-sm"></i>
+                            <span>Danh mục</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                    </div>
+                    <div class="accordion-content divide-y divide-[#f8fafc]">
+                        <!-- Tất cả việc làm -->
+                        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-briefcase text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Tất cả việc làm</span>
+                            </div>
+                            <span class="badge-count">12k</span>
+                        </a>
+
+                        <!-- Part-time -->
+                        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-brands fa-facebook-f text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Part-time</span>
+                            </div>
+                            <span class="badge-count">732</span>
+                        </a>
+
+                        <!-- Full-time (thực tập) -->
+                        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-graduation-cap text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Full-time (thực tập)</span>
+                            </div>
+                            <span class="badge-count">284</span>
+                        </a>
+
+                        <!-- Gia sư - Trợ giảng -->
+                        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-chalkboard-user text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Gia sư - Trợ giảng</span>
+                            </div>
+                            <span class="badge-count">176</span>
+                        </a>
+
+                        <!-- Bán hàng - CSKH -->
+                        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-basket-shopping text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Bán hàng - CSKH</span>
+                            </div>
+                            <span class="badge-count">124</span>
+                        </a>
+
+                        <!-- Khác -->
+                        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-life-ring text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Khác</span>
+                            </div>
+                            <span class="badge-count">92</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Box 2: Bộ lọc tìm kiếm (thay thế vào vị trí cũ) -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                        <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
+                            <i class="fa-solid fa-filter text-sm"></i>
+                            <span>Bộ lọc tìm kiếm</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                    </div>
+                    <div class="accordion-content p-3.5 space-y-3.5">
+                        <!-- Khu vực -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-[#1256bb]"></i>
+                                <span>Khu vực tại Huế</span>
+                            </label>
+                            <select class="w-full text-[12.5px] bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb] transition">
+                                <option value="">Tất cả khu vực</option>
+                                <option value="bo-nam">Bờ Nam (Phú Nhuận, An Cựu...)</option>
+                                <option value="bo-bac">Bờ Bắc (Thuận Thành, Tây Lộc...)</option>
+                                <option value="truong-bia">Làng Đại học (Trường Bia, An Tây)</option>
+                                <option value="pho-tay">Phố Tây (Chu Văn An, Võ Thị Sáu)</option>
+                                <option value="huong-thuy">Thị xã Hương Thủy</option>
+                                <option value="huong-tra">Thị xã Hương Trà</option>
+                            </select>
+                        </div>
+
+                        <!-- Hình thức làm việc -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock text-[#1256bb]"></i>
+                                <span>Hình thức làm việc</span>
+                            </label>
+                            <div class="space-y-1.5 text-[12px]">
+                                <label class="flex items-center gap-2 cursor-pointer text-[#334155] hover:text-[#1256bb]">
+                                    <input type="checkbox" class="rounded border-slate-300 text-[#1256bb] focus:ring-[#1256bb] w-3.5 h-3.5" checked>
+                                    <span>Part-time theo ca (4h/ca)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer text-[#334155] hover:text-[#1256bb]">
+                                    <input type="checkbox" class="rounded border-slate-300 text-[#1256bb] focus:ring-[#1256bb] w-3.5 h-3.5">
+                                    <span>Làm việc tại nhà (Online)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer text-[#334155] hover:text-[#1256bb]">
+                                    <input type="checkbox" class="rounded border-slate-300 text-[#1256bb] focus:ring-[#1256bb] w-3.5 h-3.5">
+                                    <span>Việc theo ngày / Cuối tuần</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Mức lương -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-coins text-[#1256bb]"></i>
+                                <span>Mức lương</span>
+                            </label>
+                            <select class="w-full text-[12.5px] bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb] transition">
+                                <option value="">Tất cả mức lương</option>
+                                <option value="15-20">15.000đ - 20.000đ / giờ</option>
+                                <option value="20-30">20.000đ - 30.000đ / giờ</option>
+                                <option value="tren-30">Trên 30.000đ / giờ</option>
+                                <option value="thang-3-5">Theo tháng (3 - 5 triệu)</option>
+                                <option value="thoa-thuan">Thỏa thuận</option>
+                            </select>
+                        </div>
+
+                        <!-- Nút Lọc & Đặt lại -->
+                        <div class="pt-1.5 flex items-center gap-2">
+                            <button type="button" class="flex-1 bg-[#1256bb] hover:bg-[#0e4da8] active:scale-98 text-white font-semibold text-[12.5px] py-2 px-3 rounded-md transition shadow-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                                <span>Áp dụng lọc</span>
+                            </button>
+                            <button type="button" class="px-2.5 py-2 text-[12px] text-[#64748b] hover:text-[#1256bb] hover:bg-[#f1f5f9] rounded-md transition font-medium" title="Đặt lại bộ lọc">
+                                <span>Đặt lại</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ================= CENTER COLUMN ================= -->
+            <section class="w-full min-w-0 space-y-3">
+                
+                <!-- Notice Banner -->
+                <div class="bg-[#e4effb] border border-[#bfd8f5] rounded-lg p-3 sm:p-3.5 flex items-center gap-3 shadow-xs">
+                    <div class="flex items-start gap-2.5 sm:gap-3">
+                        <div class="text-[#1256bb] text-xl sm:text-2xl mt-0.5 flex-shrink-0">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-[13.5px] sm:text-[14px] font-bold text-[#1e293b] leading-tight">
+                                Kho việc làm Part-time cho sinh viên tại Huế
+                            </h1>
+                            <p class="text-[11px] sm:text-[11.5px] text-[#64748b] mt-0.5">
+                                Tự động tổng hợp từ các group Facebook, cập nhật liên tục mỗi ngày!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Job List Card -->
+                <div id="main-job-card" class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    
+                    <!-- Sorting Tabs -->
+                    <div class="flex items-stretch border-b-2 border-[#1256bb] bg-white overflow-x-auto whitespace-nowrap scrollbar-none">
+                        <button type="button" class="filter-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#1256bb] text-white text-[13px] font-medium rounded-tl-lg rounded-tr-md -mb-[2px] transition flex-shrink-0" data-tab="latest">
+                            <i class="fa-regular fa-clock text-white text-xs"></i>
+                            <span>Mới nhất</span>
+                        </button>
+                        <button type="button" class="filter-tab-btn flex items-center gap-2 px-4 py-2.5 text-[#1e293b] hover:text-[#1256bb] text-[13px] font-medium transition flex-shrink-0" data-tab="popular">
+                            <i class="fa-solid fa-fire text-[#1256bb] text-xs"></i>
+                            <span>Phổ biến</span>
+                        </button>
+                        <button type="button" class="filter-tab-btn flex items-center gap-2 px-4 py-2.5 text-[#1e293b] hover:text-[#1256bb] text-[13px] font-medium transition flex-shrink-0" data-tab="salary">
+                            <i class="fa-solid fa-star text-[#1256bb] text-xs"></i>
+                            <span>Lương cao</span>
+                        </button>
+                    </div>
+
+                    <!-- Simulated Loading Progress Bar -->
+                    <div id="loading-bar" class="h-[2.5px] bg-[#0284c7] w-0 transition-all duration-300 opacity-0 relative z-10"></div>
+
+                    <!-- Job Listings -->
+                    <div id="job-list-container" class="divide-y divide-[#f1f5f9]">
+
+                        <!-- Job 1 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="1">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=100&h=100&fit=crop" alt="Avatar" class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Tuyển cộng tác viên bán hàng online
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Sản phẩm thời trang, yêu cầu chăm chỉ, có điện thoại. Làm tại nhà được...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Việc Làm Sinh Viên Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>2 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    3 - 5 triệu
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 2 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=100&h=100&fit=crop" alt="Avatar" class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Cần 3 bạn hỗ trợ sự kiện cuối tuần
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Thời gian: Thứ 7, CN (28-30/11). Công việc: phát tờ rơi, hướng dẫn khách...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Part-time Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>3 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    120k/ngày
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 3 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <!-- Dog avatar SVG matching screenshot -->
+                                <div class="w-12 h-12 rounded-full bg-[#fde68a] flex items-center justify-center flex-shrink-0 border border-amber-200 overflow-hidden">
+                                    <svg viewBox="0 0 100 100" class="w-10 h-10">
+                                        <!-- Dog Ears -->
+                                        <polygon points="20,40 10,15 35,28" fill="#d97706" />
+                                        <polygon points="80,40 90,15 65,28" fill="#d97706" />
+                                        <!-- Head -->
+                                        <circle cx="50" cy="52" r="34" fill="#fbbf24" />
+                                        <!-- Face White patch -->
+                                        <ellipse cx="50" cy="62" rx="20" ry="16" fill="#fef3c7" />
+                                        <!-- Eyes -->
+                                        <circle cx="38" cy="48" r="4.5" fill="#1e293b" />
+                                        <circle cx="62" cy="48" r="4.5" fill="#1e293b" />
+                                        <circle cx="39" cy="46" r="1.5" fill="#ffffff" />
+                                        <circle cx="63" cy="46" r="1.5" fill="#ffffff" />
+                                        <!-- Nose -->
+                                        <ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#1e293b" />
+                                        <!-- Mouth -->
+                                        <path d="M 45 61 Q 50 66 55 61" stroke="#1e293b" stroke-width="2" fill="none" />
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Tuyển gia sư Toán lớp 9
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Dạy tại nhà khu vực TP Huế. Ưu tiên sinh viên năm 3,4 có kinh nghiệm...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Gia Sư Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>4 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    Thỏa thuận
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 4 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="4">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-12 rounded-full bg-[#5274ec] flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs">
+                                    T
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Nhân viên bán hàng tại shop quần áo
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Làm việc theo ca, có thể linh hoạt thời gian. Môi trường thân thiện...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Tuyển Dụng Sinh Viên Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>5 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    18k/giờ
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 5 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="5">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=100&h=100&fit=crop" alt="Avatar" class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Cộng tác viên nhập liệu tại nhà
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Nhập dữ liệu, kiểm tra thông tin sản phẩm. Yêu cầu: siêng năng, cẩn thận...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Việc Làm Thêm - Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>6 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    150k/ngày
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 6 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="6">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <!-- Dog avatar SVG matching screenshot -->
+                                <div class="w-12 h-12 rounded-full bg-[#fde68a] flex items-center justify-center flex-shrink-0 border border-amber-200 overflow-hidden">
+                                    <svg viewBox="0 0 100 100" class="w-10 h-10">
+                                        <!-- Dog Ears -->
+                                        <polygon points="20,40 10,15 35,28" fill="#d97706" />
+                                        <polygon points="80,40 90,15 65,28" fill="#d97706" />
+                                        <!-- Head -->
+                                        <circle cx="50" cy="52" r="34" fill="#fbbf24" />
+                                        <!-- Face White patch -->
+                                        <ellipse cx="50" cy="62" rx="20" ry="16" fill="#fef3c7" />
+                                        <!-- Eyes -->
+                                        <circle cx="38" cy="48" r="4.5" fill="#1e293b" />
+                                        <circle cx="62" cy="48" r="4.5" fill="#1e293b" />
+                                        <circle cx="39" cy="46" r="1.5" fill="#ffffff" />
+                                        <circle cx="63" cy="46" r="1.5" fill="#ffffff" />
+                                        <!-- Nose -->
+                                        <ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#1e293b" />
+                                        <!-- Mouth -->
+                                        <path d="M 45 61 Q 50 66 55 61" stroke="#1e293b" stroke-width="2" fill="none" />
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Tuyển nhân viên phục vụ quán cafe
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Ưu tiên sinh viên. Làm theo ca, có thể xoay ca linh hoạt...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Part-time Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>7 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    20k/giờ
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 7 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="7">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=100&h=100&fit=crop" alt="Avatar" class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Phụ bếp nhà hàng món Huế
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Ca chiều tối (17h - 22h). Hỗ trợ chuẩn bị nguyên liệu, dọn dẹp sạch sẽ...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Tuyển Dụng Sinh Viên Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>8 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    22k/giờ
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 8 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="8">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-12 rounded-full bg-[#10b981] flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs">
+                                    S
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Nhân viên thu ngân siêu thị mini
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Làm ca sáng hoặc ca chiều. Yêu cầu trung thực, nhanh nhẹn, biết máy tính...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Việc Làm Sinh Viên Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>9 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    4.5 - 6 triệu
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 9 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="9">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" alt="Avatar" class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Trực fanpage & Chăm sóc khách hàng
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Trả lời tin nhắn khách đặt hàng, tư vấn sản phẩm. Có thể làm tại phòng trọ...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Việc Làm Thêm - Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>10 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    2 - 4 triệu
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Job 10 -->
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer" data-id="10">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-12 rounded-full bg-[#f97316] flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-motorcycle text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        Nhân viên giao hàng (Shipper) nội thành
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        Giao đồ ăn và bưu phẩm khu vực TP Huế. Tự túc xe máy, nhận đơn linh hoạt...
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>Part-time Huế</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>11 giờ trước</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    25k - 35k/đơn
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Phân trang (Pagination: 10 công việc / trang) -->
+                    <div class="px-4 py-3 border-t border-[#f1f5f9] bg-[#fbfcfe] flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div id="pagination-info-text" class="text-[12px] text-[#64748b]">
+                            Hiển thị <span class="font-semibold text-[#1e293b]">1</span> - <span class="font-semibold text-[#1e293b]">10</span> trong số <span class="font-semibold text-[#1e293b]">1.248</span> việc làm
+                        </div>
+
+                        <!-- Các nút phân trang -->
+                        <div class="flex items-center gap-1.5 text-[12.5px]">
+                            <!-- Nút Trước -->
+                            <button id="pagination-prev-btn" type="button" class="px-2.5 py-1 rounded border border-[#cbd5e1] text-[#94a3b8] bg-white cursor-not-allowed opacity-60 flex items-center gap-1 text-[12px]" disabled>
+                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                <span class="hidden sm:inline">Trước</span>
+                            </button>
+
+                            <!-- Trang 1 (Đang chọn) -->
+                            <button type="button" data-page="1" class="page-number-btn w-7 h-7 sm:w-8 sm:h-8 rounded bg-[#1256bb] text-white font-semibold flex items-center justify-center text-[12.5px] shadow-xs">
+                                1
+                            </button>
+
+                            <!-- Trang 2 -->
+                            <button type="button" data-page="2" class="page-number-btn w-7 h-7 sm:w-8 sm:h-8 rounded border border-[#cbd5e1] text-[#334155] hover:bg-[#f1f6fd] hover:text-[#1256bb] hover:border-[#1256bb] font-medium flex items-center justify-center text-[12.5px] transition">
+                                2
+                            </button>
+
+                            <!-- Trang 3 -->
+                            <button type="button" data-page="3" class="page-number-btn w-7 h-7 sm:w-8 sm:h-8 rounded border border-[#cbd5e1] text-[#334155] hover:bg-[#f1f6fd] hover:text-[#1256bb] hover:border-[#1256bb] font-medium flex items-center justify-center text-[12.5px] transition">
+                                3
+                            </button>
+
+                            <!-- Dấu chấm lửng -->
+                            <span class="px-1 text-[#94a3b8] font-bold text-xs select-none">...</span>
+
+                            <!-- Trang cuối (125) -->
+                            <button type="button" data-page="125" class="page-number-btn w-7 h-7 sm:w-8 sm:h-8 rounded border border-[#cbd5e1] text-[#334155] hover:bg-[#f1f6fd] hover:text-[#1256bb] hover:border-[#1256bb] font-medium flex items-center justify-center text-[12.5px] transition">
+                                125
+                            </button>
+
+                            <!-- Nút Sau -->
+                            <button id="pagination-next-btn" type="button" class="px-2.5 py-1 rounded border border-[#cbd5e1] text-[#334155] hover:bg-[#f1f6fd] hover:text-[#1256bb] hover:border-[#1256bb] bg-white flex items-center gap-1 text-[12px] transition">
+                                <span class="hidden sm:inline">Sau</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= RIGHT COLUMN (Desktop only) ================= -->
+            <aside class="hidden lg:block w-full space-y-4">
+                
+                <!-- Box 1: Nhóm Facebook nguồn (đã chuyển sang phải) -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                        <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
+                            <i class="fa-brands fa-facebook text-sm"></i>
+                            <span>Nhóm Facebook nguồn</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                    </div>
+                    <div class="accordion-content p-2 space-y-1">
+                        <!-- Group 1 -->
+                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=80&h=80&fit=crop" alt="Việc Làm Sinh Viên Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Sinh Viên Huế</span>
+                            </div>
+                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">12k+</span>
+                        </a>
+
+                        <!-- Group 2 -->
+                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=80&h=80&fit=crop" alt="Part-time Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Part-time Huế</span>
+                            </div>
+                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">8.7k+</span>
+                        </a>
+
+                        <!-- Group 3 -->
+                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-6 h-6 rounded-full bg-[#1e40af] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">TD</div>
+                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Tuyển Dụng Sinh Viên Huế</span>
+                            </div>
+                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">6.3k+</span>
+                        </a>
+
+                        <!-- Group 4 -->
+                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=80&h=80&fit=crop" alt="Việc Làm Thêm - Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Thêm - Huế</span>
+                            </div>
+                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">5.9k+</span>
+                        </a>
+
+                        <!-- Xem thêm nhóm -->
+                        <div class="pt-2 text-center border-t border-[#f1f5f9]">
+                            <a href="groups.html" class="text-[12px] font-semibold text-[#1256bb] hover:underline inline-flex items-center gap-1">
+                                <span>Xem thêm nhóm</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 2: Thống kê nhanh -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                        <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
+                            <i class="fa-solid fa-chart-simple text-sm"></i>
+                            <span>Thống kê nhanh</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                    </div>
+                    <div class="accordion-content p-3.5 space-y-3">
+                        <!-- Stat 1: Tổng số tin -->
+                        <div class="flex items-center justify-between text-[13px]">
+                            <div class="flex items-center gap-2.5 text-[#1e293b] font-medium">
+                                <i class="fa-solid fa-briefcase text-[#334155] text-sm w-4 text-center"></i>
+                                <span>Tổng số tin</span>
+                            </div>
+                            <span class="font-bold text-[#0f52ba] text-[14.5px]">1.248</span>
+                        </div>
+
+                        <!-- Stat 2: Cập nhật hôm nay -->
+                        <div class="flex items-center justify-between text-[13px]">
+                            <div class="flex items-center gap-2.5 text-[#1e293b] font-medium">
+                                <i class="fa-solid fa-users text-[#334155] text-sm w-4 text-center"></i>
+                                <span>Cập nhật hôm nay</span>
+                            </div>
+                            <span class="font-bold text-[#16a34a] text-[14.5px]">+186</span>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
+            <div>
+                © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. Copyright.
+            </div>
+            <!-- Các mục liên kết nhanh -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
+                <a href="index.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-house text-[#1256bb] text-xs"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="groups.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-brands fa-facebook text-[#1256bb] text-xs"></i>
+                    <span>Nhóm Facebook</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="about.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
+                    <span>Về chúng tôi</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="#lien-he" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-envelope text-[#1256bb] text-xs"></i>
+                    <span>Liên hệ</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Offcanvas Backdrop (Màn đen phủ mờ) -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- Mobile Offcanvas Drawer (Trượt từ cạnh phải) -->
+    <div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[320px] max-w-[85vw] bg-[#edf3f8] z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+        <!-- Header Drawer -->
+        <div class="bg-[#1256bb] text-white px-4 py-3 flex items-center justify-between shadow-xs flex-shrink-0">
+            <div class="flex items-center gap-2 font-bold text-[14.5px]">
+                <i class="fa-solid fa-bars text-sm"></i>
+                <span>Menu & Tiện ích</span>
+            </div>
+            <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white transition focus:outline-none" title="Đóng menu">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+        </div>
+
+        <!-- Nội dung cuộn bên trong Drawer -->
+        <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
+
+            <!-- 1. KHỐI TÌM KIẾM -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
+                <form id="mobile-search-form" action="#" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                    <input 
+                        id="mobile-search-input"
+                        type="text" 
+                        placeholder="Tìm kiếm công việc..." 
+                        class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
+                    >
+                    <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Điều hướng nhanh -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
+                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="groups.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-users text-[#0f52ba] text-sm"></i>
+                    <span>Nhóm FB</span>
+                </a>
+                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
+                    <span>Về chúng tôi</span>
+                </a>
+            </div>
+
+            <!-- 2. KHỐI DANH MỤC -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
+                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div class="flex items-center gap-2 font-semibold text-[13px]">
+                        <i class="fa-solid fa-bars-staggered text-xs"></i>
+                        <span>Danh mục</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200"></i>
+                </div>
+                <div class="accordion-content hidden divide-y divide-[#f8fafc]">
+                    <a href="#" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-briefcase text-[#1256bb] text-xs w-4 text-center"></i>
+                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Tất cả việc làm</span>
+                        </div>
+                        <span class="badge-count">12k</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-facebook-f text-[#1256bb] text-xs w-4 text-center"></i>
+                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Part-time</span>
+                        </div>
+                        <span class="badge-count">732</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-graduation-cap text-[#1256bb] text-xs w-4 text-center"></i>
+                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Full-time (thực tập)</span>
+                        </div>
+                        <span class="badge-count">284</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-chalkboard-user text-[#1256bb] text-xs w-4 text-center"></i>
+                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Gia sư - Trợ giảng</span>
+                        </div>
+                        <span class="badge-count">176</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-basket-shopping text-[#1256bb] text-xs w-4 text-center"></i>
+                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Bán hàng - CSKH</span>
+                        </div>
+                        <span class="badge-count">124</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-life-ring text-[#1256bb] text-xs w-4 text-center"></i>
+                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Khác</span>
+                        </div>
+                        <span class="badge-count">92</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. KHỐI BỘ LỌC TÌM KIẾM -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
+                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div class="flex items-center gap-2 font-semibold text-[13px]">
+                        <i class="fa-solid fa-filter text-xs"></i>
+                        <span>Bộ lọc tìm kiếm</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200"></i>
+                </div>
+                <div class="accordion-content hidden p-3 space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Khu vực</label>
+                        <select class="w-full text-[12px] bg-[#f8fafc] border border-[#cbd5e1] rounded px-2 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb]">
+                            <option value="">Tất cả khu vực tại Huế</option>
+                            <option value="bo-nam">Bờ Nam (Phú Nhuận, An Cựu...)</option>
+                            <option value="bo-bac">Bờ Bắc (Thuận Thành, Tây Lộc...)</option>
+                            <option value="truong-bia">Làng Đại học (Trường Bia, An Tây)</option>
+                            <option value="pho-tay">Phố Tây (Chu Văn An, Võ Thị Sáu)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Hình thức</label>
+                        <div class="space-y-1 text-[12px]">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="rounded border-slate-300 text-[#1256bb] w-3.5 h-3.5" checked>
+                                <span>Part-time theo ca</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="rounded border-slate-300 text-[#1256bb] w-3.5 h-3.5">
+                                <span>Làm việc tại nhà (Online)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="rounded border-slate-300 text-[#1256bb] w-3.5 h-3.5">
+                                <span>Việc theo ngày / Cuối tuần</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Mức lương</label>
+                        <select class="w-full text-[12px] bg-[#f8fafc] border border-[#cbd5e1] rounded px-2 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb]">
+                            <option value="">Tất cả mức lương</option>
+                            <option value="15-20">15.000đ - 20.000đ / giờ</option>
+                            <option value="20-30">20.000đ - 30.000đ / giờ</option>
+                            <option value="tren-30">Trên 30.000đ / giờ</option>
+                            <option value="thang-3-5">Theo tháng (3 - 5 triệu)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="w-full bg-[#1256bb] text-white font-semibold text-[12px] py-1.5 rounded transition shadow-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        <span>Áp dụng lọc</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. KHỐI NHÓM FACEBOOK NGUỒN -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
+                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div class="flex items-center gap-2 font-semibold text-[13px]">
+                        <i class="fa-brands fa-facebook text-xs"></i>
+                        <span>Nhóm Facebook nguồn</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200"></i>
+                </div>
+                <div class="accordion-content hidden p-2 space-y-1">
+                    <a href="#" class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=80&h=80&fit=crop" alt="Việc Làm Sinh Viên Huế" class="w-5 h-5 rounded-full object-cover flex-shrink-0">
+                            <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Sinh Viên Huế</span>
+                        </div>
+                        <span class="text-[10px] text-[#64748b] bg-[#f1f5f9] px-1 py-0.5 rounded">12k+</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=80&h=80&fit=crop" alt="Part-time Huế" class="w-5 h-5 rounded-full object-cover flex-shrink-0">
+                            <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Part-time Huế</span>
+                        </div>
+                        <span class="text-[10px] text-[#64748b] bg-[#f1f5f9] px-1 py-0.5 rounded">8.7k+</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-5 h-5 rounded-full bg-[#1e40af] flex items-center justify-center text-white text-[8px] font-bold">TD</div>
+                            <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Tuyển Dụng Sinh Viên Huế</span>
+                        </div>
+                        <span class="text-[10px] text-[#64748b] bg-[#f1f5f9] px-1 py-0.5 rounded">6.3k+</span>
+                    </a>
+                    <a href="#" class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=80&h=80&fit=crop" alt="Việc Làm Thêm - Huế" class="w-5 h-5 rounded-full object-cover flex-shrink-0">
+                            <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Thêm - Huế</span>
+                        </div>
+                        <span class="text-[10px] text-[#64748b] bg-[#f1f5f9] px-1 py-0.5 rounded">5.9k+</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. KHỐI THỐNG KÊ NHANH -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
+                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div class="flex items-center gap-2 font-semibold text-[13px]">
+                        <i class="fa-solid fa-chart-simple text-xs"></i>
+                        <span>Thống kê nhanh</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200"></i>
+                </div>
+                <div class="accordion-content hidden p-3 space-y-2.5">
+                    <div class="flex items-center justify-between text-[12px]">
+                        <div class="flex items-center gap-2 text-[#1e293b] font-medium">
+                            <i class="fa-solid fa-briefcase text-[#334155] text-xs w-3.5 text-center"></i>
+                            <span>Tổng số tin</span>
+                        </div>
+                        <span class="font-bold text-[#0f52ba] text-[13.5px]">1.248</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[12px]">
+                        <div class="flex items-center gap-2 text-[#1e293b] font-medium">
+                            <i class="fa-solid fa-users text-[#334155] text-xs w-3.5 text-center"></i>
+                            <span>Cập nhật hôm nay</span>
+                        </div>
+                        <span class="font-bold text-[#16a34a] text-[13.5px]">+186</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- File JS điều khiển tương tác trang index: Phân trang, Tab lọc, Drawer, Accordion -->
+    <script src="../static/js/index.js"></script>
+
+    <!-- Tiện ích tìm kiếm công việc thời gian thực (Live Search) -->
+    <script src="../static/js/utils/search.js"></script>
+</body>
+</html>
+

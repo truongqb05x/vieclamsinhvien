@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cộng đồng & Nhóm Facebook Việc Làm Huế - PartTime Hue</title>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1256bb',
+                        primaryHover: '#0e4ca7',
+                        navyHeader: '#1256bb',
+                        cardHeaderBg: '#1256bb',
+                        bgSlate: '#edf3f8',
+                        fbBlue: '#1877f2',
+                        fbBlueHover: '#166fe5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #edf3f8;
+            color: #334155;
+            -webkit-font-smoothing: antialiased;
+        }
+        .badge-count {
+            background-color: #f1f5f9;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            min-width: 28px;
+            text-align: center;
+        }
+        .group-card {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(18, 86, 187, 0.1), 0 8px 10px -6px rgba(18, 86, 187, 0.05);
+        }
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#edf3f8]">
+
+    <!-- Khởi tạo màn hình Loading giả lập ngay khi bắt đầu nạp trang -->
+    <script src="../static/js/utils/loading_screen.js"></script>
+    <script src="../static/js/app.js"></script>
+
+    <!-- Top Navigation Header -->
+    <header class="bg-[#eaf2fc] border-b-[1.5px] border-[#9ec5f7] sticky top-0 z-40">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+            
+            <!-- Left: Logo & Slogan + Nav links -->
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
+                    <!-- Briefcase Logo Icon -->
+                    <div class="flex-shrink-0">
+                        <svg width="40" height="34" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-8 sm:w-10 sm:h-9">
+                            <!-- Top Handle -->
+                            <path d="M15 10V5.5C15 4.12 16.12 3 17.5 3H24.5C25.88 3 27 4.12 27 5.5V10" stroke="#0f52ba" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Bag Body -->
+                            <rect x="1" y="9.5" width="40" height="24" rx="4.5" fill="#0f52ba"/>
+                            <!-- Horizontal Line Cut -->
+                            <line x1="1" y1="21.5" x2="41" y2="21.5" stroke="#0b3e8c" stroke-width="1.2"/>
+                            <!-- White Center Clasp / Button -->
+                            <circle cx="21" cy="21.5" r="3" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-[19px] sm:text-[21px] font-bold text-[#0f52ba] leading-none tracking-tight">
+                            PartTime Hue
+                        </div>
+                        <div class="text-[10.5px] sm:text-[11.5px] text-[#334155] font-normal mt-0.5 sm:mt-1">
+                            Kết nối việc làm - Lan tỏa cơ hội
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Vertical divider -->
+                <div class="hidden lg:block h-7 w-[1.5px] bg-[#cbdff8] mx-5"></div>
+
+                <!-- Navigation menu (desktop) -->
+                <nav class="hidden lg:flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-house text-[#0f52ba] text-xs"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    <!-- Nhóm Facebook (Active Tab) -->
+                    <a href="groups.html" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
+                        <i class="fa-solid fa-users text-xs"></i>
+                        <span>Nhóm Facebook</span>
+                    </a>
+                    <a href="about.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
+                        <span>Về chúng tôi</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Right: Search Bar (Desktop) & Hamburger Button (Mobile) -->
+            <div class="flex items-center gap-2.5">
+                <!-- Desktop Search Bar -->
+                <div class="hidden lg:block w-[320px] md:max-w-[360px]">
+                    <form id="desktop-search-form" action="index.html" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                        <input 
+                            id="desktop-search-input"
+                            name="q"
+                            type="text" 
+                            placeholder="Tìm kiếm công việc..." 
+                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
+                        >
+                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Dấu 3 gạch (Mobile Hamburger Menu Button) -->
+                <button id="menu-btn" type="button" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 bg-[#0f52ba] text-white rounded-lg flex items-center justify-center hover:bg-[#0c4399] active:scale-95 transition shadow-xs focus:outline-none" title="Mở danh mục & tiện ích">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- ================= HERO BANNER SECTION ================= -->
+        <div class="mb-5 sm:mb-6 rounded-2xl bg-gradient-to-r from-[#1256bb] via-[#1048a0] to-[#0b3577] text-white p-5 sm:p-7 shadow-sm relative overflow-hidden">
+            <!-- Decorative Background circles -->
+            <div class="absolute -right-12 -top-12 w-64 h-64 bg-white/5 rounded-full pointer-events-none"></div>
+            <div class="absolute right-1/3 -bottom-16 w-48 h-48 bg-white/5 rounded-full pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="max-w-2xl space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[11.5px] font-semibold text-blue-100">
+                        <i class="fa-brands fa-facebook text-white text-xs"></i>
+                        <span>Cộng đồng sinh viên Huế</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl md:text-[26px] font-extrabold tracking-tight leading-tight text-white">
+                        Hội Nhóm Facebook Việc Làm Sinh Viên Huế
+                    </h1>
+                    <p class="text-[13px] sm:text-[14px] text-blue-100/90 leading-relaxed font-normal">
+                        Tổng hợp các hội nhóm tuyển dụng, việc làm thêm và gia sư uy tín nhất tại Huế được <strong class="text-white">PartTime Hue</strong> kết nối, kiểm duyệt thông tin nghiêm ngặt nhằm bảo vệ quyền lợi sinh viên.
+                    </p>
+                </div>
+
+                <!-- Nút đề xuất nhóm mới -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <button id="open-suggest-modal-btn" type="button" class="px-4 py-2.5 bg-white text-[#1256bb] hover:bg-blue-50 active:scale-95 font-bold text-[13px] rounded-xl shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus text-sm"></i>
+                        <span>Đề xuất thêm nhóm</span>
+                    </button>
+                    <a href="index.html" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-medium text-[13px] rounded-xl transition flex items-center gap-1.5 border border-white/20">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>Xem việc làm</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center sm:text-left">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">12+</div>
+                    <div class="text-[12px] text-blue-200 mt-0.5">Nhóm đối tác uy tín</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">180k+</div>
+                    <div class="text-[12px] text-blue-200 mt-0.5">Sinh viên & Nhà tuyển dụng</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">500+</div>
+                    <div class="text-[12px] text-blue-200 mt-0.5">Tin việc làm mới / ngày</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+                    <div class="text-[12px] text-blue-200 mt-0.5">Kiểm duyệt chống cọc tiền</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MAIN 3-COLUMN CONTENT ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- ================= LEFT COLUMN ================= -->
+            <aside class="lg:col-span-3 space-y-4">
+                
+                <!-- Box 1: Phân loại nhóm -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center gap-2.5 font-semibold text-[13.5px]">
+                        <i class="fa-solid fa-layer-group text-sm"></i>
+                        <span>Phân loại nhóm</span>
+                    </div>
+                    <div id="category-filter-list" class="p-2 space-y-1">
+                        <button type="button" data-cat="all" class="category-btn active-category w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] font-semibold bg-[#eaf2fc] text-[#1256bb] transition">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-globe text-xs w-4 text-center"></i>
+                                <span>Tất cả hội nhóm</span>
+                            </span>
+                            <span class="badge-count bg-[#1256bb] text-white">12</span>
+                        </button>
+
+                        <button type="button" data-cat="part-time" class="category-btn w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] font-medium text-[#475569] hover:bg-[#f1f6fd] hover:text-[#1256bb] transition">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-brands fa-facebook-f text-xs w-4 text-center text-[#1256bb]"></i>
+                                <span>Việc làm Part-time</span>
+                            </span>
+                            <span class="badge-count">5</span>
+                        </button>
+
+                        <button type="button" data-cat="giasu" class="category-btn w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] font-medium text-[#475569] hover:bg-[#f1f6fd] hover:text-[#1256bb] transition">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-graduation-cap text-xs w-4 text-center text-[#1256bb]"></i>
+                                <span>Gia sư & Trợ giảng</span>
+                            </span>
+                            <span class="badge-count">3</span>
+                        </button>
+
+                        <button type="button" data-cat="fnb" class="category-btn w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] font-medium text-[#475569] hover:bg-[#f1f6fd] hover:text-[#1256bb] transition">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-mug-hot text-xs w-4 text-center text-[#1256bb]"></i>
+                                <span>Cafe & Nhà hàng (F&B)</span>
+                            </span>
+                            <span class="badge-count">2</span>
+                        </button>
+
+                        <button type="button" data-cat="intern" class="category-btn w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] font-medium text-[#475569] hover:bg-[#f1f6fd] hover:text-[#1256bb] transition">
+                            <span class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-laptop-code text-xs w-4 text-center text-[#1256bb]"></i>
+                                <span>Thực tập & Văn phòng</span>
+                            </span>
+                            <span class="badge-count">2</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Box 2: Tiêu chuẩn duyệt nhóm của PartTime Hue -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center gap-2.5 font-semibold text-[13.5px]">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                        <span>Tiêu chuẩn duyệt nhóm</span>
+                    </div>
+                    <div class="p-3.5 space-y-3 text-[12.5px] text-[#475569] leading-relaxed">
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <strong class="text-[#1e293b] block">Minh bạch thông tin:</strong>
+                                Mọi bài đăng phải công khai mức lương, thời gian và địa điểm cụ thể tại Huế.
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <strong class="text-[#1e293b] block">Nói không với cọc tiền:</strong>
+                                Cấm triệt để mọi hành vi thu tiền cọc, giữ giấy tờ tùy thân của sinh viên.
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <strong class="text-[#1e293b] block">Quản trị viên túc trực:</strong>
+                                Đội ngũ Admin kiểm duyệt liên tục, loại bỏ nick ảo và bài viết spam đa cấp.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 3: Cảnh báo an toàn -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg p-3.5 border border-amber-200 text-[#78350f] space-y-2 text-[12px]">
+                    <div class="flex items-center gap-2 font-bold text-amber-800 text-[13px]">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                        <span>Cảnh giác bẫy lừa đảo</span>
+                    </div>
+                    <p class="leading-relaxed">
+                        Cảnh giác với các tin tuyển dụng: <em>"Làm việc online thu nhập 500k-1tr/ngày"</em>, <em>"Nạp tiền làm nhiệm vụ shopee/tiktok"</em>, <em>"Dịch truyện/đọc sách cọc tiền"</em>. Khi có nghi vấn, hãy liên hệ ngay với PartTime Hue để được hỗ trợ kiểm tra!
+                    </p>
+                </div>
+
+            </aside>
+
+            <!-- ================= CENTER COLUMN (MAIN GROUP CARDS) ================= -->
+            <section class="lg:col-span-6 space-y-4">
+                
+                <!-- Thanh công cụ lọc & tìm kiếm nhóm -->
+                <div class="bg-white rounded-lg p-3 sm:p-4 shadow-sm border border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3">
+                    
+                    <!-- Search input -->
+                    <div class="relative w-full sm:w-72">
+                        <input 
+                            id="group-search-input" 
+                            type="text" 
+                            placeholder="Tìm kiếm nhóm Facebook..." 
+                            class="w-full bg-[#f8fafc] border border-[#cbd5e1] focus:border-[#1256bb] focus:bg-white text-[13px] text-[#1e293b] rounded-lg pl-9 pr-3 py-2 focus:outline-none transition"
+                        >
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8] text-xs"></i>
+                    </div>
+
+                    <!-- Right filter pill -->
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end text-[12px] text-[#64748b]">
+                        <span id="group-count-label">Hiển thị <strong class="text-[#1256bb]">12</strong> hội nhóm</span>
+                        <select id="group-sort-select" class="bg-[#f8fafc] border border-[#cbd5e1] text-[#334155] text-[12px] font-medium rounded-md px-2.5 py-1.5 focus:outline-none focus:border-[#1256bb]">
+                            <option value="featured">Đông thành viên nhất</option>
+                            <option value="active">Hoạt động nhiều nhất</option>
+                            <option value="newest">Mới liên kết</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Danh sách các thẻ nhóm (Group Cards List) -->
+                <div id="group-cards-grid" class="space-y-3.5">
+
+                    <!-- Group 1 -->
+                    <div class="group-card bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden" data-cat="part-time" data-name="việc làm sinh viên huế">
+                        <!-- Card Cover Banner -->
+                        <div class="h-24 sm:h-28 bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-900 relative">
+                            <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&h=200&fit=crop" alt="Cover" class="w-full h-full object-cover opacity-45">
+                            <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-earth-americas text-[10px]"></i>
+                                    <span>Công khai</span>
+                                </span>
+                                <span class="bg-blue-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    <span>Đã xác minh</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 sm:p-5 relative pt-0">
+                            <!-- Avatar Overlap -->
+                            <div class="flex items-end justify-between -mt-9 mb-3">
+                                <div class="w-16 h-16 rounded-xl bg-white p-1 shadow-md border border-slate-100 flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=100&h=100&fit=crop" alt="Avatar" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <div class="flex items-center gap-3 text-[12px] text-[#64748b]">
+                                    <span class="flex items-center gap-1 font-semibold text-[#1e293b]">
+                                        <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
+                                        <span>45.8k thành viên</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium text-[11px]">~25 bài/ngày</span>
+                                </div>
+                            </div>
+
+                            <!-- Title & Description -->
+                            <div>
+                                <h2 class="text-[16px] font-bold text-[#1e293b] hover:text-[#1256bb] transition cursor-pointer">
+                                    Việc Làm Sinh Viên Huế (Chính Thức)
+                                </h2>
+                                <p class="text-[12.5px] text-[#64748b] leading-relaxed mt-1">
+                                    Hội nhóm tuyển dụng việc làm thêm lớn nhất dành cho sinh viên các trường ĐH tại Huế: ĐH Sư Phạm, ĐH Khoa Học, ĐH Kinh Tế, ĐH Ngoại Ngữ. Ban quản trị kiểm duyệt nghiêm ngặt, chống tin rác.
+                                </p>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex items-center gap-1.5 flex-wrap mt-3">
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#PartTime</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#SinhVienHue</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#BaoVeQuyenLoi</span>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="mt-4 pt-3.5 border-t border-[#f1f5f9] flex flex-col sm:flex-row items-center gap-2.5">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[13px] font-semibold py-2 px-4 rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook text-sm"></i>
+                                    <span>Tham gia nhóm Facebook</span>
+                                </a>
+                                <a href="index.html?q=sinh+viên+huế" class="w-full sm:w-auto bg-[#eaf2fc] hover:bg-[#d8e8fa] text-[#1256bb] text-[12.5px] font-semibold py-2 px-3.5 rounded-lg transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-list-ul text-xs"></i>
+                                    <span>Xem việc từ nhóm này</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="group-card bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden" data-cat="part-time" data-name="part-time huế">
+                        <!-- Card Cover Banner -->
+                        <div class="h-24 sm:h-28 bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-900 relative">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=200&fit=crop" alt="Cover" class="w-full h-full object-cover opacity-45">
+                            <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-earth-americas text-[10px]"></i>
+                                    <span>Công khai</span>
+                                </span>
+                                <span class="bg-emerald-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    <span>Đã xác minh</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 sm:p-5 relative pt-0">
+                            <div class="flex items-end justify-between -mt-9 mb-3">
+                                <div class="w-16 h-16 rounded-xl bg-white p-1 shadow-md border border-slate-100 flex-shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=100&h=100&fit=crop" alt="Avatar" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <div class="flex items-center gap-3 text-[12px] text-[#64748b]">
+                                    <span class="flex items-center gap-1 font-semibold text-[#1e293b]">
+                                        <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
+                                        <span>32.4k thành viên</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium text-[11px]">~18 bài/ngày</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="text-[16px] font-bold text-[#1e293b] hover:text-[#1256bb] transition cursor-pointer">
+                                    Part-time Huế - Việc Làm Thêm Sinh Viên
+                                </h2>
+                                <p class="text-[12.5px] text-[#64748b] leading-relaxed mt-1">
+                                    Chuyên đăng tải các vị trí ca xoay linh hoạt cho sinh viên: nhân viên phục vụ, pha chế quán cà phê, nhân viên bán hàng thời trang, phụ bếp và phụ sự kiện cuối tuần.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 flex-wrap mt-3">
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#CaLinhHoat</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#ShopThoiTrang</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#CafeHue</span>
+                            </div>
+
+                            <div class="mt-4 pt-3.5 border-t border-[#f1f5f9] flex flex-col sm:flex-row items-center gap-2.5">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[13px] font-semibold py-2 px-4 rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook text-sm"></i>
+                                    <span>Tham gia nhóm Facebook</span>
+                                </a>
+                                <a href="index.html?q=part-time" class="w-full sm:w-auto bg-[#eaf2fc] hover:bg-[#d8e8fa] text-[#1256bb] text-[12.5px] font-semibold py-2 px-3.5 rounded-lg transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-list-ul text-xs"></i>
+                                    <span>Xem việc từ nhóm này</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 3: Gia sư -->
+                    <div class="group-card bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden" data-cat="giasu" data-name="gia sư huế đại học sư phạm">
+                        <div class="h-24 sm:h-28 bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-900 relative">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=200&fit=crop" alt="Cover" class="w-full h-full object-cover opacity-45">
+                            <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-lock text-[10px]"></i>
+                                    <span>Nhóm riêng tư</span>
+                                </span>
+                                <span class="bg-purple-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    <span>Đã xác minh</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 relative pt-0">
+                            <div class="flex items-end justify-between -mt-9 mb-3">
+                                <div class="w-16 h-16 rounded-xl bg-white p-1 shadow-md border border-slate-100 flex-shrink-0">
+                                    <div class="w-full h-full bg-[#fde68a] rounded-lg flex items-center justify-center text-amber-800 text-xl font-bold">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-[12px] text-[#64748b]">
+                                    <span class="flex items-center gap-1 font-semibold text-[#1e293b]">
+                                        <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
+                                        <span>18.6k thành viên</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium text-[11px]">~10 lớp/ngày</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="text-[16px] font-bold text-[#1e293b] hover:text-[#1256bb] transition cursor-pointer">
+                                    Hội Gia Sư Đại Học Sư Phạm Huế (Lớp Dạy Uy Tín)
+                                </h2>
+                                <p class="text-[12.5px] text-[#64748b] leading-relaxed mt-1">
+                                    Cộng đồng kết nối phụ huynh tại Huế tìm gia sư Toán, Lý, Hóa, Văn, Tiếng Anh cấp 1, 2, 3 và luyện thi vào 10, thi THPT QG. Phí nhận lớp minh bạch, hoàn phí nếu phụ huynh hủy lớp.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 flex-wrap mt-3">
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#GiaSuHue</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#SuPhamHue</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#LuyenThi</span>
+                            </div>
+
+                            <div class="mt-4 pt-3.5 border-t border-[#f1f5f9] flex flex-col sm:flex-row items-center gap-2.5">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[13px] font-semibold py-2 px-4 rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook text-sm"></i>
+                                    <span>Tham gia nhóm Facebook</span>
+                                </a>
+                                <a href="index.html?q=gia+sư" class="w-full sm:w-auto bg-[#eaf2fc] hover:bg-[#d8e8fa] text-[#1256bb] text-[12.5px] font-semibold py-2 px-3.5 rounded-lg transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-list-ul text-xs"></i>
+                                    <span>Xem việc từ nhóm này</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 4: F&B Cà phê -->
+                    <div class="group-card bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden" data-cat="fnb" data-name="f&b quán cà phê trà sữa huế">
+                        <div class="h-24 sm:h-28 bg-gradient-to-r from-amber-700 via-orange-700 to-amber-900 relative">
+                            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&h=200&fit=crop" alt="Cover" class="w-full h-full object-cover opacity-45">
+                            <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-earth-americas text-[10px]"></i>
+                                    <span>Công khai</span>
+                                </span>
+                                <span class="bg-amber-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    <span>Đã xác minh</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 relative pt-0">
+                            <div class="flex items-end justify-between -mt-9 mb-3">
+                                <div class="w-16 h-16 rounded-xl bg-white p-1 shadow-md border border-slate-100 flex-shrink-0">
+                                    <div class="w-full h-full bg-[#f97316] rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                                        <i class="fa-solid fa-mug-saucer"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-[12px] text-[#64748b]">
+                                    <span class="flex items-center gap-1 font-semibold text-[#1e293b]">
+                                        <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
+                                        <span>16.9k thành viên</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium text-[11px]">~12 bài/ngày</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="text-[16px] font-bold text-[#1e293b] hover:text-[#1256bb] transition cursor-pointer">
+                                    Việc Làm Thêm F&B - Trà Sữa & Quán Cà Phê Huế
+                                </h2>
+                                <p class="text-[12.5px] text-[#64748b] leading-relaxed mt-1">
+                                    Kênh tuyển dụng trực tiếp từ các chuỗi F&B, quán cafe muối, trà sữa nổi tiếng tại các trục đường Lê Lợi, Nguyễn Huệ, Hùng Vương, Bà Triệu.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 flex-wrap mt-3">
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#BaristaHue</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#PhucVuCafe</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#ThuNgan</span>
+                            </div>
+
+                            <div class="mt-4 pt-3.5 border-t border-[#f1f5f9] flex flex-col sm:flex-row items-center gap-2.5">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[13px] font-semibold py-2 px-4 rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook text-sm"></i>
+                                    <span>Tham gia nhóm Facebook</span>
+                                </a>
+                                <a href="index.html?q=cafe" class="w-full sm:w-auto bg-[#eaf2fc] hover:bg-[#d8e8fa] text-[#1256bb] text-[12.5px] font-semibold py-2 px-3.5 rounded-lg transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-list-ul text-xs"></i>
+                                    <span>Xem việc từ nhóm này</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 5: Thực tập & Văn phòng -->
+                    <div class="group-card bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden" data-cat="intern" data-name="thực tập việc làm kinh tế ngoại ngữ huế">
+                        <div class="h-24 sm:h-28 bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-800 relative">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=200&fit=crop" alt="Cover" class="w-full h-full object-cover opacity-45">
+                            <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-earth-americas text-[10px]"></i>
+                                    <span>Công khai</span>
+                                </span>
+                                <span class="bg-sky-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    <span>Đã xác minh</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 relative pt-0">
+                            <div class="flex items-end justify-between -mt-9 mb-3">
+                                <div class="w-16 h-16 rounded-xl bg-white p-1 shadow-md border border-slate-100 flex-shrink-0">
+                                    <div class="w-full h-full bg-[#0284c7] rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-[12px] text-[#64748b]">
+                                    <span class="flex items-center gap-1 font-semibold text-[#1e293b]">
+                                        <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
+                                        <span>14.2k thành viên</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium text-[11px]">~8 bài/ngày</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="text-[16px] font-bold text-[#1e293b] hover:text-[#1256bb] transition cursor-pointer">
+                                    Cộng Đồng Thực Tập & Việc Làm ĐH Kinh Tế - ĐH Ngoại Ngữ Huế
+                                </h2>
+                                <p class="text-[12.5px] text-[#64748b] leading-relaxed mt-1">
+                                    Kết nối cơ hội thực tập có lương, việc làm part-time văn phòng, biên phiên dịch, trợ giảng tiếng Anh, Marketing online cho sinh viên năm 3, năm cuối.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 flex-wrap mt-3">
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#ThucTapHue</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#KinhTeHue</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#NgoaiNguHue</span>
+                            </div>
+
+                            <div class="mt-4 pt-3.5 border-t border-[#f1f5f9] flex flex-col sm:flex-row items-center gap-2.5">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[13px] font-semibold py-2 px-4 rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook text-sm"></i>
+                                    <span>Tham gia nhóm Facebook</span>
+                                </a>
+                                <a href="index.html?q=thực+tập" class="w-full sm:w-auto bg-[#eaf2fc] hover:bg-[#d8e8fa] text-[#1256bb] text-[12.5px] font-semibold py-2 px-3.5 rounded-lg transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-list-ul text-xs"></i>
+                                    <span>Xem việc từ nhóm này</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 6: Tuyển dụng sinh viên Huế -->
+                    <div class="group-card bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden" data-cat="part-time" data-name="tuyển dụng sinh viên huế 247">
+                        <div class="h-24 sm:h-28 bg-gradient-to-r from-blue-800 via-indigo-900 to-slate-900 relative">
+                            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=200&fit=crop" alt="Cover" class="w-full h-full object-cover opacity-45">
+                            <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+                                <span class="bg-black/40 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-earth-americas text-[10px]"></i>
+                                    <span>Công khai</span>
+                                </span>
+                                <span class="bg-blue-600/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i>
+                                    <span>Đã xác minh</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 relative pt-0">
+                            <div class="flex items-end justify-between -mt-9 mb-3">
+                                <div class="w-16 h-16 rounded-xl bg-white p-1 shadow-md border border-slate-100 flex-shrink-0">
+                                    <div class="w-full h-full bg-[#10b981] rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                                        S
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 text-[12px] text-[#64748b]">
+                                    <span class="flex items-center gap-1 font-semibold text-[#1e293b]">
+                                        <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
+                                        <span>22.1k thành viên</span>
+                                    </span>
+                                    <span>•</span>
+                                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium text-[11px]">~15 bài/ngày</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h2 class="text-[16px] font-bold text-[#1e293b] hover:text-[#1256bb] transition cursor-pointer">
+                                    Tuyển Dụng Sinh Viên Huế 24/7 (Bờ Bắc & Bờ Nam)
+                                </h2>
+                                <p class="text-[12.5px] text-[#64748b] leading-relaxed mt-1">
+                                    Tổng hợp các việc làm linh hoạt theo khu vực bờ Bắc (Thành Nội, Tây Lộc, Kim Long) và bờ Nam (Phú Hội, Vĩnh Ninh, Xuân Phú, An Cựu).
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 flex-wrap mt-3">
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#BoBacBoNam</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#ViecGanNha</span>
+                                <span class="bg-[#f1f6fd] text-[#1256bb] text-[11px] font-medium px-2 py-0.5 rounded">#SinhVien</span>
+                            </div>
+
+                            <div class="mt-4 pt-3.5 border-t border-[#f1f5f9] flex flex-col sm:flex-row items-center gap-2.5">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:flex-1 bg-[#1877f2] hover:bg-[#166fe5] text-white text-[13px] font-semibold py-2 px-4 rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook text-sm"></i>
+                                    <span>Tham gia nhóm Facebook</span>
+                                </a>
+                                <a href="index.html?q=tuyển+dụng" class="w-full sm:w-auto bg-[#eaf2fc] hover:bg-[#d8e8fa] text-[#1256bb] text-[12.5px] font-semibold py-2 px-3.5 rounded-lg transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-list-ul text-xs"></i>
+                                    <span>Xem việc từ nhóm này</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Empty state khi tìm kiếm không ra -->
+                <div id="no-groups-found" class="hidden bg-white rounded-xl p-8 text-center border border-[#e2e8f0]">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-lg mx-auto mb-3">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="text-[14px] font-bold text-[#1e293b]">Không tìm thấy hội nhóm nào phù hợp</h3>
+                    <p class="text-[12px] text-[#64748b] mt-1 max-w-sm mx-auto">
+                        Thử tìm với từ khóa khác như "gia sư", "part-time", "cafe" hoặc chọn xem tất cả hội nhóm.
+                    </p>
+                    <button id="reset-group-filter-btn" type="button" class="mt-4 px-4 py-2 bg-[#1256bb] text-white text-[12px] font-semibold rounded-lg shadow-xs hover:bg-[#0e4da8] transition">
+                        Xem lại tất cả nhóm
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- ================= RIGHT COLUMN (SIDEBAR) ================= -->
+            <aside class="lg:col-span-3 space-y-4">
+                
+                <!-- Box 1: Đề xuất thêm nhóm Facebook mới -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] p-4 text-center space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-[#eaf2fc] text-[#1256bb] flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[14px] text-[#1e293b]">Bạn là Admin hội nhóm?</h3>
+                        <p class="text-[12px] text-[#64748b] mt-1 leading-relaxed">
+                            Liên kết nhóm của bạn cùng PartTime Hue để lan tỏa cơ hội việc làm tốt đẹp đến cộng đồng sinh viên Huế.
+                        </p>
+                    </div>
+                    <button type="button" onclick="document.getElementById('open-suggest-modal-btn').click()" class="w-full py-2.5 px-3 bg-[#1256bb] hover:bg-[#0e4da8] active:scale-95 text-white font-semibold text-[13px] rounded-lg transition shadow-xs flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Gửi đề xuất liên kết nhóm</span>
+                    </button>
+                </div>
+
+                <!-- Box 2: Top nhóm nổi bật tuần này -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
+                    <div class="bg-white border-b border-[#f1f5f9] px-3.5 py-2.5 flex items-center gap-2 text-[#1e293b] font-bold text-[13.5px]">
+                        <i class="fa-solid fa-fire text-amber-500 text-sm"></i>
+                        <span>Nhiều tương tác nhất tuần</span>
+                    </div>
+                    <div class="divide-y divide-[#f8fafc] text-[12px]">
+                        <div class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-[#1e293b] truncate">Việc Làm Sinh Viên Huế</h4>
+                                <div class="text-[#64748b] text-[11px] mt-0.5">45.8k thành viên • 25 bài/ngày</div>
+                            </div>
+                            <span class="text-amber-600 bg-amber-50 text-[11px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">Top 1</span>
+                        </div>
+                        <div class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-[#1e293b] truncate">Part-time Huế - Việc Làm Thêm</h4>
+                                <div class="text-[#64748b] text-[11px] mt-0.5">32.4k thành viên • 18 bài/ngày</div>
+                            </div>
+                            <span class="text-slate-600 bg-slate-100 text-[11px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">Top 2</span>
+                        </div>
+                        <div class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-[#1e293b] truncate">Hội Gia Sư Sư Phạm Huế</h4>
+                                <div class="text-[#64748b] text-[11px] mt-0.5">18.6k thành viên • 10 lớp/ngày</div>
+                            </div>
+                            <span class="text-slate-600 bg-slate-100 text-[11px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">Top 3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 3: Hỗ trợ sinh viên -->
+                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] p-3.5 space-y-2 text-[12px]">
+                    <div class="flex items-center gap-2 font-bold text-[#1e293b] text-[13px]">
+                        <i class="fa-solid fa-headset text-[#1256bb]"></i>
+                        <span>Cần hỗ trợ xác minh?</span>
+                    </div>
+                    <p class="text-[#64748b] leading-relaxed">
+                        Nếu phát hiện tin tuyển dụng có dấu hiệu lừa đảo, bạn vui lòng chụp màn hình và gửi ngay cho ban quản trị.
+                    </p>
+                    <div class="pt-1 text-[#1256bb] font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope text-xs"></i>
+                        <span>hotro@parttimehue.com</span>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- ================= MODAL: ĐỀ XUẤT LIÊN KẾT NHÓM ================= -->
+    <div id="suggest-modal-backdrop" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
+    <div id="suggest-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden animate-scaleIn">
+            <div class="bg-[#1256bb] text-white px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-[15px]">
+                    <i class="fa-solid fa-circle-plus text-sm"></i>
+                    <span>Đề xuất liên kết nhóm Facebook</span>
+                </div>
+                <button id="close-suggest-modal-btn" type="button" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <form id="suggest-group-form" class="p-5 space-y-3.5">
+                <div>
+                    <label class="block text-[12px] font-bold text-[#475569] mb-1">Tên nhóm Facebook <span class="text-red-500">*</span></label>
+                    <input type="text" required placeholder="Ví dụ: Việc Làm Sinh Viên Ngoại Ngữ Huế..." class="w-full text-[13px] border border-[#cbd5e1] rounded-lg px-3 py-2 text-[#1e293b] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb]">
+                </div>
+
+                <div>
+                    <label class="block text-[12px] font-bold text-[#475569] mb-1">Đường dẫn nhóm (Link Facebook) <span class="text-red-500">*</span></label>
+                    <input type="url" required placeholder="https://facebook.com/groups/..." class="w-full text-[13px] border border-[#cbd5e1] rounded-lg px-3 py-2 text-[#1e293b] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[12px] font-bold text-[#475569] mb-1">Số thành viên ước tính</label>
+                        <input type="text" placeholder="10.000+" class="w-full text-[13px] border border-[#cbd5e1] rounded-lg px-3 py-2 text-[#1e293b] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb]">
+                    </div>
+                    <div>
+                        <label class="block text-[12px] font-bold text-[#475569] mb-1">Phân loại</label>
+                        <select class="w-full text-[13px] border border-[#cbd5e1] rounded-lg px-3 py-2 text-[#1e293b] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb]">
+                            <option>Việc làm Part-time</option>
+                            <option>Gia sư & Trợ giảng</option>
+                            <option>Cafe & Nhà hàng (F&B)</option>
+                            <option>Thực tập & Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[12px] font-bold text-[#475569] mb-1">Bạn là ai? (Admin hoặc Thành viên giới thiệu)</label>
+                    <input type="text" placeholder="Admin nhóm / Sinh viên ĐH Huế" class="w-full text-[13px] border border-[#cbd5e1] rounded-lg px-3 py-2 text-[#1e293b] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb]">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="document.getElementById('close-suggest-modal-btn').click()" class="px-4 py-2 border border-[#cbd5e1] text-[#64748b] hover:bg-[#f1f5f9] font-medium text-[12.5px] rounded-lg transition">
+                        Đóng
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-[#1256bb] hover:bg-[#0e4da8] active:scale-95 text-white font-semibold text-[13px] rounded-lg transition shadow-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Gửi thông tin nhóm</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ĐỒNG BỘ 100% ================= -->
+    <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
+            <div>
+                © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. Copyright.
+            </div>
+            <!-- Các mục liên kết nhanh -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
+                <a href="index.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-house text-[#1256bb] text-xs"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="groups.html" class="text-[#0f52ba] font-bold transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-facebook text-[#1256bb] text-xs"></i>
+                    <span>Nhóm Facebook</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="about.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
+                    <span>Về chúng tôi</span>
+                </a>
+                <span class="text-[#cbd5e1] select-none">•</span>
+                <a href="#lien-he" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-envelope text-[#1256bb] text-xs"></i>
+                    <span>Liên hệ</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MOBILE DRAWER MENU ================= -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-black/40 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-[85%] max-w-[340px] bg-[#edf3f8] z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+        
+        <!-- Header Drawer -->
+        <div class="p-3.5 bg-[#eaf2fc] border-b border-[#9ec5f7] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-users text-[#0f52ba] text-base"></i>
+                <span class="font-bold text-[15px] text-[#0f52ba]">Cộng đồng & Nhóm FB</span>
+            </div>
+            <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#64748b] hover:text-black shadow-xs transition" title="Đóng">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Nội dung cuộn bên trong Drawer -->
+        <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
+            <!-- Tìm kiếm việc làm trên mobile -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
+                <form id="mobile-search-form" action="index.html" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                    <input 
+                        id="mobile-search-input"
+                        name="q"
+                        type="text" 
+                        placeholder="Tìm kiếm công việc..." 
+                        class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
+                    >
+                    <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Điều hướng nhanh -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
+                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="groups.html" class="flex flex-col items-center gap-1 py-1 px-2 text-[#0f52ba] font-bold">
+                    <i class="fa-solid fa-users text-[#0f52ba] text-sm"></i>
+                    <span>Nhóm FB</span>
+                </a>
+                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
+                    <span>Về chúng tôi</span>
+                </a>
+            </div>
+
+            <!-- Phân loại nhóm trên mobile -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
+                <div class="bg-[#1256bb] text-white px-3 py-2 flex items-center gap-2 font-semibold text-[13px]">
+                    <i class="fa-solid fa-layer-group text-xs"></i>
+                    <span>Phân loại nhóm</span>
+                </div>
+                <div class="p-2 space-y-1 text-[12.5px]">
+                    <a href="groups.html" class="block p-2 rounded text-[#1256bb] font-semibold bg-[#eaf2fc]">Tất cả hội nhóm (12)</a>
+                    <a href="groups.html" class="block p-2 rounded text-[#475569] hover:bg-slate-50">Việc làm Part-time (5)</a>
+                    <a href="groups.html" class="block p-2 rounded text-[#475569] hover:bg-slate-50">Gia sư & Trợ giảng (3)</a>
+                    <a href="groups.html" class="block p-2 rounded text-[#475569] hover:bg-slate-50">Cafe & Nhà hàng (2)</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="../static/js/groups.js"></script>
+</body>
+</html>
