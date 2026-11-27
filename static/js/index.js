@@ -688,6 +688,45 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // ==========================================
+    // 6. GIẢ LẬP XEM THÊM NHÓM FACEBOOK NGUỒN
+    // ==========================================
+    function setupToggleGroups(btnId, containerId, textId, iconId) {
+        const btn = document.getElementById(btnId);
+        const container = document.getElementById(containerId);
+        const textElem = document.getElementById(textId);
+        const iconElem = document.getElementById(iconId);
+
+        if (!btn || !container) return;
+
+        let isExpanded = false;
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (!isExpanded) {
+                btn.disabled = true;
+                if (textElem) textElem.textContent = 'Đang tải thêm...';
+                if (iconElem) iconElem.className = 'fa-solid fa-spinner fa-spin text-[10px]';
+
+                setTimeout(() => {
+                    container.classList.remove('hidden');
+                    isExpanded = true;
+                    btn.disabled = false;
+                    if (textElem) textElem.textContent = 'Thu gọn danh sách nhóm';
+                    if (iconElem) iconElem.className = 'fa-solid fa-chevron-up text-[10px] transition-transform duration-200';
+                }, 250);
+            } else {
+                container.classList.add('hidden');
+                isExpanded = false;
+                if (textElem) textElem.textContent = 'Xem thêm 4 nhóm khác';
+                if (iconElem) iconElem.className = 'fa-solid fa-chevron-down text-[10px] transition-transform duration-200';
+            }
+        });
+    }
+
+    // Khởi tạo toggle nhóm cho cả Desktop và Mobile Drawer
+    setupToggleGroups('toggle-more-groups-btn', 'extra-groups-container', 'toggle-groups-text', 'toggle-groups-icon');
+    setupToggleGroups('mobile-toggle-more-groups-btn', 'mobile-extra-groups-container', 'mobile-toggle-groups-text', 'mobile-toggle-groups-icon');
+
     // Expose JobStore cho tiện ích tìm kiếm (utils/search.js) sử dụng
     window.JobStore = {
         mockJobsData,

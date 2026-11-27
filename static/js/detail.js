@@ -407,4 +407,35 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    // Giả lập Xem thêm nhóm Facebook nguồn
+    const toggleGroupsBtn = document.getElementById('toggle-more-groups-btn');
+    const extraGroupsContainer = document.getElementById('extra-groups-container');
+    const toggleGroupsText = document.getElementById('toggle-groups-text');
+    const toggleGroupsIcon = document.getElementById('toggle-groups-icon');
+
+    if (toggleGroupsBtn && extraGroupsContainer) {
+        let isExpanded = false;
+        toggleGroupsBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (!isExpanded) {
+                toggleGroupsBtn.disabled = true;
+                if (toggleGroupsText) toggleGroupsText.textContent = 'Đang tải thêm...';
+                if (toggleGroupsIcon) toggleGroupsIcon.className = 'fa-solid fa-spinner fa-spin text-[10px]';
+
+                setTimeout(() => {
+                    extraGroupsContainer.classList.remove('hidden');
+                    isExpanded = true;
+                    toggleGroupsBtn.disabled = false;
+                    if (toggleGroupsText) toggleGroupsText.textContent = 'Thu gọn danh sách nhóm';
+                    if (toggleGroupsIcon) toggleGroupsIcon.className = 'fa-solid fa-chevron-up text-[10px] transition-transform duration-200';
+                }, 250);
+            } else {
+                extraGroupsContainer.classList.add('hidden');
+                isExpanded = false;
+                if (toggleGroupsText) toggleGroupsText.textContent = 'Xem thêm 4 nhóm khác';
+                if (toggleGroupsIcon) toggleGroupsIcon.className = 'fa-solid fa-chevron-down text-[10px] transition-transform duration-200';
+            }
+        });
+    }
 });

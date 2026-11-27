@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chi tiết việc làm - PartTime Hue | Kết nối việc làm sinh viên Huế</title>
+    <link rel="icon" type="image/png" href="../static/image/logo.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Be Vietnam Pro -->
@@ -69,19 +70,11 @@
             <div class="flex items-center">
                 <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
                     <div class="flex-shrink-0">
-                        <svg width="40" height="34" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-8 sm:w-10 sm:h-9">
-                            <path d="M15 10V5.5C15 4.12 16.12 3 17.5 3H24.5C25.88 3 27 4.12 27 5.5V10" stroke="#0f52ba" stroke-width="3" stroke-linecap="round"/>
-                            <rect x="1" y="9.5" width="40" height="24" rx="4.5" fill="#0f52ba"/>
-                            <line x1="1" y1="21.5" x2="41" y2="21.5" stroke="#0b3e8c" stroke-width="1.2"/>
-                            <circle cx="21" cy="21.5" r="3" fill="#ffffff" />
-                        </svg>
+                        <img src="../static/image/logo.png" alt="PartTime Hue Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs">
                     </div>
                     <div>
                         <div class="text-[19px] sm:text-[21px] font-bold text-[#0f52ba] leading-none tracking-tight">
                             PartTime Hue
-                        </div>
-                        <div class="text-[10.5px] sm:text-[11.5px] text-[#334155] font-normal mt-0.5 sm:mt-1">
-                            Kết nối việc làm - Lan tỏa cơ hội
                         </div>
                     </div>
                 </a>
@@ -94,10 +87,6 @@
                     <a href="index.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-house text-[#0f52ba] text-xs"></i>
                         <span>Trang chủ</span>
-                    </a>
-                    <a href="groups.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
-                        <i class="fa-solid fa-users text-[#0f52ba] text-[13px]"></i>
-                        <span>Nhóm Facebook</span>
                     </a>
                     <a href="about.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
@@ -118,11 +107,6 @@
                             placeholder="Tìm kiếm công việc..." 
                             class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
                         >
-                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
-                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
-                        </button>
-                    </form>
-                </div>
                         <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
                             <i class="fa-solid fa-magnifying-glass text-xs"></i>
                         </button>
@@ -231,7 +215,7 @@
                             </div>
                             <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">6.3k+</span>
                         </a>
-                        <a href="groups.html" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=80&h=80&fit=crop" alt="Việc Làm Thêm - Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
                                 <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Thêm - Huế</span>
@@ -239,12 +223,48 @@
                             <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">5.9k+</span>
                         </a>
 
-                        <!-- Xem thêm nhóm -->
-                        <div class="pt-2 text-center border-t border-[#f1f5f9]">
-                            <a href="groups.html" class="text-[12px] font-semibold text-[#1256bb] hover:underline inline-flex items-center gap-1">
-                                <span>Xem thêm nhóm</span>
-                                <span>&rarr;</span>
+                        <!-- Nhóm mở rộng khi nhấn xem thêm (mặc định ẩn) -->
+                        <div id="extra-groups-container" class="hidden space-y-1 pt-1 border-t border-dashed border-[#e2e8f0]">
+                            <!-- Group 5 -->
+                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-6 h-6 rounded-full bg-[#059669] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">GS</div>
+                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Gia Sư Sư Phạm Huế</span>
+                                </div>
+                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">4.8k+</span>
                             </a>
+                            <!-- Group 6 -->
+                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-6 h-6 rounded-full bg-[#d97706] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">CF</div>
+                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Tuyển Dụng Cafe & Nhà Hàng</span>
+                                </div>
+                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">4.2k+</span>
+                            </a>
+                            <!-- Group 7 -->
+                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-6 h-6 rounded-full bg-[#7c3aed] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">SK</div>
+                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">PG - PB & Sự Kiện Cố Đô</span>
+                                </div>
+                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">3.6k+</span>
+                            </a>
+                            <!-- Group 8 -->
+                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-6 h-6 rounded-full bg-[#0284c7] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">OL</div>
+                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Online Sinh Viên</span>
+                                </div>
+                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">3.1k+</span>
+                            </a>
+                        </div>
+
+                        <!-- Nút bấm giả lập Xem thêm nhóm -->
+                        <div class="pt-2 text-center border-t border-[#f1f5f9]">
+                            <button type="button" id="toggle-more-groups-btn" class="text-[12px] font-semibold text-[#1256bb] hover:text-[#0c4399] hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1 px-2 rounded transition active:scale-95">
+                                <span id="toggle-groups-text">Xem thêm 4 nhóm khác</span>
+                                <i id="toggle-groups-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -546,11 +566,6 @@
                     <span>Trang chủ</span>
                 </a>
                 <span class="text-[#cbd5e1] select-none">•</span>
-                <a href="groups.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
-                    <i class="fa-brands fa-facebook text-[#1256bb] text-xs"></i>
-                    <span>Nhóm Facebook</span>
-                </a>
-                <span class="text-[#cbd5e1] select-none">•</span>
                 <a href="about.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
                     <span>Về chúng tôi</span>
@@ -599,15 +614,11 @@
 
             <!-- Điều hướng nhanh -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
-                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
                     <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
                     <span>Trang chủ</span>
                 </a>
-                <a href="groups.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
-                    <i class="fa-solid fa-users text-[#0f52ba] text-sm"></i>
-                    <span>Nhóm FB</span>
-                </a>
-                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-2 hover:text-[#0f52ba]">
+                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
                     <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
                     <span>Về chúng tôi</span>
                 </a>
@@ -617,5 +628,7 @@
 
     <!-- Scripts điều khiển trang chi tiết -->
     <script src="../static/js/detail.js"></script>
+    <!-- Tiện ích tìm kiếm & điều hướng thông minh -->
+    <script src="../static/js/utils/search.js"></script>
 </body>
 </html>

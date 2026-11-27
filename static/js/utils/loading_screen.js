@@ -131,12 +131,7 @@
                     <div class="loading-logo-ring"></div>
                     <div class="loading-logo-pulse"></div>
                     <div class="loading-logo-icon">
-                        <svg width="48" height="42" viewBox="0 0 42 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M15 10V5.5C15 4.12 16.12 3 17.5 3H24.5C25.88 3 27 4.12 27 5.5V10" stroke="#0f52ba" stroke-width="3" stroke-linecap="round"/>
-                            <rect x="1" y="9.5" width="40" height="24" rx="4.5" fill="#0f52ba"/>
-                            <line x1="1" y1="21.5" x2="41" y2="21.5" stroke="#0b3e8c" stroke-width="1.2"/>
-                            <circle cx="21" cy="21.5" r="3" fill="#ffffff" />
-                        </svg>
+                        <img src="../static/image/logo.png" alt="PartTime Hue Logo" class="w-12 h-12 object-contain drop-shadow-md">
                     </div>
                 </div>
 
