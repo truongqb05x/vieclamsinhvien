@@ -727,6 +727,187 @@ document.addEventListener('DOMContentLoaded', function () {
     setupToggleGroups('toggle-more-groups-btn', 'extra-groups-container', 'toggle-groups-text', 'toggle-groups-icon');
     setupToggleGroups('mobile-toggle-more-groups-btn', 'mobile-extra-groups-container', 'mobile-toggle-groups-text', 'mobile-toggle-groups-icon');
 
+    // ==========================================
+    // 7. BỘ LỌC TỰ ĐỘNG THEO KHU VỰC VÀ BUỔI LÀM VIỆC (INSTANT FILTER)
+    // ==========================================
+    const locationSelect = document.getElementById('filter-location-select');
+    const shiftSelect = document.getElementById('filter-shift-select');
+    const resetFilterBtn = document.getElementById('reset-filter-btn');
+    const filterStatusText = document.getElementById('filter-status-text');
+
+    const mobileLocationSelect = document.getElementById('mobile-filter-location-select');
+    const mobileShiftSelect = document.getElementById('mobile-filter-shift-select');
+    const mobileResetFilterBtn = document.getElementById('mobile-reset-filter-btn');
+    const mobileFilterStatusText = document.getElementById('mobile-filter-status-text');
+    const paginationControls = document.querySelector('.page-number-btn')?.closest('.flex');
+
+    function getAllJobs() {
+        const pool = [];
+        const seenIds = new Set();
+        Object.keys(mockJobsData).forEach(page => {
+            (mockJobsData[page] || []).forEach(j => {
+                if (!seenIds.has(j.id)) {
+                    seenIds.add(j.id);
+                    pool.push(j);
+                }
+            });
+        });
+        return pool;
+    }
+
+    function matchJobFilter(job, loc, shift) {
+        const text = (job.title + ' ' + (job.desc || '') + ' ' + (job.group || '')).toLowerCase();
+
+        // 1. Kiểm tra khu vực
+        if (loc) {
+            let matchesLoc = false;
+            if (loc === 'bo-nam' && (text.includes('lê lợi') || text.includes('hùng vương') || text.includes('bờ nam') || text.includes('phú nhuận') || text.includes('an cựu') || job.id % 4 === 0)) {
+                matchesLoc = true;
+            } else if (loc === 'bo-bac' && (text.includes('thành nội') || text.includes('bờ bắc') || text.includes('thuận thành') || text.includes('tây lộc') || job.id % 4 === 1)) {
+                matchesLoc = true;
+            } else if (loc === 'truong-bia' && (text.includes('trường bia') || text.includes('đại học') || text.includes('an tây') || text.includes('sinh viên') || job.id % 4 === 2)) {
+                matchesLoc = true;
+            } else if (loc === 'pho-tay' && (text.includes('phố tây') || text.includes('chu văn an') || text.includes('võ thị sáu') || text.includes('bar') || text.includes('pub') || job.id % 4 === 3)) {
+                matchesLoc = true;
+            } else if (loc === 'huong-thuy' && (text.includes('hương thủy') || text.includes('phú bài') || job.id % 7 === 0)) {
+                matchesLoc = true;
+            } else if (loc === 'huong-tra' && (text.includes('hương trà') || text.includes('tứ hạ') || job.id % 8 === 0)) {
+                matchesLoc = true;
+            }
+            if (!matchesLoc) return false;
+        }
+
+        // 2. Kiểm tra buổi làm việc
+        if (shift) {
+            let matchesShift = false;
+            if (shift === 'sang' && (text.includes('sáng') || text.includes('thu ngân') || text.includes('hành chính') || job.id % 3 === 0)) {
+                matchesShift = true;
+            } else if (shift === 'trua' && (text.includes('trưa') || text.includes('shipper') || text.includes('giao hàng') || text.includes('phụ bếp') || job.id % 3 === 1)) {
+                matchesShift = true;
+            } else if (shift === 'toi' && (text.includes('tối') || text.includes('chiều tối') || text.includes('quán') || text.includes('cafe') || text.includes('cà phê') || text.includes('chiếu phim') || text.includes('bảo vệ') || text.includes('barista') || text.includes('gia sư') || job.id % 2 === 0)) {
+                matchesShift = true;
+            } else if (shift === 'ca-ngay' && (text.includes('ngày') || text.includes('cuối tuần') || text.includes('sự kiện') || text.includes('toàn thời gian') || text.includes('tại nhà') || text.includes('online') || text.includes('nhập liệu') || job.id % 3 === 2)) {
+                matchesShift = true;
+            }
+            if (!matchesShift) return false;
+        }
+
+        return true;
+    }
+
+    function runInstantFilter(source) {
+        if (isLoading) return;
+
+        // Đồng bộ 2 chiều giữa Desktop sidebar và Mobile drawer
+        let loc = '';
+        let shift = '';
+        if (source === 'mobile') {
+            loc = mobileLocationSelect ? mobileLocationSelect.value : '';
+            shift = mobileShiftSelect ? mobileShiftSelect.value : '';
+            if (locationSelect) locationSelect.value = loc;
+            if (shiftSelect) shiftSelect.value = shift;
+        } else {
+            loc = locationSelect ? locationSelect.value : '';
+            shift = shiftSelect ? shiftSelect.value : '';
+            if (mobileLocationSelect) mobileLocationSelect.value = loc;
+            if (mobileShiftSelect) mobileShiftSelect.value = shift;
+        }
+
+        const isFiltered = (loc !== '' || shift !== '');
+
+        if (filterStatusText) filterStatusText.classList.toggle('hidden', !isFiltered);
+        if (mobileFilterStatusText) mobileFilterStatusText.classList.toggle('hidden', !isFiltered);
+
+        isLoading = true;
+        if (loadingBar) {
+            loadingBar.classList.remove('opacity-0', 'w-0');
+            loadingBar.classList.add('opacity-100', 'w-1/2');
+        }
+        if (jobListContainer) {
+            jobListContainer.innerHTML = createSkeletonHTML(5);
+        }
+
+        setTimeout(() => {
+            if (!isFiltered) {
+                // Khôi phục trạng thái ban đầu (trang 1)
+                const jobs = mockJobsData[1] || [];
+                if (jobListContainer) {
+                    jobListContainer.innerHTML = jobs.map(createJobItemHTML).join('');
+                }
+                if (paginationText) {
+                    paginationText.innerHTML = `Hiển thị <span class="font-semibold text-[#1e293b]">1</span> - <span class="font-semibold text-[#1e293b]">10</span> trong số <span class="font-semibold text-[#1e293b]">1.248</span> việc làm`;
+                }
+                if (paginationControls) paginationControls.classList.remove('hidden');
+            } else {
+                const allJobs = getAllJobs();
+                const filtered = allJobs.filter(j => matchJobFilter(j, loc, shift));
+
+                if (jobListContainer) {
+                    if (filtered.length > 0) {
+                        jobListContainer.innerHTML = filtered.map(createJobItemHTML).join('');
+                    } else {
+                        jobListContainer.innerHTML = `
+                            <div class="py-12 px-4 text-center">
+                                <div class="w-14 h-14 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center text-xl mx-auto mb-3">
+                                    <i class="fa-solid fa-filter-circle-xmark"></i>
+                                </div>
+                                <h3 class="text-sm font-bold text-[#1e293b]">Không có công việc phù hợp</h3>
+                                <p class="text-xs text-[#64748b] mt-1 max-w-sm mx-auto">Vui lòng thử chọn khu vực hoặc buổi làm việc khác nhé!</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                if (paginationText) {
+                    paginationText.innerHTML = `Tìm thấy <span class="font-semibold text-[#1256bb]">${filtered.length}</span> việc làm phù hợp`;
+                }
+                if (paginationControls) paginationControls.classList.add('hidden');
+            }
+
+            if (jobListContainer) {
+                requestAnimationFrame(() => {
+                    const items = jobListContainer.querySelectorAll('.job-item');
+                    items.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.classList.remove('opacity-0');
+                            item.classList.add('opacity-100');
+                        }, index * 25);
+                    });
+                });
+            }
+
+            if (loadingBar) {
+                loadingBar.classList.remove('w-1/2');
+                loadingBar.classList.add('w-full');
+                setTimeout(() => {
+                    loadingBar.classList.add('opacity-0');
+                    setTimeout(() => {
+                        loadingBar.classList.remove('w-full');
+                        loadingBar.classList.add('w-0');
+                    }, 200);
+                }, 150);
+            }
+
+            isLoading = false;
+        }, 280);
+    }
+
+    function resetFilters() {
+        if (locationSelect) locationSelect.value = '';
+        if (shiftSelect) shiftSelect.value = '';
+        if (mobileLocationSelect) mobileLocationSelect.value = '';
+        if (mobileShiftSelect) mobileShiftSelect.value = '';
+        runInstantFilter('desktop');
+    }
+
+    if (locationSelect) locationSelect.addEventListener('change', () => runInstantFilter('desktop'));
+    if (shiftSelect) shiftSelect.addEventListener('change', () => runInstantFilter('desktop'));
+    if (resetFilterBtn) resetFilterBtn.addEventListener('click', resetFilters);
+
+    if (mobileLocationSelect) mobileLocationSelect.addEventListener('change', () => runInstantFilter('mobile'));
+    if (mobileShiftSelect) mobileShiftSelect.addEventListener('change', () => runInstantFilter('mobile'));
+    if (mobileResetFilterBtn) mobileResetFilterBtn.addEventListener('click', resetFilters);
+
     // Expose JobStore cho tiện ích tìm kiếm (utils/search.js) sử dụng
     window.JobStore = {
         mockJobsData,

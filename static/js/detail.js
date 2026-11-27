@@ -408,6 +408,41 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Toggle Dropdown Liên hệ (Zalo & Facebook)
+    const contactBtn = document.getElementById('contact-btn');
+    const contactDropdown = document.getElementById('contact-dropdown');
+    const contactArrow = document.getElementById('contact-arrow');
+
+    if (contactBtn && contactDropdown) {
+        contactBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            contactDropdown.classList.toggle('hidden');
+            if (contactArrow) {
+                contactArrow.classList.toggle('rotate-180');
+            }
+        });
+
+        // Đóng dropdown khi click ra ngoài
+        document.addEventListener('click', function (e) {
+            if (!contactDropdown.contains(e.target) && e.target !== contactBtn) {
+                contactDropdown.classList.add('hidden');
+                if (contactArrow) {
+                    contactArrow.classList.remove('rotate-180');
+                }
+            }
+        });
+
+        // Đóng khi bấm Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                contactDropdown.classList.add('hidden');
+                if (contactArrow) {
+                    contactArrow.classList.remove('rotate-180');
+                }
+            }
+        });
+    }
+
     // Giả lập Xem thêm nhóm Facebook nguồn
     const toggleGroupsBtn = document.getElementById('toggle-more-groups-btn');
     const extraGroupsContainer = document.getElementById('extra-groups-container');

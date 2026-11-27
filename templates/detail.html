@@ -60,6 +60,7 @@
 
     <!-- Khởi tạo màn hình Loading giả lập ngay khi bắt đầu nạp trang -->
     <script src="../static/js/utils/loading_screen.js"></script>
+    <script src="../static/js/utils/image_modal.js"></script>
     <script src="../static/js/app.js"></script>
 
     <!-- Top Navigation Header -->
@@ -269,33 +270,17 @@
                     </div>
                 </div>
 
-                <!-- Box 3: Mẹo nhỏ (như mẫu ảnh) -->
-                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] p-4 text-[#334155]">
-                    <div class="flex items-center gap-2 font-bold text-[13px] text-[#1e293b] mb-1.5">
-                        <span class="text-amber-500 text-sm">💡</span>
-                        <span>Mẹo nhỏ</span>
-                    </div>
-                    <p class="text-[12px] text-[#64748b] leading-relaxed">
-                        Nhấn vào tiêu đề để xem chi tiết bài đăng gốc trên Facebook nhé! 😊
-                    </p>
-                </div>
-
             </aside>
 
             <!-- ================= CENTER COLUMN (Chi tiết việc làm) ================= -->
             <section class="w-full min-w-0 space-y-3.5">
                 
-                <!-- Thanh điều hướng Back & Trạng thái tuyển dụng -->
+                <!-- Thanh điều hướng Back -->
                 <div class="flex items-center justify-between gap-3">
                     <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#cbd5e1] text-[12.5px] font-semibold text-[#334155] hover:text-[#1256bb] hover:border-[#1256bb] hover:bg-[#f8fafc] transition shadow-2xs">
                         <i class="fa-solid fa-arrow-left text-xs"></i>
                         <span>Quay lại danh sách</span>
                     </a>
-
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[12px] font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Đang tuyển</span>
-                    </div>
                 </div>
 
                 <!-- Card chính hiển thị thông tin chi tiết -->
@@ -303,7 +288,7 @@
                     
                     <!-- Header Card: Ảnh thumbnail + Tiêu đề + Huy hiệu meta -->
                     <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-                        <img id="job-detail-img" src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop" alt="Thumbnail việc làm" class="w-full sm:w-44 h-40 sm:h-32 rounded-lg object-cover flex-shrink-0 border border-slate-200 shadow-xs">
+                        <img id="job-detail-img" src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop" alt="Thumbnail việc làm" class="w-full sm:w-44 h-40 sm:h-32 rounded-lg object-cover flex-shrink-0 border border-slate-200 shadow-xs cursor-pointer hover:opacity-90 active:scale-98 transition zoomable-img" title="Nhấn để xem ảnh phóng to">
                         
                         <div class="min-w-0 flex-1">
                             <h1 id="job-detail-title" class="text-[18px] sm:text-[21px] font-bold text-[#1e293b] leading-tight">
@@ -339,10 +324,8 @@
 
                     <!-- Phần 1: Thông tin công việc -->
                     <div class="space-y-3.5">
-                        <div class="flex items-center gap-2.5 text-[15px] font-bold text-[#1e293b]">
-                            <div class="w-6 h-6 rounded-md bg-[#eaf2fc] text-[#1256bb] flex items-center justify-center text-xs">
-                                <i class="fa-solid fa-briefcase"></i>
-                            </div>
+                        <div class="flex items-center gap-2 text-[15px] font-bold text-[#1e293b]">
+                            <i class="fa-solid fa-briefcase text-[#1256bb] text-base"></i>
                             <h2>Thông tin công việc</h2>
                         </div>
 
@@ -396,10 +379,8 @@
 
                     <!-- Phần 2: Mô tả công việc -->
                     <div class="space-y-3">
-                        <div class="flex items-center gap-2.5 text-[15px] font-bold text-[#1e293b]">
-                            <div class="w-6 h-6 rounded-md bg-[#eaf2fc] text-[#1256bb] flex items-center justify-center text-xs">
-                                <i class="fa-solid fa-file-lines"></i>
-                            </div>
+                        <div class="flex items-center gap-2 text-[15px] font-bold text-[#1e293b]">
+                            <i class="fa-solid fa-file-lines text-[#1256bb] text-base"></i>
                             <h2>Mô tả công việc</h2>
                         </div>
                         <ul id="job-desc-list" class="space-y-2 text-[13px] text-[#475569] leading-relaxed pl-1">
@@ -422,10 +403,8 @@
 
                     <!-- Phần 3: Yêu cầu ứng tuyển -->
                     <div class="space-y-3">
-                        <div class="flex items-center gap-2.5 text-[15px] font-bold text-[#1e293b]">
-                            <div class="w-6 h-6 rounded-md bg-[#eaf2fc] text-[#1256bb] flex items-center justify-center text-xs">
-                                <i class="fa-solid fa-circle-check"></i>
-                            </div>
+                        <div class="flex items-center gap-2 text-[15px] font-bold text-[#1e293b]">
+                            <i class="fa-solid fa-circle-check text-[#1256bb] text-base"></i>
                             <h2>Yêu cầu ứng tuyển</h2>
                         </div>
                         <ul id="job-req-list" class="space-y-2 text-[13px] text-[#475569] leading-relaxed pl-1">
@@ -444,17 +423,53 @@
                         </ul>
                     </div>
 
-                    <!-- Action Buttons: Ứng tuyển ngay & Lưu tin -->
-                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                        <button id="apply-btn" type="button" class="w-full sm:w-auto bg-[#1256bb] hover:bg-[#0e4da8] active:scale-98 text-white font-bold text-[14px] px-8 py-3 rounded-full transition shadow-md flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane text-xs"></i>
-                            <span>Ứng tuyển ngay</span>
-                        </button>
+                    <!-- Action Buttons: Liên hệ & Xem bài viết gốc (Cùng kích thước) -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative">
                         
-                        <button id="save-btn" type="button" class="w-full sm:w-auto bg-white border border-[#cbd5e1] hover:bg-[#f8fafc] text-[#334155] font-semibold text-[13.5px] px-6 py-3 rounded-full transition shadow-2xs flex items-center justify-center gap-2">
-                            <i class="fa-regular fa-bookmark text-[#64748b]"></i>
-                            <span>Lưu tin</span>
-                        </button>
+                        <!-- Wrapper nút Liên hệ & Dropdown Zalo / Facebook -->
+                        <div class="relative w-full sm:w-[180px]">
+                            <button id="contact-btn" type="button" class="w-full bg-[#1256bb] hover:bg-[#0e4da8] active:scale-98 text-white font-bold text-[13.5px] py-2.5 sm:py-3 rounded-full transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-phone text-xs"></i>
+                                <span>Liên hệ</span>
+                                <i id="contact-arrow" class="fa-solid fa-chevron-up text-[10px] transition-transform duration-200"></i>
+                            </button>
+
+                            <!-- Dropdown Menu Zalo & Facebook -->
+                            <div id="contact-dropdown" class="hidden absolute bottom-full left-0 sm:left-1/2 sm:-translate-x-1/2 mb-2 w-full sm:w-[220px] bg-white rounded-xl shadow-xl border border-[#cbdff8] p-1.5 z-30 transition-all">
+                                <div class="px-2.5 py-1.5 text-[11px] font-bold text-[#64748b] uppercase tracking-wider border-b border-slate-100">
+                                    Chọn kênh liên hệ
+                                </div>
+                                
+                                <!-- Zalo Option -->
+                                <a href="https://zalo.me/0901234567" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-blue-50 text-[13px] font-semibold text-[#1e293b] hover:text-[#0068ff] transition group no-underline">
+                                    <div class="w-7 h-7 rounded-full bg-[#0068ff] text-white flex items-center justify-center font-bold text-[11px] flex-shrink-0 shadow-2xs">
+                                        Z
+                                    </div>
+                                    <div class="flex-1 min-w-0 text-left">
+                                        <div class="text-[12.5px] group-hover:text-[#0068ff] font-bold">Chat Zalo</div>
+                                        <div class="text-[10.5px] text-[#64748b] font-normal">Nhắn tin Zalo trực tiếp</div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#94a3b8] group-hover:text-[#0068ff]"></i>
+                                </a>
+
+                                <!-- Facebook Messenger Option -->
+                                <a href="https://m.me/parttimehue" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-blue-50 text-[13px] font-semibold text-[#1e293b] hover:text-[#1877f2] transition group no-underline">
+                                    <div class="w-7 h-7 rounded-full bg-[#1877f2] text-white flex items-center justify-center text-xs flex-shrink-0 shadow-2xs">
+                                        <i class="fa-brands fa-facebook-messenger"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0 text-left">
+                                        <div class="text-[12.5px] group-hover:text-[#1877f2] font-bold">Facebook</div>
+                                        <div class="text-[10.5px] text-[#64748b] font-normal">Nhắn tin qua Messenger</div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#94a3b8] group-hover:text-[#1877f2]"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" id="view-original-btn" class="w-full sm:w-[180px] bg-white border border-[#cbd5e1] hover:bg-[#f8fafc] active:scale-98 text-[#334155] font-semibold text-[13px] sm:text-[13.5px] py-2.5 sm:py-3 rounded-full transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer no-underline">
+                            <i class="fa-brands fa-facebook text-[#1877f2] text-sm"></i>
+                            <span>Xem bài viết gốc</span>
+                        </a>
                     </div>
 
                 </div>
@@ -557,7 +572,7 @@
     <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
             <div>
-                © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. Copyright.
+                © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. All rights reserved.
             </div>
             <!-- Các mục liên kết nhanh -->
             <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">

@@ -4,7 +4,7 @@
  */
 
 (function () {
-    // Gọi hàm initLoadingScreen từ tiện ích loading_screen (thời gian 2 giây)
+    // Khởi chạy màn hình Loading Screen
     if (typeof window !== 'undefined' && typeof window.initLoadingScreen === 'function') {
         window.initLoadingScreen({ duration: 2000 });
     }
