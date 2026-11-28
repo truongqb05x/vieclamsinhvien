@@ -122,6 +122,65 @@ def get_warnings():
         'stats': stats
     }), 200
 
+@api_bp.route('/warnings', methods=['POST'])
+def create_warning():
+    """API gửi bài viết cảnh báo mới với hỗ trợ tải lên nhiều ảnh"""
+    import os
+    import uuid
+    from werkzeug.utils import secure_filename
+    from src.services.warning_service import WarningService
+
+    # Hỗ trợ cả multipart/form-data và application/json
+    if request.is_json:
+        data = request.get_json() or {}
+        title = data.get('title', '').strip()
+        category = data.get('category', 'canh-bao-viec-lam').strip()
+        content = data.get('content', '').strip()
+        image_urls = data.get('images', [])
+    else:
+        title = request.form.get('title', '').strip()
+        category = request.form.get('category', 'canh-bao-viec-lam').strip()
+        content = request.form.get('content', '').strip()
+        
+        # Xử lý các file ảnh được tải lên
+        image_urls = []
+        uploaded_files = request.files.getlist('images') or request.files.getlist('image')
+        upload_folder = os.path.join('static', 'uploads', 'warnings')
+        os.makedirs(upload_folder, exist_ok=True)
+
+        for file in uploaded_files:
+            if file and file.filename:
+                orig_name = secure_filename(file.filename) or 'image.jpg'
+                ext = os.path.splitext(orig_name)[1].lower() or '.jpg'
+                unique_name = f"{uuid.uuid4().hex[:12]}_{orig_name}"
+                save_path = os.path.join(upload_folder, unique_name)
+                file.save(save_path)
+                image_urls.append(f"/static/uploads/warnings/{unique_name}")
+
+    if not title:
+        return jsonify({'success': False, 'message': 'Vui lòng nhập tiêu đề cảnh báo'}), 400
+
+    if not content:
+        return jsonify({'success': False, 'message': 'Vui lòng nhập nội dung chi tiết cảnh báo'}), 400
+
+    new_id = WarningService.create_warning(
+        title=title,
+        content=content,
+        category_slug=category,
+        image_urls=image_urls,
+        author_name='Người dùng ẩn danh'
+    )
+
+    new_post = WarningService.get_warning_by_id(new_id, increment_view=False)
+    redirect_url = new_post['detail_url'] if new_post else f'/canh-bao/{new_id}'
+
+    return jsonify({
+        'success': True,
+        'message': 'Đã gửi bài viết cảnh báo thành công',
+        'warning_id': new_id,
+        'redirect_url': redirect_url
+    }), 201
+
 @api_bp.route('/warnings/<int:warning_id>', methods=['GET'])
 def get_warning_detail(warning_id):
     """API lấy chi tiết bài viết cảnh báo kèm bài liên quan và bình luận"""
@@ -148,7 +207,7 @@ def add_warning_comment(warning_id):
     """API gửi bình luận bài viết cảnh báo"""
     from src.services.warning_service import WarningService
     data = request.get_json(silent=True) or request.form
-    author_name = data.get('author_name', '').strip() or 'Bạn đọc ẩn danh'
+    author_name = data.get('author_name', '').strip() or 'Người dùng ẩn danh'
     content = data.get('content', '').strip()
 
     if not content:

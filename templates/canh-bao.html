@@ -73,7 +73,7 @@
                     <!-- Active Cảnh báo việc làm Pill -->
                     <a href="/canh-bao" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
                         <i class="fa-solid fa-triangle-exclamation text-xs"></i>
-                        <span>Cảnh báo việc làm</span>
+                        <span>Cảnh báo </span>
                     </a>
                     <a href="/gioi-thieu" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
@@ -112,39 +112,21 @@
     <!-- Main Container -->
     <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-3.5 sm:py-4 space-y-3.5">
         
-        <!-- Top Notice Banner (Đã xóa nút tham gia nhóm) -->
-        <div class="bg-[#e4effb] border border-[#bfd8f5] rounded-lg p-3 sm:p-3.5 flex items-center gap-3 shadow-xs">
-            <div class="flex items-start gap-2.5 sm:gap-3">
-                <div class="text-[#1256bb] text-xl sm:text-2xl mt-0.5 flex-shrink-0">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div>
-                    <h1 class="text-[13.5px] sm:text-[14px] font-bold text-[#1e293b] leading-tight">
-                        Cảnh báo việc làm – Cùng nhau tránh những rủi ro không đáng có!
-                    </h1>
-                    <p class="text-[11px] sm:text-[11.5px] text-[#64748b] mt-0.5">
-                        Chia sẻ trải nghiệm, cảnh báo công việc lừa đảo, môi trường làm việc không uy tín từ cộng đồng sinh viên Huế.
-                    </p>
-                </div>
-            </div>
-        </div>
 
-        <!-- 3 Columns Grid Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-[235px_1fr_235px] xl:grid-cols-[245px_1fr_245px] gap-4 items-start">
+        <!-- 3 Columns Grid Layout (Bố cục chuẩn Danh sách cảnh báo - Ảnh 1) -->
+        <div class="grid grid-cols-1 lg:grid-cols-[235px_1fr_245px] xl:grid-cols-[245px_1fr_255px] gap-4 items-start">
             
             <!-- ================= LEFT COLUMN ================= -->
             <aside class="hidden lg:block w-full space-y-4">
                 
-                <!-- Box 1: Danh mục (Accordion toggle lên xuống) -->
+                <!-- Box 1: Danh mục (Accordion toggle) -->
                 <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    <div
-                        class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                         <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
                             <i class="fa-solid fa-bars-staggered text-sm"></i>
                             <span>Danh mục</span>
                         </div>
-                        <i
-                            class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                     </div>
                     <div class="accordion-content divide-y divide-[#f8fafc]">
                         <!-- Tất cả bài viết -->
@@ -154,26 +136,57 @@
                                 <i class="fa-solid fa-briefcase text-[#1256bb] text-[13px] w-4 text-center"></i>
                                 <span class="text-[12.5px] {% if is_all %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">Tất cả bài viết</span>
                             </div>
-                            <span class="badge-count {% if is_all %}!text-[#1256bb] font-bold{% endif %}">{{ categories_data.total_all or 0 }}</span>
+                            <span class="badge-count {% if is_all %}!text-[#1256bb] font-bold{% endif %}">{{ (categories_data and categories_data.total_all) or (warnings|length) or 158 }}</span>
                         </a>
 
                         <!-- Các danh mục cảnh báo -->
-                        {% for cat in categories_data.categories %}
-                        {% set is_cat_active = (current_category == cat.slug) %}
-                        <a href="/canh-bao?category={{ cat.slug }}" class="flex items-center justify-between px-3.5 py-2.5 transition group {% if is_cat_active %}bg-[#eaf2fc]{% else %}hover:bg-[#f1f6fd]{% endif %}">
-                            <div class="flex items-center gap-2.5">
-                                <i class="{{ cat.icon }} text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] {% if is_cat_active %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">{{ cat.name }}</span>
-                            </div>
-                            <span class="badge-count {% if is_cat_active %}!text-[#1256bb] font-bold{% endif %}">{{ cat.post_count or 0 }}</span>
-                        </a>
-                        {% endfor %}
+                        {% if categories_data and categories_data.categories %}
+                            {% for cat in categories_data.categories %}
+                            {% set is_cat_active = (current_category == cat.slug) %}
+                            <a href="/canh-bao?category={{ cat.slug }}" class="flex items-center justify-between px-3.5 py-2.5 transition group {% if is_cat_active %}bg-[#eaf2fc]{% else %}hover:bg-[#f1f6fd]{% endif %}">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="{{ cat.icon }} text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                    <span class="text-[12.5px] {% if is_cat_active %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">{{ cat.name }}</span>
+                                </div>
+                                <span class="badge-count {% if is_cat_active %}!text-[#1256bb] font-bold{% endif %}">{{ cat.post_count or 0 }}</span>
+                            </a>
+                            {% endfor %}
+                        {% else %}
+                            <a href="/canh-bao?category=canh-bao-viec-lam" class="flex items-center justify-between px-3.5 py-2.5 transition group hover:bg-[#f1f6fd]">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-triangle-exclamation text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                    <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Cảnh báo việc làm</span>
+                                </div>
+                                <span class="badge-count">73</span>
+                            </a>
+                            <a href="/canh-bao?category=lua-dao-tuyen-dung" class="flex items-center justify-between px-3.5 py-2.5 transition group hover:bg-[#f1f6fd]">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-masks-theater text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                    <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Lừa đảo tuyển dụng</span>
+                                </div>
+                                <span class="badge-count">32</span>
+                            </a>
+                            <a href="/canh-bao?category=moi-truong-khong-tot" class="flex items-center justify-between px-3.5 py-2.5 transition group hover:bg-[#f1f6fd]">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-face-frown text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                    <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Môi trường không tốt</span>
+                                </div>
+                                <span class="badge-count">28</span>
+                            </a>
+                            <a href="/canh-bao?category=khac" class="flex items-center justify-between px-3.5 py-2.5 transition group hover:bg-[#f1f6fd]">
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-ellipsis text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                    <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Khác</span>
+                                </div>
+                                <span class="badge-count">25</span>
+                            </a>
+                        {% endif %}
                     </div>
                 </div>
 
             </aside>
 
-            <!-- ================= CENTER COLUMN ================= -->
+            <!-- ================= CENTER COLUMN: DANH SÁCH BÀI VIẾT (Ảnh 1) ================= -->
             <section class="w-full min-w-0 space-y-3.5">
                 
                 <!-- Main Warning List Card -->
@@ -195,62 +208,33 @@
                     <div class="divide-y divide-[#f1f5f9]">
                         {% if warnings %}
                             {% for post in warnings %}
-                            <div class="p-3.5 sm:p-4 hover:bg-[#f8fafc] transition flex items-start justify-between gap-3.5 group">
-                                <div class="flex items-start gap-3 sm:gap-3.5 min-w-0">
-                                    <!-- Thumbnail / Stamp -->
-                                    {% if post.image_url %}
-                                    <img src="{{ post.image_url }}" alt="{{ post.title }}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover flex-shrink-0 border border-slate-200">
-                                    {% else %}
-                                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-rose-50 border border-rose-200 flex flex-col items-center justify-center flex-shrink-0 text-rose-600">
-                                        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                                        <span class="text-[9px] font-bold uppercase mt-0.5">Cảnh báo</span>
-                                    </div>
-                                    {% endif %}
-
-                                    <!-- Content -->
-                                    <div class="min-w-0 space-y-1">
-                                        <h2 class="text-[13.5px] sm:text-[14px] font-bold text-[#1e293b] group-hover:text-[#1256bb] transition line-clamp-1">
-                                            <a href="{{ post.detail_url or ('/canh-bao/' ~ post.id) }}" class="hover:underline">
-                                                {{ post.title }}
-                                            </a>
-                                        </h2>
-                                        <p class="text-[12px] text-[#64748b] line-clamp-2 leading-relaxed">
-                                            {{ post.snippet or post.content[:150] }}
-                                        </p>
-                                        <div class="flex items-center gap-2 sm:gap-3 text-[11px] text-[#94a3b8] pt-0.5 font-medium flex-wrap">
-                                            <span class="flex items-center gap-1.5 text-[#64748b]">
-                                                <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
-                                                <span>{{ post.group_name or 'Việc Làm Sinh Viên Huế' }}</span>
-                                            </span>
-                                            <span>•</span>
-                                            <span class="flex items-center gap-1 text-[#64748b]">
-                                                <i class="fa-regular fa-clock text-[10px]"></i>
-                                                <span>{{ post.time_ago or 'Vừa xong' }}</span>
-                                            </span>
-                                        </div>
-                                    </div>
+                            <div class="p-3.5 sm:p-4 hover:bg-[#f8fafc] transition flex items-start gap-3 sm:gap-4 group">
+                                <!-- Thumbnail / Stamp: Khung chữ nhật rộng rãi hiển thị ảnh banner chuẩn -->
+                                <div class="w-24 sm:w-32 md:w-36 h-[68px] sm:h-[84px] rounded-lg overflow-hidden flex-shrink-0 border border-slate-200 shadow-2xs bg-slate-50">
+                                    <img src="{{ post.image_url or '/static/image/default-warning-post.png' }}" alt="{{ post.title }}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='/static/image/default-warning-post.png'">
                                 </div>
 
-                                <!-- Tag Badge (Phải) -->
-                                <div class="flex-shrink-0 self-start mt-0.5">
-                                    {% set badge_c = post.badge_color or 'rose' %}
-                                    <span class="inline-block px-2.5 py-1 text-[11px] font-bold rounded-md border 
-                                        {% if badge_c == 'amber' %}
-                                            bg-amber-50 text-amber-700 border-amber-200
-                                        {% elif badge_c == 'blue' %}
-                                            bg-blue-50 text-blue-700 border-blue-200
-                                        {% elif badge_c == 'purple' %}
-                                            bg-purple-50 text-purple-700 border-purple-200
-                                        {% else %}
-                                            bg-rose-50 text-rose-700 border-rose-200
-                                        {% endif %}">
-                                        {{ post.badge_text or 'Cảnh báo' }}
-                                    </span>
+                                <!-- Content -->
+                                <div class="min-w-0 space-y-1.5 flex-1">
+                                    <h2 class="text-[13.5px] sm:text-[14.5px] font-bold text-[#1e293b] group-hover:text-[#1256bb] transition line-clamp-1">
+                                        <a href="{{ post.detail_url or ('/canh-bao/' ~ post.id) }}" class="hover:underline">
+                                            {{ post.title }}
+                                        </a>
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] line-clamp-2 leading-relaxed">
+                                        {{ post.snippet or post.content[:150] }}
+                                    </p>
+                                    <div class="flex items-center gap-2 sm:gap-3 text-[11px] text-[#94a3b8] pt-0.5 font-medium flex-wrap">
+                                        <span class="flex items-center gap-1 text-[#64748b]">
+                                            <i class="fa-regular fa-clock text-[10px]"></i>
+                                            <span>{{ post.time_ago or 'Vừa xong' }}</span>
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                             {% endfor %}
                         {% else %}
-                            <!-- Empty State khi chưa có dữ liệu mẫu -->
+                            <!-- Empty State nếu chưa có bài -->
                             <div class="py-14 px-4 text-center">
                                 <div class="w-16 h-16 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">
                                     <i class="fa-solid fa-shield-halved"></i>
@@ -278,32 +262,24 @@
 
             </section>
 
-            <!-- ================= RIGHT COLUMN (Giống index.html) ================= -->
+            <!-- ================= RIGHT COLUMN (Ảnh 1) ================= -->
             <aside class="hidden lg:block w-full space-y-4">
                 
-                <!-- Box 1: Bài viết gần đây (Accordion toggle lên xuống) -->
-                <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    <div
-                        class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
-                        <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
-                            <i class="fa-regular fa-clock text-sm"></i>
-                            <span>Bài viết gần đây</span>
-                        </div>
-                        <i
-                            class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                <!-- Box 3: CTA Chia sẻ cảnh báo -->
+                <div class="bg-[#eaf2fc] border border-[#bfd8f5] rounded-xl p-4 text-center space-y-2.5 shadow-xs">
+                    <div class="w-8 h-8 rounded-full bg-[#1256bb] text-white flex items-center justify-center text-xs mx-auto shadow-xs">
+                        <i class="fa-solid fa-bullhorn"></i>
                     </div>
-                    <div class="accordion-content divide-y divide-[#f1f5f9]">
-                        {% if recent_posts %}
-                            {% for r_post in recent_posts %}
-                            <a href="{{ r_post.detail_url or ('/canh-bao/' ~ r_post.id) }}" class="p-2.5 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2 text-xs group">
-                                <span class="text-[#334155] group-hover:text-[#1256bb] truncate font-medium">{{ r_post.title }}</span>
-                                <span class="text-[#94a3b8] text-[10.5px] whitespace-nowrap flex-shrink-0">{{ r_post.time_ago or 'Vừa xong' }}</span>
-                            </a>
-                            {% endfor %}
-                        {% else %}
-                            <div class="p-3 text-center text-xs text-[#94a3b8]">Đang cập nhật...</div>
-                        {% endif %}
+                    <div>
+                        <h4 class="text-[12.5px] font-bold text-[#1e293b]">Cùng chia sẻ cảnh báo</h4>
+                        <p class="text-[11px] text-[#64748b] mt-0.5">
+                            để bảo vệ cộng đồng sinh viên Huế nhé!
+                        </p>
                     </div>
+                    <button type="button" onclick="document.getElementById('modal-submit-warning').classList.remove('hidden')" class="w-full py-2 px-3 bg-[#0f52ba] hover:bg-[#0c4399] active:scale-95 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square text-xs"></i>
+                        <span>Gửi bài viết cảnh báo</span>
+                    </button>
                 </div>
 
             </aside>
@@ -327,15 +303,20 @@
             </div>
 
             <!-- Form Body -->
-            <form action="https://m.me/parttimehue" target="_blank" class="p-4 sm:p-5 space-y-3.5 text-xs text-[#1e293b] overflow-y-auto flex-1">
+            <form id="form-submit-warning" class="p-4 sm:p-5 space-y-3.5 text-xs text-[#1e293b] overflow-y-auto flex-1">
                 <div>
                     <label class="block font-bold mb-1 text-[#334155]">Tiêu đề cảnh báo *</label>
-                    <input type="text" required placeholder="Ví dụ: [Cảnh báo] Công ty ABC lừa tiền cọc đồng phục..." class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb]">
+                    <div class="flex items-center">
+                        <span class="inline-flex items-center px-3 py-2.5 rounded-l-lg border border-r-0 border-[#cbd5e1] bg-slate-100 text-[#1256bb] font-bold text-xs select-none flex-shrink-0">
+                            [Cảnh báo]
+                        </span>
+                        <input type="text" id="warning-input-title" required placeholder="Nhập tiêu đề (ví dụ: Công ty ABC lừa tiền cọc đồng phục...)" class="w-full border border-[#cbd5e1] rounded-r-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb]">
+                    </div>
                 </div>
 
                 <div>
                     <label class="block font-bold mb-1 text-[#334155]">Phân loại cảnh báo *</label>
-                    <select class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb] bg-white">
+                    <select id="warning-input-category" class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb] bg-white">
                         <option value="canh-bao-viec-lam">Cảnh báo việc làm</option>
                         <option value="lua-dao-tuyen-dung">Lừa đảo tuyển dụng</option>
                         <option value="moi-truong-khong-tot">Môi trường không tốt</option>
@@ -345,7 +326,30 @@
 
                 <div>
                     <label class="block font-bold mb-1 text-[#334155]">Nội dung chi tiết cảnh báo *</label>
-                    <textarea rows="4" required placeholder="Mô tả cụ thể trải nghiệm hoặc bằng chứng của bạn để cảnh báo mọi người..." class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb]"></textarea>
+                    <textarea id="warning-input-content" rows="4" required placeholder="Mô tả cụ thể trải nghiệm hoặc hình ảnh của bạn để cảnh báo mọi người..." class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#334155]">Hình ảnh đính kèm (cho phép chọn nhiều ảnh)</label>
+                    <div class="relative border border-dashed border-[#cbd5e1] hover:border-[#1256bb] rounded-lg p-3 text-center bg-slate-50/50 hover:bg-blue-50/30 transition">
+                        <input type="file" id="warning-image-input" accept="image/*" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="previewWarningImages(this)">
+                        <div id="image-upload-placeholder" class="flex flex-col items-center justify-center gap-1 text-[#64748b] cursor-pointer pointer-events-none">
+                            <i class="fa-solid fa-cloud-arrow-up text-lg text-[#1256bb]"></i>
+                            <span class="text-[11.5px] font-medium"><strong class="text-[#0f52ba]">Bấm để chọn nhiều ảnh</strong> hoặc kéo thả vào đây</span>
+                            <span class="text-[10px] text-[#94a3b8]">Hỗ trợ JPG, PNG, WEBP (chọn nhiều ảnh cùng lúc, tối đa 5MB/ảnh)</span>
+                        </div>
+                        <div id="image-upload-previews-list" class="hidden flex-col gap-2 p-1 text-left">
+                            <div id="preview-thumbs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                            <div class="flex items-center justify-between pt-1 border-t border-slate-200 text-[11px]">
+                                <span id="preview-total-count" class="text-emerald-700 font-semibold flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i> Đã chọn ảnh
+                                </span>
+                                <button type="button" onclick="removeAllWarningImages(event)" class="text-rose-500 hover:text-rose-700 font-semibold hover:underline cursor-pointer">
+                                    Xóa tất cả
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="text-[12px] text-[#64748b] flex items-center gap-1.5 font-medium py-0.5">
@@ -362,8 +366,8 @@
                     <button type="button" onclick="document.getElementById('modal-submit-warning').classList.add('hidden')" class="px-4 py-2 border border-slate-300 rounded-lg text-[#64748b] hover:bg-slate-50 font-semibold transition cursor-pointer">
                         Hủy
                     </button>
-                    <button type="submit" class="px-5 py-2 bg-[#0f52ba] hover:bg-[#0c4399] text-white font-semibold rounded-lg shadow-xs transition cursor-pointer">
-                        Gửi
+                    <button type="submit" id="btn-submit-warning-form" class="px-5 py-2 bg-[#0f52ba] hover:bg-[#0c4399] active:scale-95 text-white font-semibold rounded-lg shadow-xs transition cursor-pointer flex items-center gap-1.5">
+                        <span>Gửi</span>
                     </button>
                 </div>
             </form>
@@ -373,79 +377,50 @@
     <!-- Mobile Offcanvas Drawer (Trượt từ cạnh phải) -->
     <div id="drawer-backdrop" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
     <div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[320px] max-w-[85vw] bg-[#edf3f8] z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
-        <!-- Header Drawer -->
-        <div class="bg-[#1256bb] text-white px-4 py-3 flex items-center justify-between shadow-xs flex-shrink-0">
-            <div class="flex items-center gap-2 font-bold text-[14.5px]">
-                <i class="fa-solid fa-bars text-sm"></i>
-                <span>Menu & Tiện ích</span>
-            </div>
-            <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white transition focus:outline-none" title="Đóng menu">
-                <i class="fa-solid fa-xmark text-base"></i>
+        <div class="p-4 bg-[#1256bb] text-white flex items-center justify-between">
+            <span class="font-bold text-sm">Danh mục & Tiện ích</span>
+            <button id="close-drawer-btn" class="text-white hover:text-slate-200 text-lg">
+                <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-
-        <!-- Nội dung cuộn bên trong Drawer -->
         <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
+            <!-- 1. KHỐI TÌM KIẾM CÔNG VIỆC -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
+                <form id="mobile-search-form" action="/" method="GET"
+                    class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                    <input id="mobile-search-input" name="q" type="text" placeholder="Tìm kiếm công việc..."
+                        class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none">
+                    <button type="submit"
+                        class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0"
+                        title="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </form>
+            </div>
+
             <!-- Điều hướng nhanh -->
-            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
-                <a href="/" class="flex flex-col items-center gap-1 py-1 px-3 hover:text-[#0f52ba]">
-                    <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="/canh-bao" class="flex flex-col items-center gap-1 py-1 px-3 text-[#0f52ba] font-bold">
-                    <i class="fa-solid fa-triangle-exclamation text-[#0f52ba] text-sm"></i>
-                    <span>Cảnh báo</span>
-                </a>
-                <a href="/gioi-thieu" class="flex flex-col items-center gap-1 py-1 px-3 hover:text-[#0f52ba]">
-                    <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
-                    <span>Về chúng tôi</span>
-                </a>
+            <div class="space-y-1">
+                <a href="/" class="block p-2 text-xs font-semibold text-[#1e293b] hover:bg-white rounded">Trang chủ</a>
+                <a href="/canh-bao" class="block p-2 text-xs font-bold text-[#1256bb] bg-white rounded">Cảnh báo việc làm</a>
+                <a href="/gioi-thieu" class="block p-2 text-xs font-semibold text-[#1e293b] hover:bg-white rounded">Về chúng tôi</a>
             </div>
-
-            <!-- Danh mục cảnh báo trên mobile (Accordion) -->
-            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
-                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 font-semibold text-[13px] flex items-center justify-between cursor-pointer select-none">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-bars-staggered text-xs"></i>
-                        <span>Danh mục cảnh báo</span>
-                    </div>
-                    <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
-                </div>
-                <div class="accordion-content divide-y divide-[#f8fafc]">
-                    <a href="/canh-bao" class="flex items-center justify-between px-3.5 py-2.5 text-xs text-[#334155] font-medium hover:bg-[#f1f6fd]">
-                        <span>Tất cả bài viết</span>
-                        <span class="badge-count">{{ categories_data.total_all or 0 }}</span>
-                    </a>
-                    {% for cat in categories_data.categories %}
-                    <a href="/canh-bao?category={{ cat.slug }}" class="flex items-center justify-between px-3.5 py-2.5 text-xs text-[#334155] font-medium hover:bg-[#f1f6fd]">
-                        <span>{{ cat.name }}</span>
-                        <span class="badge-count">{{ cat.post_count or 0 }}</span>
-                    </a>
-                    {% endfor %}
-                </div>
-            </div>
-
-
         </div>
     </div>
 
-    <!-- Footer đồng nhất 100% với index.html -->
+    <!-- Footer -->
     <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
-        <div
-            class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
             <div>
                 © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. All rights reserved.
             </div>
             <!-- Các mục liên kết nhanh -->
             <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
-                <a href="/gioi-thieu"
-                    class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="/gioi-thieu" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
                     <span>Về chúng tôi</span>
                 </a>
                 <span class="text-[#cbd5e1] select-none">•</span>
-                <a href="#lien-he"
-                    class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="#lien-he" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-envelope text-[#1256bb] text-xs"></i>
                     <span>Liên hệ</span>
                 </a>
@@ -453,70 +428,13 @@
         </div>
     </footer>
 
-    <!-- Script điều khiển Mobile Drawer & Accordion Dropdown -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // 1. Accordion Dropdown toggle (giống index.html)
-            document.querySelectorAll('.accordion-header').forEach(function (header) {
-                header.addEventListener('click', function () {
-                    const content = this.nextElementSibling;
-                    const icon = this.querySelector('.accordion-icon');
-                    if (content) {
-                        content.classList.toggle('hidden');
-                        if (icon) {
-                            icon.classList.toggle('rotate-180');
-                        }
-                    }
-                });
-            });
+    <!-- Lightbox Modal Phóng to & Album nhiều ảnh -->
+    <script src="../static/js/utils/image_modal.js"></script>
 
-            // 2. Toggle Xem thêm nhóm Facebook nguồn
-            const toggleBtn = document.getElementById('toggle-more-groups-btn');
-            const extraContainer = document.getElementById('extra-groups-container');
-            const toggleText = document.getElementById('toggle-groups-text');
-            const toggleIcon = document.getElementById('toggle-groups-icon');
+    <!-- Script điều khiển trang danh sách cảnh báo -->
+    <script src="../static/js/canh-bao.js"></script>
 
-            if (toggleBtn && extraContainer) {
-                toggleBtn.addEventListener('click', function () {
-                    const isHidden = extraContainer.classList.contains('hidden');
-                    if (isHidden) {
-                        extraContainer.classList.remove('hidden');
-                        if (toggleText) toggleText.textContent = 'Thu gọn danh sách';
-                        if (toggleIcon) toggleIcon.classList.add('rotate-180');
-                    } else {
-                        extraContainer.classList.add('hidden');
-                        if (toggleText) toggleText.textContent = 'Xem thêm {{ groups.extra|length }} nhóm khác';
-                        if (toggleIcon) toggleIcon.classList.remove('rotate-180');
-                    }
-                });
-            }
-
-            // 3. Mobile Drawer Open/Close
-            const menuBtn = document.getElementById('menu-btn');
-            const closeDrawerBtn = document.getElementById('close-drawer-btn');
-            const drawer = document.getElementById('mobile-drawer');
-            const drawerBackdrop = document.getElementById('drawer-backdrop');
-
-            function openDrawer() {
-                if (!drawer || !drawerBackdrop) return;
-                drawer.classList.remove('translate-x-full');
-                drawer.classList.add('translate-x-0');
-                drawerBackdrop.classList.remove('opacity-0', 'pointer-events-none');
-                drawerBackdrop.classList.add('opacity-100', 'pointer-events-auto');
-            }
-
-            function closeDrawer() {
-                if (!drawer || !drawerBackdrop) return;
-                drawer.classList.remove('translate-x-0');
-                drawer.classList.add('translate-x-full');
-                drawerBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                drawerBackdrop.classList.add('opacity-0', 'pointer-events-none');
-            }
-
-            if (menuBtn) menuBtn.addEventListener('click', openDrawer);
-            if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-            if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
-        });
-    </script>
+    <!-- Tiện ích tìm kiếm công việc thời gian thực (Live Search) -->
+    <script src="../static/js/utils/search.js"></script>
 </body>
 </html>

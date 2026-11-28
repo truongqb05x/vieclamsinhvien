@@ -73,7 +73,7 @@
                     <!-- Active Cảnh báo việc làm Pill -->
                     <a href="/canh-bao" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
                         <i class="fa-solid fa-triangle-exclamation text-xs"></i>
-                        <span>Cảnh báo việc làm</span>
+                        <span>Cảnh báo </span>
                     </a>
                     <a href="/gioi-thieu" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
@@ -86,14 +86,13 @@
             <div class="flex items-center gap-2.5">
                 <!-- Desktop Search Bar -->
                 <div class="hidden lg:block w-[320px] md:max-w-[360px]">
-                    <form action="/canh-bao" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
-                        <input 
-                            name="q"
-                            type="text" 
-                            placeholder="Tìm kiếm bài viết..." 
-                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
-                        >
-                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                    <form id="desktop-search-form" action="/" method="GET"
+                        class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                        <input id="desktop-search-input" name="q" type="text" placeholder="Tìm kiếm công việc..."
+                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none">
+                        <button type="submit"
+                            class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0"
+                            title="Tìm kiếm">
                             <i class="fa-solid fa-magnifying-glass text-xs"></i>
                         </button>
                     </form>
@@ -109,190 +108,157 @@
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-3.5 sm:py-4 space-y-3.5">
+    <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3.5">
         
-        <!-- Breadcrumb (Ảnh 2) -->
+        <!-- Breadcrumb (Ảnh thiết kế) -->
         <nav class="flex items-center gap-2 text-xs text-[#64748b]">
-            <a href="/" class="hover:text-[#0f52ba] flex items-center gap-1.5">
+            <a href="/" class="hover:text-[#0f52ba] flex items-center gap-1.5 font-medium">
                 <i class="fa-solid fa-house text-[#0f52ba] text-xs"></i>
                 <span class="hidden sm:inline">Trang chủ</span>
             </a>
             <i class="fa-solid fa-chevron-right text-[10px] text-[#94a3b8]"></i>
-            <a href="/canh-bao" class="hover:text-[#0f52ba]">Cảnh báo việc làm</a>
+            <a href="/canh-bao" class="hover:text-[#0f52ba] font-medium">Cảnh báo việc làm</a>
             <i class="fa-solid fa-chevron-right text-[10px] text-[#94a3b8]"></i>
-            <span class="text-[#1e293b] font-medium truncate max-w-[200px] sm:max-w-md">Chi tiết bài viết</span>
+            <span class="text-[#1e293b] font-medium">Cảnh báo chi tiết</span>
         </nav>
 
-        <!-- 2 Columns Grid Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 items-start">
+        <!-- 2 Columns Grid Layout (Bố cục phần thân như ảnh) -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px] gap-5 items-start">
             
-            <!-- ================= CỘT TRÁI: NỘI DUNG BÀI VIẾT ================= -->
+            <!-- ================= CỘT TRÁI: NỘI DUNG CHÍNH ================= -->
             <section class="space-y-4 min-w-0">
                 
-                <!-- Main Post Card -->
+                <!-- Main Card -->
                 <div class="bg-white rounded-xl shadow-xs border border-[#e2e8f0] p-4 sm:p-6 space-y-4">
                     
-                    <!-- Post Header: Tag, Title, Share button -->
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="space-y-2">
-                            <div class="flex items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold 
-                                    {% if post.badge_color == 'amber' %}
-                                        bg-amber-50 text-amber-700 border border-amber-200
-                                    {% elif post.badge_color == 'blue' %}
-                                        bg-blue-50 text-blue-700 border border-blue-200
-                                    {% elif post.badge_color == 'purple' %}
-                                        bg-purple-50 text-purple-700 border border-purple-200
-                                    {% else %}
-                                        bg-rose-50 text-rose-700 border border-rose-200
-                                    {% endif %}">
-                                    <i class="fa-solid fa-triangle-exclamation text-xs"></i>
-                                    <span>{{ post.badge_text or 'Cảnh báo' }}</span>
-                                </span>
-                            </div>
-                            <h1 class="text-[17px] sm:text-[20px] font-bold text-[#1e293b] leading-snug">
-                                {{ post.title }}
-                            </h1>
-                        </div>
-
-                        <!-- Button Chia sẻ -->
-                        <button type="button" id="btn-share-post" class="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#cbd5e1] hover:bg-slate-50 text-xs font-semibold text-[#334155] transition shadow-xs cursor-pointer">
-                            <i class="fa-solid fa-share-nodes text-[#1256bb]"></i>
-                            <span>Chia sẻ</span>
-                        </button>
+                    <!-- Post Header: Title -->
+                    <div>
+                        <h1 class="text-[17px] sm:text-[19px] font-bold text-[#1e293b] leading-snug">
+                            {{ (post and post.title) or '[Cảnh báo] Công ty ABC lương ảo, ép làm thêm giờ' }}
+                        </h1>
                     </div>
 
-                    <!-- Meta: Group, Time ago, Views -->
+                    <!-- Meta: Người đăng ẩn danh, Thời gian, Lượt xem -->
                     <div class="flex items-center gap-3 sm:gap-4 text-xs text-[#64748b] border-b border-[#f1f5f9] pb-3.5 flex-wrap">
                         <span class="flex items-center gap-1.5 text-[#334155] font-semibold">
-                            <i class="fa-solid fa-users text-[#1256bb] text-xs"></i>
-                            <span>{{ post.group_name or 'Việc Làm Sinh Viên Huế' }}</span>
+                            <i class="fa-solid fa-user-secret text-[#1256bb] text-xs"></i>
+                            <span>Người đăng ẩn danh</span>
                         </span>
                         <span>•</span>
                         <span class="flex items-center gap-1">
                             <i class="fa-regular fa-clock text-xs"></i>
-                            <span>{{ post.time_ago or 'Vừa xong' }}</span>
+                            <span>{{ (post and post.time_ago) or '2 ngày trước' }}</span>
                         </span>
                         <span>•</span>
                         <span class="flex items-center gap-1">
                             <i class="fa-regular fa-eye text-[#1256bb] text-xs"></i>
-                            <span>{{ post.views_count or 1 }} lượt xem</span>
+                            <span>{{ (post and (post.views_formatted or post.views_count|format_views)) or '12K5 view' }}</span>
                         </span>
                     </div>
 
-                    <!-- Facebook Post Mockup Container (Ảnh 2) -->
-                    <div class="rounded-xl border border-[#cbd5e1] bg-white p-4 sm:p-5 space-y-3.5 shadow-2xs">
+                    <!-- Khung bài viết cảnh báo chi tiết (Đồng bộ theo modal gửi cảnh báo) -->
+                    <div class="rounded-xl border border-[#cbd5e1] bg-white p-4 sm:p-5 space-y-4 shadow-2xs">
                         
-                        <!-- Post Author Header -->
+                        <!-- Post Author Header: Đăng dưới dạng ẩn danh -->
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
-                                {% if post.author_avatar %}
-                                <img src="{{ post.author_avatar }}" alt="{{ post.author_name }}" class="w-10 h-10 rounded-full object-cover border border-slate-200">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-[#1256bb] flex items-center justify-center font-bold text-base shadow-xs">
+                                    <i class="fa-solid fa-user-secret"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-[13.5px] text-[#1e293b]">
+                                        Người đăng ẩn danh
+                                    </div>
+                                    <div class="text-[11.5px] text-[#94a3b8] flex items-center gap-1.5">
+                                        <span>{{ (post and post.time_ago) or 'Vừa xong' }}</span>
+                                        <span>•</span>
+                                        <span class="inline-flex items-center gap-1 text-emerald-600 font-medium">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Đã kiểm duyệt
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% set post_images = post.images if (post and post.images and post.images|length > 0) else ([post.image_url] if (post and post.image_url) else ['/static/image/default-warning-post.png']) %}
+
+                        <!-- Post Content Body: Nội dung chi tiết cảnh báo & Cột dọc hình ảnh (+2, +3 nếu nhiều ảnh) -->
+                        <div class="{% if post_images|length > 0 %}grid grid-cols-1 md:grid-cols-[1fr_250px] lg:grid-cols-[1fr_270px] gap-4 items-start{% else %}space-y-3{% endif %}">
+                            <div class="text-[13px] sm:text-[13.5px] text-[#1e293b] leading-relaxed whitespace-pre-line space-y-2">
+                                {{ (post and post.content) or 'Mọi người cẩn thận với công việc này nhé ạ.\n\nMình chia sẻ để các bạn sinh viên lưu ý và cân nhắc kỹ trước khi ứng tuyển!' }}
+                            </div>
+                            {% if post_images|length > 0 %}
+                            <div class="flex-shrink-0 w-full" data-gallery-container>
+                                {% if post_images|length == 1 %}
+                                <!-- 1 ảnh duy nhất -->
+                                <div class="relative group rounded-lg overflow-hidden border border-slate-200 shadow-2xs cursor-pointer" data-gallery-trigger data-gallery-index="0" title="Nhấn để phóng to ảnh">
+                                    <img src="{{ post_images[0] }}" alt="{{ post.title or 'Hình ảnh đính kèm' }}" class="w-full h-[180px] object-cover hover:opacity-95 transition zoomable-img" data-gallery-item>
+                                    <span class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-xs text-white text-[10px] px-2 py-0.5 rounded font-medium flex items-center gap-1">
+                                        <i class="fa-solid fa-paperclip text-[9px]"></i> Hình ảnh đính kèm
+                                    </span>
+                                </div>
+                                {% elif post_images|length == 2 %}
+                                <!-- 2 ảnh xếp dọc -->
+                                <div class="flex flex-col gap-2">
+                                    <div class="relative group rounded-lg overflow-hidden border border-slate-200 shadow-2xs cursor-pointer" data-gallery-trigger data-gallery-index="0" title="Hình ảnh 1">
+                                        <img src="{{ post_images[0] }}" alt="{{ post.title or 'Hình ảnh' }} - 1" class="w-full h-[95px] object-cover hover:opacity-95 transition" data-gallery-item>
+                                    </div>
+                                    <div class="relative group rounded-lg overflow-hidden border border-slate-200 shadow-2xs cursor-pointer" data-gallery-trigger data-gallery-index="1" title="Hình ảnh 2">
+                                        <img src="{{ post_images[1] }}" alt="{{ post.title or 'Hình ảnh' }} - 2" class="w-full h-[95px] object-cover hover:opacity-95 transition" data-gallery-item>
+                                    </div>
+                                </div>
                                 {% else %}
-                                <div class="w-10 h-10 rounded-full bg-[#1256bb] text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                                    {{ (post.group_name or 'VL')[:2]|upper }}
+                                <!-- Từ 3 ảnh trở lên: Cột dọc với ảnh thứ 2 có overlay +N (+2, +3, ...) -->
+                                <div class="flex flex-col gap-2">
+                                    <!-- Ảnh 1 (trên) -->
+                                    <div class="relative group rounded-lg overflow-hidden border border-slate-200 shadow-2xs cursor-pointer" data-gallery-trigger data-gallery-index="0" title="Hình ảnh 1">
+                                        <img src="{{ post_images[0] }}" alt="{{ post.title or 'Hình ảnh' }} - 1" class="w-full h-[95px] object-cover hover:opacity-95 transition" data-gallery-item>
+                                    </div>
+                                    <!-- Ảnh 2 (dưới) có lớp phủ +N ảnh còn lại -->
+                                    <div class="relative group rounded-lg overflow-hidden border border-slate-200 shadow-2xs cursor-pointer" data-gallery-trigger data-gallery-index="1" title="Xem thêm {{ post_images|length - 2 }} hình ảnh khác">
+                                        <img src="{{ post_images[1] }}" alt="{{ post.title or 'Hình ảnh' }} - 2" class="w-full h-[95px] object-cover" data-gallery-item>
+                                        <div class="absolute inset-0 bg-black/60 hover:bg-black/50 transition flex flex-col items-center justify-center text-white font-bold select-none cursor-pointer">
+                                            <span class="text-base sm:text-lg tracking-wide">+{{ post_images|length - 2 }}</span>
+                                            <span class="text-[9.5px] text-white/90 font-medium">hình ảnh</span>
+                                        </div>
+                                    </div>
+                                    <!-- Các ảnh còn lại để gallery modal duyệt qua được tất cả -->
+                                    {% for extra_img in post_images[2:] %}
+                                    <span class="hidden" data-gallery-item data-full-src="{{ extra_img }}" alt="{{ post.title or 'Hình ảnh' }} - Ảnh {{ loop.index + 2 }}"></span>
+                                    {% endfor %}
                                 </div>
                                 {% endif %}
-                                <div>
-                                    <div class="font-bold text-[13.5px] text-[#1e293b] hover:underline cursor-pointer">
-                                        {{ post.group_name or post.author_name or 'Việc Làm Sinh Viên Huế' }}
-                                    </div>
-                                    <div class="text-[11.5px] text-[#94a3b8] flex items-center gap-1">
-                                        <span>{{ post.time_ago or 'Vừa xong' }}</span>
-                                        <span>•</span>
-                                        <i class="fa-solid fa-earth-americas text-[10px]"></i>
-                                    </div>
-                                </div>
                             </div>
-                            <button type="button" class="text-slate-400 hover:text-slate-600 text-sm p-1">
-                                <i class="fa-solid fa-ellipsis"></i>
-                            </button>
+                            {% endif %}
                         </div>
-
-                        <!-- Post Content Body -->
-                        <div class="text-[13.5px] sm:text-[14px] text-[#1e293b] leading-relaxed whitespace-pre-line space-y-2">
-                            {{ post.content }}
-                        </div>
-
-                        <!-- Optional Post Image -->
-                        {% if post.image_url %}
-                        <div class="pt-2">
-                            <img src="{{ post.image_url }}" alt="{{ post.title }}" class="max-h-[420px] w-full object-cover rounded-lg border border-slate-200">
-                        </div>
-                        {% endif %}
-
-                        <!-- Reaction & Comment Stats Bar -->
-                        <div class="pt-2 flex items-center justify-between text-xs text-[#64748b] border-b border-[#f1f5f9] pb-2.5">
-                            <div class="flex items-center gap-1.5">
-                                <span class="flex -space-x-1 items-center">
-                                    <span class="w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center text-[10px] shadow-2xs z-30">
-                                        <i class="fa-solid fa-thumbs-up"></i>
-                                    </span>
-                                    <span class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] shadow-2xs z-20">
-                                        <i class="fa-solid fa-heart"></i>
-                                    </span>
-                                    <span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] shadow-2xs z-10">
-                                        <i class="fa-solid fa-face-angry"></i>
-                                    </span>
-                                </span>
-                                <span id="like-counter" class="font-medium ml-1">{{ post.likes_count or 328 }}</span>
-                            </div>
-                            <div>
-                                <span>{{ (comments|length) or post.comments_count or 142 }} bình luận</span>
-                                <span class="mx-1">•</span>
-                                <span>{{ post.shares_count or 89 }} lượt chia sẻ</span>
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons Bar (Thích, Bình luận, Chia sẻ) -->
-                        <div class="grid grid-cols-3 text-center text-xs font-semibold text-[#64748b] pt-1">
-                            <button type="button" id="btn-like-post" class="py-2 hover:bg-slate-50 rounded-lg flex items-center justify-center gap-2 transition cursor-pointer">
-                                <i class="fa-regular fa-thumbs-up text-sm"></i>
-                                <span>Thích</span>
-                            </button>
-                            <button type="button" onclick="document.getElementById('comment-input').focus()" class="py-2 hover:bg-slate-50 rounded-lg flex items-center justify-center gap-2 transition cursor-pointer">
-                                <i class="fa-regular fa-comment text-sm"></i>
-                                <span>Bình luận</span>
-                            </button>
-                            <button type="button" id="btn-share-post-bottom" class="py-2 hover:bg-slate-50 rounded-lg flex items-center justify-center gap-2 transition cursor-pointer">
-                                <i class="fa-solid fa-share text-sm"></i>
-                                <span>Chia sẻ</span>
-                            </button>
-                        </div>
-
                     </div>
 
-                    <!-- Khối Lưu ý quan trọng (Ảnh 2) -->
-                    <div class="bg-[#fef2f2] border border-[#fecaca] rounded-xl p-3.5 sm:p-4 flex items-start gap-3 text-rose-950">
-                        <div class="w-7 h-7 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0 text-sm mt-0.5">
-                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <!-- Khối: Lưu ý (Ảnh thiết kế) -->
+                    <div class="bg-[#f0f6ff] border border-[#bfd8f5] rounded-xl p-3.5 sm:p-4 flex items-start gap-3 text-blue-950">
+                        <div class="w-7 h-7 rounded-full bg-[#1256bb] text-white flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5 shadow-2xs">
+                            <i class="fa-solid fa-exclamation"></i>
                         </div>
-                        <div class="space-y-0.5 text-xs sm:text-[12.5px] leading-relaxed">
-                            <h4 class="font-bold text-rose-900 text-sm">Lưu ý quan trọng</h4>
-                            <p class="text-rose-800">
+                        <div class="space-y-0.5 text-xs leading-relaxed">
+                            <h4 class="font-bold text-[#1256bb] text-[13px]">Lưu ý</h4>
+                            <p class="text-[#334155]">
                                 Thông tin trên được tổng hợp từ cộng đồng, chưa được xác minh chính thức. Hãy cân nhắc và tìm hiểu kỹ trước khi ứng tuyển.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Khối Bình luận (Comments Section - Ảnh 2) -->
-                    <div class="space-y-4 pt-2">
+                    <!-- Khối: Bình luận (Ảnh thiết kế) -->
+                    <div class="space-y-3.5 pt-2">
                         <div class="flex items-center justify-between border-b border-[#f1f5f9] pb-3">
                             <div class="flex items-center gap-2 font-bold text-[14px] text-[#1e293b]">
-                                <i class="fa-regular fa-comments text-[#1256bb]"></i>
-                                <span>Bình luận (<span id="total-comments-text">{{ comments|length }}</span>)</span>
+                                <i class="fa-solid fa-comment-dots text-[#1256bb]"></i>
+                                <span>Bình luận (<span id="total-comments-text">{{ comments|length if comments else 0 }}</span>)</span>
                             </div>
-                            <span class="text-xs text-[#64748b] font-medium flex items-center gap-1 cursor-pointer">
-                                <span>Mới nhất</span>
-                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                            </span>
                         </div>
 
                         <!-- Form gửi bình luận -->
-                        <form id="comment-form" class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center flex-shrink-0 font-bold text-xs">
-                                <i class="fa-regular fa-user"></i>
-                            </div>
+                        <form id="comment-form" data-warning-id="{{ post.id }}" class="flex items-center gap-2.5">
+                            <img src="../static/image/default-avatar.svg" alt="Avatar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover flex-shrink-0 border border-slate-200 shadow-2xs">
                             <input 
                                 type="text" 
                                 id="comment-input" 
@@ -306,13 +272,11 @@
                         </form>
 
                         <!-- Danh sách bình luận -->
-                        <div id="comments-container" class="space-y-3.5 divide-y divide-[#f1f5f9] pt-1">
-                            {% if comments %}
+                        <div id="comments-container" class="space-y-3 divide-y divide-[#f1f5f9] pt-1">
+                            {% if comments and comments|length > 0 %}
                                 {% for c in comments %}
-                                <div class="pt-3.5 first:pt-0 flex items-start gap-3">
-                                    <div class="w-8 h-8 rounded-full bg-blue-100 text-[#1256bb] flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                        {{ c.author_name[:2]|upper }}
-                                    </div>
+                                <div class="pt-3 first:pt-0 flex items-start gap-3">
+                                    <img src="../static/image/default-avatar.svg" alt="{{ c.author_name }}" class="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-slate-200 shadow-2xs">
                                     <div class="space-y-1 text-xs min-w-0 flex-1">
                                         <div class="bg-[#f8fafc] border border-slate-100 rounded-xl p-3 inline-block max-w-full">
                                             <div class="font-bold text-[#1e293b]">{{ c.author_name }}</div>
@@ -320,17 +284,13 @@
                                         </div>
                                         <div class="flex items-center gap-3 text-[11px] text-[#94a3b8] px-1 font-medium">
                                             <span>{{ c.time_ago or 'Vừa xong' }}</span>
-                                            <span>•</span>
-                                            <button type="button" class="hover:underline text-[#64748b]">Thích</button>
-                                            <span>•</span>
-                                            <button type="button" class="hover:underline text-[#64748b]">Trả lời</button>
                                         </div>
                                     </div>
                                 </div>
                                 {% endfor %}
                             {% else %}
-                                <div id="no-comment-text" class="py-4 text-center text-xs text-[#94a3b8]">
-                                    Chưa có bình luận nào. Hãy là người đầu tiên để lại ý kiến!
+                                <div id="no-comment-text" class="py-6 text-center text-xs text-[#94a3b8]">
+                                    Chưa có bình luận nào. Hãy là người đầu tiên bình luận!
                                 </div>
                             {% endif %}
                         </div>
@@ -341,69 +301,186 @@
 
             </section>
 
-            <!-- ================= CỘT PHẢI: BÀI VIẾT LIÊN QUAN & CTA ================= -->
-            <aside class="space-y-4">
+            <!-- ================= CỘT PHẢI: BÀI VIẾT LIÊN QUAN & THỐNG KÊ (Ảnh) ================= -->
+            <aside class="space-y-4 w-full">
                 
-                <!-- Box: Bài viết liên quan (Ảnh 2) -->
+                <!-- Box 1: Bài viết liên quan (Ảnh thiết kế) -->
                 <div class="bg-white rounded-xl shadow-xs border border-[#e2e8f0] overflow-hidden">
-                    <div class="bg-[#1256bb] text-white px-4 py-3 flex items-center gap-2 font-bold text-[13.5px]">
-                        <i class="fa-solid fa-fire text-amber-300"></i>
+                    <div class="bg-white border-b border-[#f1f5f9] px-4 py-3 flex items-center gap-2 font-bold text-[13.5px] text-[#1e293b]">
+                        <i class="fa-solid fa-star text-amber-400 text-sm"></i>
                         <span>Bài viết liên quan</span>
                     </div>
 
                     <div class="divide-y divide-[#f1f5f9]">
                         {% if related_posts %}
                             {% for r in related_posts %}
-                            <a href="{{ r.detail_url or ('/canh-bao/' ~ r.id) }}" class="p-3 hover:bg-[#f8fafc] transition flex items-center justify-between gap-2.5 group">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    {% if r.image_url %}
-                                    <img src="{{ r.image_url }}" alt="{{ r.title }}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0 border border-slate-200">
-                                    {% else %}
-                                    <div class="w-12 h-12 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center flex-shrink-0 font-bold text-base">
-                                        <i class="fa-solid fa-triangle-exclamation"></i>
-                                    </div>
-                                    {% endif %}
-                                    <div class="min-w-0">
-                                        <h4 class="text-[12.5px] font-bold text-[#1e293b] group-hover:text-[#1256bb] truncate">{{ r.title }}</h4>
-                                        <div class="text-[11px] text-[#64748b] mt-0.5">{{ r.group_name or 'PartTime Hue' }}</div>
-                                        <div class="text-[10px] text-[#94a3b8]">{{ r.time_ago or 'Vừa xong' }}</div>
+                            <a href="{{ r.detail_url or ('/canh-bao/' ~ r.id) }}" class="p-3 hover:bg-[#f8fafc] transition flex items-center gap-2.5 group">
+                                <img src="{{ r.image_url or '/static/image/default-warning-post.png' }}" alt="{{ r.title }}" class="w-14 h-11 sm:w-16 sm:h-12 rounded-lg object-cover flex-shrink-0 border border-slate-200" onerror="this.onerror=null;this.src='/static/image/default-warning-post.png'">
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-[12px] font-bold text-[#1e293b] group-hover:text-[#1256bb] truncate">{{ r.title }}</h4>
+                                    <div class="text-[10px] text-[#94a3b8] mt-0.5 flex items-center gap-1">
+                                        <i class="fa-regular fa-clock text-[9px]"></i>
+                                        <span>{{ r.time_ago or 'Vừa xong' }}</span>
                                     </div>
                                 </div>
-                                
-                                <span class="px-2 py-0.5 text-[10.5px] font-bold rounded border flex-shrink-0 
-                                    {% if r.badge_color == 'amber' %}bg-amber-50 text-amber-700 border-amber-200{% elif r.badge_color == 'blue' %}bg-blue-50 text-blue-700 border-blue-200{% else %}bg-rose-50 text-rose-700 border-rose-200{% endif %}">
-                                    {{ r.badge_text or 'Cảnh báo' }}
-                                </span>
                             </a>
                             {% endfor %}
                         {% else %}
-                            <div class="p-4 text-center text-xs text-[#94a3b8]">Chưa có bài viết liên quan khác</div>
+                            <!-- Mockup 4 bài viết liên quan nếu chưa có -->
+                            <a href="/canh-bao/2" class="p-3 hover:bg-[#f8fafc] transition flex items-center gap-2.5 group">
+                                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=120&auto=format&fit=crop&q=80" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-[12px] font-bold text-[#1e293b] group-hover:text-[#1256bb] truncate">[Cảnh báo] Tuyển dụng ảo, yêu cầu đặt cọc phí</h4>
+                                    <div class="text-[10px] text-[#94a3b8] mt-0.5">3 ngày trước</div>
+                                </div>
+                            </a>
+                            <a href="/canh-bao/3" class="p-3 hover:bg-[#f8fafc] transition flex items-center gap-2.5 group">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=120&auto=format&fit=crop&q=80" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-[12px] font-bold text-[#1e293b] group-hover:text-[#1256bb] truncate">Kinh nghiệm tránh bị lừa khi tìm việc part-time</h4>
+                                    <div class="text-[10px] text-[#94a3b8] mt-0.5">5 ngày trước</div>
+                                </div>
+                            </a>
+                            <a href="/canh-bao/4" class="p-3 hover:bg-[#f8fafc] transition flex items-center gap-2.5 group">
+                                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=120&auto=format&fit=crop&q=80" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-[12px] font-bold text-[#1e293b] group-hover:text-[#1256bb] truncate">[Cảnh báo] Môi trường làm việc độc hại</h4>
+                                    <div class="text-[10px] text-[#94a3b8] mt-0.5">6 ngày trước</div>
+                                </div>
+                            </a>
+                            <a href="/canh-bao/5" class="p-3 hover:bg-[#f8fafc] transition flex items-center gap-2.5 group">
+                                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=120&auto=format&fit=crop&q=80" class="w-11 h-11 rounded-lg object-cover flex-shrink-0 border border-slate-200">
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-[12px] font-bold text-[#1e293b] group-hover:text-[#1256bb] truncate">Cảnh báo công ty giao hàng thu phí vô lý</h4>
+                                    <div class="text-[10px] text-[#94a3b8] mt-0.5">1 tuần trước</div>
+                                </div>
+                            </a>
                         {% endif %}
                     </div>
                 </div>
 
-                <!-- Box: CTA Chia sẻ cảnh báo (Ảnh 2) -->
-                <div class="bg-[#eaf2fc] border border-[#bfd8f5] rounded-xl p-4.5 text-center space-y-3 shadow-xs">
-                    <div class="w-10 h-10 rounded-full bg-[#1256bb] text-white flex items-center justify-center text-base mx-auto shadow-xs">
-                        <i class="fa-solid fa-bullhorn"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-[13.5px] font-bold text-[#1e293b]">Bạn cũng gặp trường hợp tương tự?</h4>
-                        <p class="text-[11.5px] text-[#64748b] mt-0.5">
-                            Chia sẻ ngay để cảnh báo mọi người nhé!
-                        </p>
-                    </div>
-                    <a href="https://m.me/parttimehue" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 bg-[#0f52ba] hover:bg-[#0c4399] active:scale-95 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer no-underline">
-                        <i class="fa-solid fa-pen text-xs"></i>
-                        <span>Đăng bài cảnh báo</span>
-                    </a>
-                </div>
+
 
             </aside>
 
         </div>
 
     </main>
+
+    <!-- Modal Gửi bài viết cảnh báo -->
+    <div id="modal-submit-warning" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
+        <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-blue-200 overflow-hidden transform transition-transform max-h-[92vh] flex flex-col">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-[#1256bb] to-[#0f52ba] text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5 font-bold text-[15px]">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                    <span>Gửi bài viết cảnh báo mới</span>
+                </div>
+                <button type="button" onclick="document.getElementById('modal-submit-warning').classList.add('hidden')" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition focus:outline-none cursor-pointer">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <form id="form-submit-warning" class="p-4 sm:p-5 space-y-3.5 text-xs text-[#1e293b] overflow-y-auto flex-1">
+                <div>
+                    <label class="block font-bold mb-1 text-[#334155]">Tiêu đề cảnh báo *</label>
+                    <div class="flex items-center">
+                        <span class="inline-flex items-center px-3 py-2.5 rounded-l-lg border border-r-0 border-[#cbd5e1] bg-slate-100 text-[#1256bb] font-bold text-xs select-none flex-shrink-0">
+                            [Cảnh báo]
+                        </span>
+                        <input type="text" id="warning-input-title" required placeholder="Nhập tiêu đề (ví dụ: Công ty ABC lừa tiền cọc đồng phục...)" class="w-full border border-[#cbd5e1] rounded-r-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#334155]">Phân loại cảnh báo *</label>
+                    <select id="warning-input-category" class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb] bg-white">
+                        <option value="canh-bao-viec-lam">Cảnh báo việc làm</option>
+                        <option value="lua-dao-tuyen-dung">Lừa đảo tuyển dụng</option>
+                        <option value="moi-truong-khong-tot">Môi trường không tốt</option>
+                        <option value="khac">Khác</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#334155]">Nội dung chi tiết cảnh báo *</label>
+                    <textarea id="warning-input-content" rows="4" required placeholder="Mô tả cụ thể trải nghiệm hoặc hình ảnh của bạn để cảnh báo mọi người..." class="w-full border border-[#cbd5e1] rounded-lg p-2.5 text-xs focus:outline-none focus:border-[#1256bb]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#334155]">Hình ảnh đính kèm (cho phép chọn nhiều ảnh)</label>
+                    <div class="relative border border-dashed border-[#cbd5e1] hover:border-[#1256bb] rounded-lg p-3 text-center bg-slate-50/50 hover:bg-blue-50/30 transition">
+                        <input type="file" id="warning-image-input" accept="image/*" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="previewWarningImages(this)">
+                        <div id="image-upload-placeholder" class="flex flex-col items-center justify-center gap-1 text-[#64748b] cursor-pointer pointer-events-none">
+                            <i class="fa-solid fa-cloud-arrow-up text-lg text-[#1256bb]"></i>
+                            <span class="text-[11.5px] font-medium"><strong class="text-[#0f52ba]">Bấm để chọn nhiều ảnh</strong> hoặc kéo thả vào đây</span>
+                            <span class="text-[10px] text-[#94a3b8]">Hỗ trợ JPG, PNG, WEBP (chọn nhiều ảnh cùng lúc, tối đa 5MB/ảnh)</span>
+                        </div>
+                        <div id="image-upload-previews-list" class="hidden flex-col gap-2 p-1 text-left">
+                            <div id="preview-thumbs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                            <div class="flex items-center justify-between pt-1 border-t border-slate-200 text-[11px]">
+                                <span id="preview-total-count" class="text-emerald-700 font-semibold flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check text-[10px]"></i> Đã chọn ảnh
+                                </span>
+                                <button type="button" onclick="removeAllWarningImages(event)" class="text-rose-500 hover:text-rose-700 font-semibold hover:underline cursor-pointer">
+                                    Xóa tất cả
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-[12px] text-[#64748b] flex items-center gap-1.5 font-medium py-0.5">
+                    <i class="fa-solid fa-user-secret text-[#1256bb]"></i>
+                    <span>Bài viết sẽ đăng dưới dạng ẩn danh</span>
+                </div>
+
+                <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 text-[11.5px] leading-relaxed">
+                    <i class="fa-solid fa-circle-info text-[#1256bb] mr-1"></i>
+                    Bài viết sẽ được Ban quản trị duyệt nhanh chóng trước khi hiển thị công khai nhằm tránh spam và bảo vệ thông tin xác thực.
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="document.getElementById('modal-submit-warning').classList.add('hidden')" class="px-4 py-2 border border-slate-300 rounded-lg text-[#64748b] hover:bg-slate-50 font-semibold transition cursor-pointer">
+                        Hủy
+                    </button>
+                    <button type="submit" id="btn-submit-warning-form" class="px-5 py-2 bg-[#0f52ba] hover:bg-[#0c4399] active:scale-95 text-white font-semibold rounded-lg shadow-xs transition cursor-pointer flex items-center gap-1.5">
+                        <span>Gửi</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Offcanvas Drawer (Trượt từ cạnh phải) -->
+    <div id="drawer-backdrop" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[320px] max-w-[85vw] bg-[#edf3f8] z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+        <div class="p-4 bg-[#1256bb] text-white flex items-center justify-between">
+            <span class="font-bold text-sm">Danh mục & Tiện ích</span>
+            <button id="close-drawer-btn" class="text-white hover:text-slate-200 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
+            <!-- 1. KHỐI TÌM KIẾM CÔNG VIỆC -->
+            <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
+                <form id="mobile-search-form" action="/" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                    <input id="mobile-search-input" name="q" type="text" placeholder="Tìm kiếm công việc..." class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none">
+                    <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Điều hướng nhanh -->
+            <div class="space-y-1">
+                <a href="/" class="block p-2 text-xs font-semibold text-[#1e293b] hover:bg-white rounded">Trang chủ</a>
+                <a href="/canh-bao" class="block p-2 text-xs font-bold text-[#1256bb] bg-white rounded">Cảnh báo việc làm</a>
+                <a href="/gioi-thieu" class="block p-2 text-xs font-semibold text-[#1e293b] hover:bg-white rounded">Về chúng tôi</a>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
@@ -429,107 +506,13 @@
         </div>
     </footer>
 
-    <!-- Script tương tác nút Like, Bình luận, Chia sẻ -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Nút Thích
-            const likeBtn = document.getElementById('btn-like-post');
-            const likeCounter = document.getElementById('like-counter');
-            let isLiked = false;
+    <!-- Lightbox Modal Phóng to & Album nhiều ảnh -->
+    <script src="../static/js/utils/image_modal.js"></script>
 
-            if (likeBtn && likeCounter) {
-                likeBtn.addEventListener('click', function () {
-                    let count = parseInt(likeCounter.textContent) || 0;
-                    if (!isLiked) {
-                        isLiked = true;
-                        likeCounter.textContent = count + 1;
-                        likeBtn.classList.add('text-[#0f52ba]');
-                        likeBtn.innerHTML = '<i class="fa-solid fa-thumbs-up text-sm text-[#0f52ba]"></i><span>Đã thích</span>';
-                    } else {
-                        isLiked = false;
-                        likeCounter.textContent = Math.max(0, count - 1);
-                        likeBtn.classList.remove('text-[#0f52ba]');
-                        likeBtn.innerHTML = '<i class="fa-regular fa-thumbs-up text-sm"></i><span>Thích</span>';
-                    }
-                });
-            }
+    <!-- Script điều khiển trang chi tiết cảnh báo -->
+    <script src="../static/js/canh-bao-detail.js"></script>
 
-            // Nút Chia sẻ (Copy liên kết)
-            function shareCurrentPost() {
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(window.location.href);
-                    alert('Đã sao chép liên kết bài viết cảnh báo vào khay nhớ tạm!');
-                } else {
-                    alert('Liên kết: ' + window.location.href);
-                }
-            }
-
-            const shareTop = document.getElementById('btn-share-post');
-            const shareBottom = document.getElementById('btn-share-post-bottom');
-            if (shareTop) shareTop.addEventListener('click', shareCurrentPost);
-            if (shareBottom) shareBottom.addEventListener('click', shareCurrentPost);
-
-            // Gửi bình luận qua API
-            const commentForm = document.getElementById('comment-form');
-            const commentInput = document.getElementById('comment-input');
-            const commentsContainer = document.getElementById('comments-container');
-            const totalCommentsText = document.getElementById('total-comments-text');
-            const warningId = {{ post.id }};
-
-            if (commentForm && commentInput) {
-                commentForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    const content = commentInput.value.trim();
-                    if (!content) return;
-
-                    fetch(`/api/warnings/${warningId}/comments`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            author_name: 'Bạn đọc sinh viên',
-                            content: content
-                        })
-                    })
-                    .then(res => res.json())
-                    .then(res => {
-                        if (res.success) {
-                            const noText = document.getElementById('no-comment-text');
-                            if (noText) noText.remove();
-
-                            // Render bình luận mới ngay lập tức
-                            const newCommentEl = document.createElement('div');
-                            newCommentEl.className = 'pt-3.5 first:pt-0 flex items-start gap-3';
-                            newCommentEl.innerHTML = `
-                                <div class="w-8 h-8 rounded-full bg-blue-100 text-[#1256bb] flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                    BĐ
-                                </div>
-                                <div class="space-y-1 text-xs min-w-0 flex-1">
-                                    <div class="bg-[#f8fafc] border border-slate-100 rounded-xl p-3 inline-block max-w-full">
-                                        <div class="font-bold text-[#1e293b]">Bạn đọc sinh viên</div>
-                                        <div class="text-[#334155] mt-1 leading-relaxed">${content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
-                                    </div>
-                                    <div class="flex items-center gap-3 text-[11px] text-[#94a3b8] px-1 font-medium">
-                                        <span>Vừa xong</span>
-                                        <span>•</span>
-                                        <button type="button" class="hover:underline text-[#64748b]">Thích</button>
-                                        <span>•</span>
-                                        <button type="button" class="hover:underline text-[#64748b]">Trả lời</button>
-                                    </div>
-                                </div>
-                            `;
-                            commentsContainer.prepend(newCommentEl);
-                            commentInput.value = '';
-
-                            if (totalCommentsText) {
-                                let total = parseInt(totalCommentsText.textContent) || 0;
-                                totalCommentsText.textContent = total + 1;
-                            }
-                        }
-                    })
-                    .catch(err => console.error(err));
-                });
-            }
-        });
-    </script>
+    <!-- Tiện ích tìm kiếm công việc thời gian thực (Live Search) -->
+    <script src="../static/js/utils/search.js"></script>
 </body>
 </html>

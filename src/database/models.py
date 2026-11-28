@@ -118,6 +118,7 @@ class Job(db.Model):
     def to_dict(self):
         from src.utils.slug import slugify
         from src.utils.time_ago import format_time_ago
+        from src.utils.format_views import format_views
         res = {}
         for c in self.__table__.columns:
             val = getattr(self, c.name, None)
@@ -129,6 +130,15 @@ class Job(db.Model):
         res['slug'] = title_slug
         res['detail_url'] = f"/chi-tiet-viec-lam/{title_slug}-{self.id}" if title_slug else f"/chi-tiet-viec-lam/{self.id}"
         res['time_ago'] = format_time_ago(self.created_at)
+        res['views_formatted'] = format_views(self.views_count)
+        
+        # Danh sách nhiều ảnh (hỗ trợ phân tách bằng dấu phẩy)
+        img_raw = getattr(self, 'image_url', '') or ''
+        if img_raw:
+            res['images'] = [u.strip() for u in img_raw.split(',') if u.strip()]
+        else:
+            res['images'] = []
+            
         return res
 
     @classmethod
@@ -227,8 +237,10 @@ class WarningPost(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
 
     def to_dict(self):
+        import re
         from src.utils.slug import slugify
         from src.utils.time_ago import format_time_ago
+        from src.utils.format_views import format_views
         res = {}
         for c in self.__table__.columns:
             val = getattr(self, c.name, None)
@@ -236,10 +248,27 @@ class WarningPost(db.Model):
                 res[c.name] = val.strftime('%Y-%m-%d %H:%M:%S')
             else:
                 res[c.name] = val
-        title_slug = slugify(self.title) if hasattr(self, 'title') and self.title else ''
+
+        # Đảm bảo tiêu đề cảnh báo luôn có tiền tố [Cảnh báo]
+        raw_title = getattr(self, 'title', '') or ''
+        clean_title = re.sub(r'^\s*\[?\s*(?:cảnh\s*báo|canh\s*bao)\s*\]?\s*[:-]?\s*', '', raw_title, flags=re.IGNORECASE).strip()
+        res['title'] = f"[Cảnh báo] {clean_title}" if clean_title else raw_title
+
+        title_slug = self.slug or (slugify(clean_title or self.title) if hasattr(self, 'title') and self.title else '')
         res['slug'] = title_slug
-        res['detail_url'] = f"/canh-bao/{title_slug}-{self.id}" if title_slug else f"/canh-bao/{self.id}"
+        res['detail_url'] = f"/canh-bao/{title_slug}" if title_slug else f"/canh-bao/{self.id}"
         res['time_ago'] = format_time_ago(self.created_at)
+        res['views_formatted'] = format_views(self.views_count)
+        
+        # Danh sách nhiều ảnh (hỗ trợ phân tách bằng dấu phẩy)
+        img_raw = getattr(self, 'image_url', '') or ''
+        if img_raw:
+            res['images'] = [u.strip() for u in img_raw.split(',') if u.strip()]
+            res['image_url'] = res['images'][0] if res['images'] else '/static/image/default-warning-post.png'
+        else:
+            res['images'] = ['/static/image/default-warning-post.png']
+            res['image_url'] = '/static/image/default-warning-post.png'
+            
         return res
 
     @classmethod

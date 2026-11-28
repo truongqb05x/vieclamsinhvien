@@ -44,6 +44,10 @@ def create_app(config_name='default'):
     # Đăng ký các Blueprints
     app.register_blueprint(views_bp)
     app.register_blueprint(api_bp)
+
+    # Đăng ký custom Jinja filters
+    from src.utils.format_views import format_views
+    app.jinja_env.filters['format_views'] = format_views
     
     # Xử lý lỗi 404
     @app.errorhandler(404)

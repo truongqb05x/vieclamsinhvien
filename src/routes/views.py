@@ -84,7 +84,7 @@ def about():
 @views_bp.route('/canh-bao')
 @views_bp.route('/canh-bao-viec-lam')
 def warning():
-    """Trang danh sách bài viết cảnh báo việc làm (Giao diện Ảnh 1)"""
+    """Trang cảnh báo việc làm (Bố cục theo ảnh thiết kế)"""
     from src.services.warning_service import WarningService
     q = request.args.get('q', '').strip()
     category = request.args.get('category', '').strip()
@@ -96,8 +96,20 @@ def warning():
     recent_posts = WarningService.get_recent_warnings(limit=5)
     groups = GroupService.get_featured_and_extra_groups()
 
+    # Lấy bài viết đầu tiên làm bài hiển thị chi tiết mặc định
+    post = warnings_data['items'][0] if warnings_data['items'] else WarningService.get_warning_by_id(1)
+    if not post:
+        post = WarningService.get_warning_by_id(1)
+
+    post_id = post['id'] if post else 1
+    related_posts = WarningService.get_related_warnings(post_id, limit=4)
+    comments = WarningService.get_comments(post_id)
+
     return render_template(
         'canh-bao.html',
+        post=post,
+        related_posts=related_posts,
+        comments=comments,
         warnings=warnings_data['items'],
         pagination=warnings_data['pagination'],
         categories_data=categories_data,
@@ -115,28 +127,26 @@ def warning():
 def warning_detail(warning_id=None, slug=None):
     """Trang chi tiết bài viết cảnh báo việc làm (Giao diện Ảnh 2)"""
     from src.services.warning_service import WarningService
-    if not warning_id and slug:
-        m = re.search(r'(?:^|-)(\d+)$', slug)
-        if m:
-            warning_id = int(m.group(1))
-        elif slug.isdigit():
-            warning_id = int(slug)
-
-    if not warning_id:
+    
+    identifier = warning_id if warning_id is not None else slug
+    if not identifier:
         abort(404)
 
-    post = WarningService.get_warning_by_id(warning_id, increment_view=True)
+    post = WarningService.get_warning_by_id_or_slug(identifier, increment_view=True)
     if not post:
         abort(404)
 
-    related_posts = WarningService.get_related_warnings(warning_id, post.get('category_slug'), limit=5)
+    warning_id = post['id']
+    related_posts = WarningService.get_related_warnings(warning_id, post.get('category_slug'), limit=4)
     comments = WarningService.get_comments(warning_id)
     groups = GroupService.get_featured_and_extra_groups()
+    stats = WarningService.get_warning_stats()
 
     return render_template(
         'canh-bao-detail.html',
         post=post,
         related_posts=related_posts,
         comments=comments,
-        groups=groups
+        groups=groups,
+        stats=stats
     )

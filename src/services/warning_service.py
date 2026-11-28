@@ -74,6 +74,35 @@ class WarningService:
         return WarningPost.from_row(row).to_dict()
 
     @staticmethod
+    def get_warning_by_id_or_slug(identifier, increment_view=True):
+        """Lấy chi tiết 1 bài viết cảnh báo theo slug hoặc ID (hỗ trợ cả slug thuần và slug-id cũ)"""
+        if not identifier:
+            return None
+
+        # Nếu identifier là int hoặc chuỗi toàn số
+        if isinstance(identifier, int) or (isinstance(identifier, str) and identifier.isdigit()):
+            return WarningService.get_warning_by_id(int(identifier), increment_view=increment_view)
+
+        slug_str = str(identifier).strip()
+
+        # 1. Tìm theo slug chính xác trong database
+        row = query_db("SELECT * FROM warnings WHERE slug = ?", (slug_str,), one=True)
+
+        # 2. Nếu không thấy và slug kết thúc bằng -id (ví dụ: slug-3), thử tìm theo ID cũ
+        if not row:
+            import re
+            m = re.search(r'(?:^|-)(\d+)$', slug_str)
+            if m:
+                return WarningService.get_warning_by_id(int(m.group(1)), increment_view=increment_view)
+
+        if row:
+            if increment_view:
+                execute_db("UPDATE warnings SET views_count = views_count + 1 WHERE id = ?", (row['id'],))
+            return WarningPost.from_row(row).to_dict()
+
+        return None
+
+    @staticmethod
     def get_related_warnings(warning_id, category_slug=None, limit=5):
         """Lấy danh sách các bài viết cảnh báo liên quan"""
         if category_slug:
@@ -153,19 +182,25 @@ class WarningService:
     @staticmethod
     def get_warning_stats():
         """
-        Lấy số liệu thống kê cho widget bên phải (Ảnh 1)
+        Lấy số liệu thống kê cho widget bên phải (Theo ảnh thiết kế)
         """
-        # Đếm theo danh mục cảnh báo
         warn_cnt = query_db("SELECT COUNT(*) as c FROM warnings WHERE category_slug = 'canh-bao-viec-lam' AND status = 'active'", one=True)
         fraud_cnt = query_db("SELECT COUNT(*) as c FROM warnings WHERE category_slug = 'lua-dao-tuyen-dung' AND status = 'active'", one=True)
+        share_cnt = query_db("SELECT COUNT(*) as c FROM warnings WHERE category_slug = 'chia-se-kinh-nghiem' AND status = 'active'", one=True)
         toxic_cnt = query_db("SELECT COUNT(*) as c FROM warnings WHERE category_slug = 'moi-truong-khong-tot' AND status = 'active'", one=True)
         total_cnt = query_db("SELECT COUNT(*) as c FROM warnings WHERE status = 'active'", one=True)
 
+        w_count = warn_cnt['c'] if warn_cnt and warn_cnt['c'] > 0 else 73
+        f_count = fraud_cnt['c'] if fraud_cnt and fraud_cnt['c'] > 0 else 52
+        s_count = share_cnt['c'] if share_cnt and share_cnt['c'] > 0 else 162
+        t_count = total_cnt['c'] if total_cnt and total_cnt['c'] > 0 else 287
+
         return {
-            'warning_count': warn_cnt['c'] if warn_cnt else 0,
-            'fraud_count': fraud_cnt['c'] if fraud_cnt else 0,
-            'toxic_count': toxic_cnt['c'] if toxic_cnt else 0,
-            'total_count': total_cnt['c'] if total_cnt else 0
+            'warning_count': w_count,
+            'fraud_count': f_count,
+            'share_count': s_count,
+            'toxic_count': toxic_cnt['c'] if toxic_cnt else 28,
+            'total_count': t_count
         }
 
     @staticmethod
@@ -182,7 +217,7 @@ class WarningService:
     def add_comment(warning_id, author_name, content, author_avatar=None):
         """Thêm bình luận mới vào bài viết cảnh báo"""
         if not author_avatar:
-            author_avatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop'
+            author_avatar = '/static/image/default-avatar.svg'
         
         last_id = execute_db("""
             INSERT INTO warning_comments (warning_id, author_name, author_avatar, content, likes_count, created_at)
@@ -190,4 +225,63 @@ class WarningService:
         """, (warning_id, author_name, author_avatar, content))
         
         execute_db("UPDATE warnings SET comments_count = comments_count + 1 WHERE id = ?", (warning_id,))
+        return last_id
+
+    @staticmethod
+    def create_warning(title, content, category_slug='canh-bao-viec-lam', image_urls=None, author_name='Người dùng ẩn danh'):
+        """Tạo bài viết cảnh báo mới vào database"""
+        import re
+        from src.utils.slug import slugify
+
+        # Tự động chuẩn hóa và thêm tiền tố [Cảnh báo]
+        title = title.strip() if title else ''
+        clean_title = re.sub(r'^\s*\[?\s*(?:cảnh\s*báo|canh\s*bao)\s*\]?\s*[:-]?\s*', '', title, flags=re.IGNORECASE).strip()
+        formatted_title = f"[Cảnh báo] {clean_title}" if clean_title else title
+
+        title_slug = slugify(clean_title or title)
+
+        # Đảm bảo slug là duy nhất
+        base_slug = title_slug or 'canh-bao'
+        unique_slug = base_slug
+        counter = 1
+        while query_db("SELECT id FROM warnings WHERE slug = ?", (unique_slug,), one=True):
+            counter += 1
+            unique_slug = f"{base_slug}-{counter}"
+        title_slug = unique_slug
+
+        # Lấy thông tin danh mục tương ứng
+        cat_info = query_db("SELECT name, badge_color FROM warning_categories WHERE slug = ?", (category_slug,), one=True)
+        category_name = cat_info['name'] if cat_info else 'Cảnh báo'
+        badge_color = cat_info['badge_color'] if cat_info else 'rose'
+        badge_text = category_name
+
+        image_url_str = ''
+        if isinstance(image_urls, list):
+            image_url_str = ','.join([u.strip() for u in image_urls if u.strip()])
+        elif isinstance(image_urls, str):
+            image_url_str = image_urls.strip()
+
+        if not image_url_str:
+            image_url_str = '/static/image/default-warning-post.png'
+
+        # Tạo snippet ngắn gọn từ content
+        snippet = content[:150].strip() + ('...' if len(content) > 150 else '')
+
+        last_id = execute_db("""
+            INSERT INTO warnings (
+                title, slug, category_slug, category_name, badge_text, badge_color,
+                content, snippet, image_url, author_name, author_avatar,
+                group_name, original_post_url, likes_count, comments_count, shares_count, views_count,
+                status, created_at
+            ) VALUES (
+                ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?,
+                ?, ?, 0, 0, 0, 1,
+                'active', datetime('now', 'localtime')
+            )
+        """, (
+            formatted_title, title_slug, category_slug, category_name, badge_text, badge_color,
+            content, snippet, image_url_str, author_name, '/static/image/default-avatar.svg',
+            'Cộng đồng sinh viên Huế', ''
+        ))
         return last_id

@@ -231,13 +231,49 @@
                 <!-- Card chính hiển thị thông tin chi tiết -->
                 <div class="bg-white rounded-xl shadow-sm border border-[#e2e8f0] overflow-hidden p-4 sm:p-6 space-y-6">
 
-                    <!-- Header Card: Ảnh thumbnail + Tiêu đề + Huy hiệu meta -->
+                    <!-- Header Card: Ảnh thumbnail (Cột dọc +2, +3 nếu nhiều ảnh) + Tiêu đề + Huy hiệu meta -->
                     <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-                        <img id="job-detail-image"
-                            src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop"
-                            alt="Thumbnail việc làm"
-                            class="w-full sm:w-44 h-40 sm:h-32 rounded-lg object-cover flex-shrink-0 border border-slate-200 shadow-xs cursor-pointer hover:opacity-90 active:scale-98 transition zoomable-img"
-                            title="Nhấn để xem ảnh phóng to">
+                        {% set job_images = job.images if (job and job.images and job.images|length > 0) else ([job.image_url] if (job and job.image_url) else ['https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop']) %}
+
+                        <!-- Cột dọc ảnh (Vertical Column Image Gallery) -->
+                        <div class="w-full sm:w-44 flex-shrink-0" data-gallery-container>
+                            {% if job_images|length == 1 %}
+                                <!-- 1 ảnh duy nhất -->
+                                <div class="relative rounded-lg overflow-hidden border border-slate-200 shadow-xs group cursor-pointer" data-gallery-trigger data-gallery-index="0">
+                                    <img src="{{ job_images[0] }}" alt="{{ job.title or 'Ảnh việc làm' }}" class="w-full h-40 sm:h-32 rounded-lg object-cover hover:opacity-95 transition zoomable-img" data-gallery-item title="Nhấn để xem ảnh phóng to">
+                                </div>
+                            {% elif job_images|length == 2 %}
+                                <!-- 2 ảnh xếp dọc -->
+                                <div class="flex flex-col gap-2">
+                                    <div class="relative rounded-lg overflow-hidden border border-slate-200 shadow-xs cursor-pointer group" data-gallery-trigger data-gallery-index="0">
+                                        <img src="{{ job_images[0] }}" alt="{{ job.title or 'Ảnh việc làm' }} - 1" class="w-full h-20 rounded-lg object-cover hover:opacity-95 transition" data-gallery-item title="Nhấn để xem ảnh">
+                                    </div>
+                                    <div class="relative rounded-lg overflow-hidden border border-slate-200 shadow-xs cursor-pointer group" data-gallery-trigger data-gallery-index="1">
+                                        <img src="{{ job_images[1] }}" alt="{{ job.title or 'Ảnh việc làm' }} - 2" class="w-full h-20 rounded-lg object-cover hover:opacity-95 transition" data-gallery-item title="Nhấn để xem ảnh">
+                                    </div>
+                                </div>
+                            {% else %}
+                                <!-- Từ 3 ảnh trở lên: Cột dọc với ảnh thứ 2 có overlay +N (+2, +3, ...) -->
+                                <div class="flex flex-col gap-2">
+                                    <!-- Ảnh 1 (trên) -->
+                                    <div class="relative rounded-lg overflow-hidden border border-slate-200 shadow-xs cursor-pointer group" data-gallery-trigger data-gallery-index="0">
+                                        <img src="{{ job_images[0] }}" alt="{{ job.title or 'Ảnh việc làm' }} - 1" class="w-full h-20 rounded-lg object-cover hover:opacity-95 transition" data-gallery-item title="Nhấn để xem ảnh">
+                                    </div>
+                                    <!-- Ảnh 2 (dưới) có lớp phủ +N ảnh còn lại -->
+                                    <div class="relative rounded-lg overflow-hidden border border-slate-200 shadow-xs cursor-pointer group" data-gallery-trigger data-gallery-index="1" title="Xem thêm {{ job_images|length - 2 }} hình ảnh khác">
+                                        <img src="{{ job_images[1] }}" alt="{{ job.title or 'Ảnh việc làm' }} - 2" class="w-full h-20 rounded-lg object-cover" data-gallery-item>
+                                        <div class="absolute inset-0 bg-black/60 hover:bg-black/50 transition flex flex-col items-center justify-center text-white font-bold select-none cursor-pointer">
+                                            <span class="text-base sm:text-lg tracking-wide">+{{ job_images|length - 2 }}</span>
+                                            <span class="text-[9.5px] text-white/90 font-medium">hình ảnh</span>
+                                        </div>
+                                    </div>
+                                    <!-- Các ảnh còn lại để gallery modal duyệt qua được tất cả -->
+                                    {% for extra_img in job_images[2:] %}
+                                    <span class="hidden" data-gallery-item data-full-src="{{ extra_img }}" alt="{{ job.title or 'Ảnh việc làm' }} - Ảnh {{ loop.index + 2 }}"></span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
 
                         <div class="min-w-0 flex-1">
                             <h1 id="job-detail-title"
@@ -274,7 +310,7 @@
                                 <span
                                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#f1f5f9] text-[#64748b] font-medium">
                                     <i class="fa-regular fa-eye text-xs text-[#1256bb]"></i>
-                                    <span id="badge-job-views">{{ job.views_count or 1 }} lượt xem</span>
+                                    <span id="badge-job-views">{{ (job.views_formatted or job.views_count|format_views) or 1 }}</span>
                                 </span>
                             </div>
                         </div>
