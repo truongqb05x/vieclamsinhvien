@@ -19,12 +19,6 @@ CREATE TABLE IF NOT EXISTS facebook_groups (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(150) NOT NULL,
     link VARCHAR(255) DEFAULT 'https://facebook.com',
-    avatar VARCHAR(255),
-    avatar_type VARCHAR(20) DEFAULT 'image', -- 'image', 'letter', 'icon'
-    letter VARCHAR(5),
-    letter_bg VARCHAR(20),
-    icon VARCHAR(50),
-    icon_bg VARCHAR(20),
     is_extra BOOLEAN DEFAULT 0, -- 0: 4 nhóm hiển thị mặc định, 1: 4 nhóm hiển thị khi bấm Xem thêm
     sort_order INTEGER DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -79,3 +73,57 @@ CREATE INDEX IF NOT EXISTS idx_jobs_shift ON jobs (shift);
 CREATE INDEX IF NOT EXISTS idx_jobs_category ON jobs (category_slug);
 CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs (status);
 CREATE INDEX IF NOT EXISTS idx_jobs_created_at ON jobs (created_at DESC);
+
+-- 5. BẢNG DANH MỤC CẢNH BÁO
+CREATE TABLE IF NOT EXISTS warning_categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug VARCHAR(50) UNIQUE NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    icon VARCHAR(50) DEFAULT 'fa-solid fa-triangle-exclamation',
+    badge_color VARCHAR(30) DEFAULT 'rose',
+    sort_order INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 6. BẢNG BÀI VIẾT CẢNH BÁO
+CREATE TABLE IF NOT EXISTS warnings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title VARCHAR(255) NOT NULL,
+    slug VARCHAR(255),
+    category_slug VARCHAR(50),
+    category_name VARCHAR(100) DEFAULT 'Cảnh báo',
+    badge_text VARCHAR(50) DEFAULT 'Cảnh báo',
+    badge_color VARCHAR(30) DEFAULT 'rose',
+    content TEXT NOT NULL,
+    snippet VARCHAR(500),
+    image_url VARCHAR(255),
+    author_name VARCHAR(100) DEFAULT 'Cộng đồng sinh viên',
+    author_avatar VARCHAR(255),
+    group_name VARCHAR(150) DEFAULT 'Việc Làm Sinh Viên Huế',
+    group_id INTEGER,
+    original_post_url VARCHAR(255) DEFAULT 'https://facebook.com',
+    likes_count INTEGER DEFAULT 0,
+    comments_count INTEGER DEFAULT 0,
+    shares_count INTEGER DEFAULT 0,
+    views_count INTEGER DEFAULT 0,
+    status VARCHAR(20) DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_slug) REFERENCES warning_categories (slug) ON DELETE SET NULL
+);
+
+-- 7. BẢNG BÌNH LUẬN BÀI VIẾT CẢNH BÁO
+CREATE TABLE IF NOT EXISTS warning_comments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    warning_id INTEGER NOT NULL,
+    author_name VARCHAR(100) NOT NULL,
+    author_avatar VARCHAR(255),
+    content TEXT NOT NULL,
+    likes_count INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (warning_id) REFERENCES warnings (id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_warnings_category ON warnings (category_slug);
+CREATE INDEX IF NOT EXISTS idx_warnings_status ON warnings (status);
+CREATE INDEX IF NOT EXISTS idx_warnings_created_at ON warnings (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_warning_comments_warning_id ON warning_comments (warning_id);

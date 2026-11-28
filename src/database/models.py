@@ -25,9 +25,7 @@ class Category(db.Model):
     icon = db.Column(db.String(50), nullable=False)
     job_count = db.Column(db.Integer, default=0)
     sort_order = db.Column(db.Integer, default=0)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-
-    # Thêm các cột mới cho Category tại đây (nếu cần)...
+    created_at = db.Column(db.DateTime, default=datetime.now)
 
     def to_dict(self):
         return {
@@ -52,17 +50,9 @@ class FacebookGroup(db.Model):
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     name = db.Column(db.String(150), nullable=False)
     link = db.Column(db.String(255), default='https://facebook.com')
-    avatar = db.Column(db.String(255), nullable=True)
-    avatar_type = db.Column(db.String(20), default='image')  # 'image', 'letter', 'icon'
-    letter = db.Column(db.String(5), nullable=True)
-    letter_bg = db.Column(db.String(20), nullable=True)
-    icon = db.Column(db.String(50), nullable=True)
-    icon_bg = db.Column(db.String(20), nullable=True)
-    is_extra = db.Column(db.Boolean, default=False)          # False: hiển thị 4 nhóm đầu, True: hiển thị khi bấm Xem thêm
+    is_extra = db.Column(db.Boolean, default=False)
     sort_order = db.Column(db.Integer, default=0)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-
-    # Thêm các cột mới cho FacebookGroup tại đây (nếu cần)...
+    created_at = db.Column(db.DateTime, default=datetime.now)
 
     def to_dict(self):
         res = {}
@@ -100,22 +90,19 @@ class Job(db.Model):
     salary = db.Column(db.String(100), nullable=False)
     salary_detail = db.Column(db.String(150), nullable=True)
     
-    # Khu vực: 'bo-nam', 'bo-bac', 'truong-bia', 'pho-tay', 'huong-thuy', 'huong-tra'
     location = db.Column(db.String(50), nullable=False, index=True)
     location_detail = db.Column(db.String(255), nullable=True)
     
-    # Buổi làm việc: 'sang', 'trua', 'toi', 'ca-ngay'
     shift = db.Column(db.String(50), nullable=False, index=True)
     shift_detail = db.Column(db.String(255), nullable=True)
     
-    # Khóa ngoại và quan hệ
     category_slug = db.Column(db.String(50), db.ForeignKey('categories.slug', ondelete='SET NULL'), nullable=True, index=True)
     group_id = db.Column(db.Integer, db.ForeignKey('facebook_groups.id', ondelete='SET NULL'), nullable=True)
     group_name = db.Column(db.String(150), nullable=True)
     
     time_ago = db.Column(db.String(50), default='Vừa xong')
     image_url = db.Column(db.String(255), nullable=True)
-    avatar_type = db.Column(db.String(20), default='image')  # 'image', 'letter', 'icon', 'dog'
+    avatar_type = db.Column(db.String(20), default='image')
     avatar_letter = db.Column(db.String(5), nullable=True)
     avatar_letter_bg = db.Column(db.String(20), nullable=True)
     avatar_icon = db.Column(db.String(50), nullable=True)
@@ -124,20 +111,13 @@ class Job(db.Model):
     contact_zalo = db.Column(db.String(255), default='https://zalo.me/0901234567')
     contact_facebook = db.Column(db.String(255), default='https://m.me/parttimehue')
     original_post_url = db.Column(db.String(255), default='https://facebook.com')
-    status = db.Column(db.String(20), default='active', server_default='active', index=True)  # 'active', 'closed'
+    status = db.Column(db.String(20), default='active', server_default='active', index=True)
     views_count = db.Column(db.Integer, default=0, server_default='0')
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
-
-    # =========================================================================
-    # THÊM CỘT MỚI TẠI ĐÂY:
-    # Bạn chỉ cần thêm thuộc tính theo cú pháp:
-    #   ten_cot = db.Column(db.LoaiDuLieu, nullable=True, default=GiaTriMacDinh)
-    # Ví dụ:
-    #   contact_phone = db.Column(db.String(20), nullable=True)
-    #   deadline = db.Column(db.String(50), nullable=True)
-    # =========================================================================
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
 
     def to_dict(self):
+        from src.utils.slug import slugify
+        from src.utils.time_ago import format_time_ago
         res = {}
         for c in self.__table__.columns:
             val = getattr(self, c.name, None)
@@ -145,6 +125,10 @@ class Job(db.Model):
                 res[c.name] = val.strftime('%Y-%m-%d %H:%M:%S')
             else:
                 res[c.name] = val
+        title_slug = slugify(self.title) if hasattr(self, 'title') and self.title else ''
+        res['slug'] = title_slug
+        res['detail_url'] = f"/chi-tiet-viec-lam/{title_slug}-{self.id}" if title_slug else f"/chi-tiet-viec-lam/{self.id}"
+        res['time_ago'] = format_time_ago(self.created_at)
         return res
 
     @classmethod
@@ -166,15 +150,131 @@ class SystemStat(db.Model):
     stat_value = db.Column(db.String(50), nullable=False)
     stat_label = db.Column(db.String(100), nullable=False)
     icon = db.Column(db.String(50), nullable=True)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow)
-
-    # Thêm các cột mới cho SystemStat tại đây (nếu cần)...
+    updated_at = db.Column(db.DateTime, default=datetime.now)
 
     def to_dict(self):
         return {
             c.name: getattr(self, c.name, None).isoformat() if isinstance(getattr(self, c.name, None), datetime) else getattr(self, c.name, None)
             for c in self.__table__.columns
         }
+
+    @classmethod
+    def from_row(cls, row):
+        if not row:
+            return None
+        d = dict(row)
+        return cls(**{k: v for k, v in d.items() if hasattr(cls, k)})
+
+
+class WarningCategory(db.Model):
+    """
+    Bảng danh mục cảnh báo (warning_categories)
+    """
+    __tablename__ = 'warning_categories'
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    slug = db.Column(db.String(50), unique=True, nullable=False, index=True)
+    name = db.Column(db.String(100), nullable=False)
+    icon = db.Column(db.String(50), default='fa-solid fa-triangle-exclamation')
+    badge_color = db.Column(db.String(30), default='rose')
+    sort_order = db.Column(db.Integer, default=0)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    def to_dict(self):
+        return {
+            c.name: getattr(self, c.name, None).isoformat() if isinstance(getattr(self, c.name, None), datetime) else getattr(self, c.name, None)
+            for c in self.__table__.columns
+        }
+
+    @classmethod
+    def from_row(cls, row):
+        if not row:
+            return None
+        d = dict(row)
+        return cls(**{k: v for k, v in d.items() if hasattr(cls, k)})
+
+
+class WarningPost(db.Model):
+    """
+    Bảng bài viết cảnh báo (warnings)
+    """
+    __tablename__ = 'warnings'
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    title = db.Column(db.String(255), nullable=False)
+    slug = db.Column(db.String(255), nullable=True, index=True)
+    category_slug = db.Column(db.String(50), db.ForeignKey('warning_categories.slug'), nullable=True, index=True)
+    category_name = db.Column(db.String(100), default='Cảnh báo')
+    badge_text = db.Column(db.String(50), default='Cảnh báo')
+    badge_color = db.Column(db.String(30), default='rose')
+    
+    content = db.Column(db.Text, nullable=False)
+    snippet = db.Column(db.String(500), nullable=True)
+    image_url = db.Column(db.String(255), nullable=True)
+    
+    author_name = db.Column(db.String(100), default='Cộng đồng sinh viên')
+    author_avatar = db.Column(db.String(255), nullable=True)
+    group_name = db.Column(db.String(150), default='Việc Làm Sinh Viên Huế')
+    group_id = db.Column(db.Integer, nullable=True)
+    original_post_url = db.Column(db.String(255), default='https://facebook.com')
+    
+    likes_count = db.Column(db.Integer, default=0)
+    comments_count = db.Column(db.Integer, default=0)
+    shares_count = db.Column(db.Integer, default=0)
+    views_count = db.Column(db.Integer, default=0)
+    
+    status = db.Column(db.String(20), default='active', index=True)
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+
+    def to_dict(self):
+        from src.utils.slug import slugify
+        from src.utils.time_ago import format_time_ago
+        res = {}
+        for c in self.__table__.columns:
+            val = getattr(self, c.name, None)
+            if isinstance(val, datetime):
+                res[c.name] = val.strftime('%Y-%m-%d %H:%M:%S')
+            else:
+                res[c.name] = val
+        title_slug = slugify(self.title) if hasattr(self, 'title') and self.title else ''
+        res['slug'] = title_slug
+        res['detail_url'] = f"/canh-bao/{title_slug}-{self.id}" if title_slug else f"/canh-bao/{self.id}"
+        res['time_ago'] = format_time_ago(self.created_at)
+        return res
+
+    @classmethod
+    def from_row(cls, row):
+        if not row:
+            return None
+        d = dict(row)
+        return cls(**{k: v for k, v in d.items() if hasattr(cls, k)})
+
+
+class WarningComment(db.Model):
+    """
+    Bảng bình luận bài viết cảnh báo (warning_comments)
+    """
+    __tablename__ = 'warning_comments'
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    warning_id = db.Column(db.Integer, db.ForeignKey('warnings.id', ondelete='CASCADE'), nullable=False, index=True)
+    author_name = db.Column(db.String(100), nullable=False)
+    author_avatar = db.Column(db.String(255), nullable=True)
+    content = db.Column(db.Text, nullable=False)
+    likes_count = db.Column(db.Integer, default=0)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    def to_dict(self):
+        from src.utils.time_ago import format_time_ago
+        res = {}
+        for c in self.__table__.columns:
+            val = getattr(self, c.name, None)
+            if isinstance(val, datetime):
+                res[c.name] = val.strftime('%Y-%m-%d %H:%M:%S')
+            else:
+                res[c.name] = val
+        res['time_ago'] = format_time_ago(self.created_at)
+        return res
 
     @classmethod
     def from_row(cls, row):

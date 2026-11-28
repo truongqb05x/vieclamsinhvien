@@ -5,10 +5,26 @@
  * Không sử dụng độ trễ giả lập hay dữ liệu tĩnh.
  */
 
+function slugify(text) {
+    if (!text) return '';
+    return text.toString().toLowerCase()
+        .replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, 'a')
+        .replace(/[èéẹẻẽêềếệểễ]/g, 'e')
+        .replace(/[ìíịỉĩ]/g, 'i')
+        .replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, 'o')
+        .replace(/[ùúụủũưừứựửữ]/g, 'u')
+        .replace(/[ỳýỵỷỹ]/g, 'y')
+        .replace(/[đ]/g, 'd')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/[\s-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     let currentPage = 1;
     let currentFilterLocation = '';
     let currentFilterShift = '';
+    let currentFilterCategory = '';
     let currentSort = 'latest';
     let totalServerPages = 1;
     let isLoading = false;
@@ -16,19 +32,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // DOM Elements
     const jobListContainer = document.getElementById('job-list-container');
     const loadingBar = document.getElementById('loading-bar');
+    const paginationWrapper = document.getElementById('pagination-wrapper');
     const paginationText = document.getElementById('pagination-info-text');
     const paginationControlsContainer = document.getElementById('pagination-controls-container');
     const jobMainCard = document.getElementById('main-job-card');
 
     const locationSelect = document.getElementById('filter-location-select');
     const shiftSelect = document.getElementById('filter-shift-select');
-    const resetFilterBtn = document.getElementById('reset-filter-btn');
-    const filterStatusText = document.getElementById('filter-status-text');
 
     const mobileLocationSelect = document.getElementById('mobile-filter-location-select');
     const mobileShiftSelect = document.getElementById('mobile-filter-shift-select');
-    const mobileResetFilterBtn = document.getElementById('mobile-reset-filter-btn');
-    const mobileFilterStatusText = document.getElementById('mobile-filter-status-text');
 
     function createSkeletonHTML(count = 5) {
         let skeletonHTML = '';
@@ -107,13 +120,16 @@ document.addEventListener('DOMContentLoaded', function () {
             `;
         }
 
+        const titleSlug = job.slug || slugify(job.title);
+        const detailUrl = job.detail_url || (titleSlug ? `/chi-tiet-viec-lam/${titleSlug}-${job.id}` : `/chi-tiet-viec-lam/${job.id}`);
+
         return `
-            <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer opacity-100 transition-opacity duration-200" data-id="${job.id || 1}">
+            <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer opacity-100 transition-opacity duration-200" data-id="${job.id || 1}" data-url="${detailUrl}">
                 <div class="flex items-center gap-3 min-w-0">
                     ${avatarHTML}
                     <div class="min-w-0">
                         <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
-                            ${job.title}
+                            <a href="${detailUrl}" class="hover:underline">${job.title}</a>
                         </h2>
                         <p class="text-[12px] text-[#64748b] truncate mt-0.5">
                             ${desc}
@@ -138,12 +154,13 @@ document.addEventListener('DOMContentLoaded', function () {
         `;
     }
 
-    async function fetchJobsFromBackend(page = 1, location = '', shift = '', sort = 'latest') {
+    async function fetchJobsFromBackend(page = 1, location = '', shift = '', sort = 'latest', category = '') {
         try {
             const params = new URLSearchParams({ page, limit: 10 });
             if (location) params.append('location', location);
             if (shift) params.append('shift', shift);
             if (sort) params.append('sort', sort);
+            if (category) params.append('category', category);
 
             const res = await fetch(`/api/jobs?${params.toString()}`);
             if (!res.ok) throw new Error('API request failed');
@@ -187,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // GỌI API THỰC TẾ ĐẾN DATABASE (Không dùng setTimeout giả lập)
-        const apiData = await fetchJobsFromBackend(page, currentFilterLocation, currentFilterShift, currentSort);
+        const apiData = await fetchJobsFromBackend(page, currentFilterLocation, currentFilterShift, currentSort, currentFilterCategory);
 
         currentPage = page;
         let jobsToRender = [];
@@ -206,9 +223,6 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 jobListContainer.innerHTML = `
                     <div class="py-12 px-4 text-center">
-                        <div class="w-14 h-14 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center text-xl mx-auto mb-3">
-                            <i class="fa-solid fa-briefcase"></i>
-                        </div>
                         <h3 class="text-sm font-bold text-[#1e293b]">Không có công việc nào</h3>
                         <p class="text-xs text-[#64748b] mt-1 max-w-sm mx-auto">Vui lòng thử chọn danh mục hoặc tiêu chí lọc khác.</p>
                     </div>
@@ -241,12 +255,16 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderPagination(page, totalPages, totalCount) {
         if (!paginationText || !paginationControlsContainer) return;
 
-        // Trường hợp 0 công việc trong database hoặc sau khi lọc
+        // Trường hợp 0 công việc trong database hoặc sau khi lọc: ẩn toàn bộ thanh phân trang
         if (totalCount <= 0) {
-            paginationText.innerHTML = `Hiển thị <span class="font-semibold text-[#1e293b]">0</span> việc làm`;
+            if (paginationWrapper) paginationWrapper.classList.add('hidden');
+            paginationText.innerHTML = '';
             paginationControlsContainer.innerHTML = '';
             return;
         }
+
+        // Có công việc: hiển thị thanh phân trang
+        if (paginationWrapper) paginationWrapper.classList.remove('hidden');
 
         // Cập nhật text thông tin hiển thị số lượng
         const startIdx = (page - 1) * 10 + 1;
@@ -365,8 +383,8 @@ document.addEventListener('DOMContentLoaded', function () {
         jobListContainer.addEventListener('click', function (e) {
             const item = e.target.closest('.job-item');
             if (item) {
-                const jobId = item.getAttribute('data-id') || '1';
-                window.location.href = `/chi-tiet-viec-lam/${jobId}`;
+                const targetUrl = item.getAttribute('data-url') || `/chi-tiet-viec-lam/${item.getAttribute('data-id') || '1'}`;
+                window.location.href = targetUrl;
             }
         });
     }
@@ -459,32 +477,22 @@ document.addEventListener('DOMContentLoaded', function () {
         currentFilterLocation = loc;
         currentFilterShift = shift;
 
-        const isFiltered = (loc !== '' || shift !== '');
-        if (filterStatusText) filterStatusText.classList.toggle('hidden', !isFiltered);
-        if (mobileFilterStatusText) mobileFilterStatusText.classList.toggle('hidden', !isFiltered);
-
         // Gọi ngay truy vấn tới Database
         goToPage(1);
     }
 
-    function resetFilters() {
-        if (locationSelect) locationSelect.value = '';
-        if (shiftSelect) shiftSelect.value = '';
-        if (mobileLocationSelect) mobileLocationSelect.value = '';
-        if (mobileShiftSelect) mobileShiftSelect.value = '';
-        runInstantFilter('desktop');
-    }
-
     if (locationSelect) locationSelect.addEventListener('change', () => runInstantFilter('desktop'));
     if (shiftSelect) shiftSelect.addEventListener('change', () => runInstantFilter('desktop'));
-    if (resetFilterBtn) resetFilterBtn.addEventListener('click', resetFilters);
 
     if (mobileLocationSelect) mobileLocationSelect.addEventListener('change', () => runInstantFilter('mobile'));
     if (mobileShiftSelect) mobileShiftSelect.addEventListener('change', () => runInstantFilter('mobile'));
-    if (mobileResetFilterBtn) mobileResetFilterBtn.addEventListener('click', resetFilters);
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialPage = parseInt(urlParams.get('page'), 10) || 1;
+    currentFilterCategory = urlParams.get('category') || '';
+    if (urlParams.get('location')) currentFilterLocation = urlParams.get('location');
+    if (urlParams.get('shift')) currentFilterShift = urlParams.get('shift');
+    if (urlParams.get('sort')) currentSort = urlParams.get('sort');
     if (!urlParams.get('q')) {
         goToPage(initialPage);
     }

@@ -81,7 +81,7 @@ def seed_master_data():
     # 1. Danh mục công việc
     if Category.query.count() == 0:
         default_categories = [
-            Category(slug='part-time', name='Part-time', icon='fa-brands fa-facebook-f', sort_order=1),
+            Category(slug='part-time', name='Part-time', icon='fa-regular fa-clock', sort_order=1),
             Category(slug='full-time', name='Full-time (thực tập)', icon='fa-solid fa-graduation-cap', sort_order=2),
             Category(slug='gia-su', name='Gia sư - Trợ giảng', icon='fa-solid fa-chalkboard-user', sort_order=3),
             Category(slug='ban-hang', name='Bán hàng - CSKH', icon='fa-solid fa-basket-shopping', sort_order=4),
@@ -90,17 +90,17 @@ def seed_master_data():
         db.session.add_all(default_categories)
         db.session.commit()
 
-    # 2. Nhóm Facebook nguồn
+    # 2. Nhóm Facebook nguồn (Không dùng avatar)
     if FacebookGroup.query.count() == 0:
         default_groups = [
-            FacebookGroup(name='Việc Làm Sinh Viên Huế', avatar='https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=80&h=80&fit=crop', is_extra=False, sort_order=1),
-            FacebookGroup(name='Part-time Huế', avatar='https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=80&h=80&fit=crop', is_extra=False, sort_order=2),
-            FacebookGroup(name='Tuyển Dụng Sinh Viên Huế', avatar_type='letter', letter='TD', letter_bg='#1e40af', is_extra=False, sort_order=3),
-            FacebookGroup(name='Việc Làm Thêm - Huế', avatar='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=80&h=80&fit=crop', is_extra=False, sort_order=4),
-            FacebookGroup(name='Gia Sư Sư Phạm Huế', avatar_type='letter', letter='GS', letter_bg='#059669', is_extra=True, sort_order=5),
-            FacebookGroup(name='Tuyển Dụng Cafe & Nhà Hàng', avatar_type='letter', letter='CF', letter_bg='#d97706', is_extra=True, sort_order=6),
-            FacebookGroup(name='PG - PB & Sự Kiện Cố Đô', avatar_type='letter', letter='SK', letter_bg='#7c3aed', is_extra=True, sort_order=7),
-            FacebookGroup(name='Việc Làm Online Sinh Viên', avatar_type='letter', letter='OL', letter_bg='#0284c7', is_extra=True, sort_order=8),
+            FacebookGroup(name='Việc Làm Sinh Viên Huế', is_extra=False, sort_order=1),
+            FacebookGroup(name='Part-time Huế', is_extra=False, sort_order=2),
+            FacebookGroup(name='Tuyển Dụng Sinh Viên Huế', is_extra=False, sort_order=3),
+            FacebookGroup(name='Việc Làm Thêm - Huế', is_extra=False, sort_order=4),
+            FacebookGroup(name='Gia Sư Sư Phạm Huế', is_extra=True, sort_order=5),
+            FacebookGroup(name='Tuyển Dụng Cafe & Nhà Hàng', is_extra=True, sort_order=6),
+            FacebookGroup(name='PG - PB & Sự Kiện Cố Đô', is_extra=True, sort_order=7),
+            FacebookGroup(name='Việc Làm Online Sinh Viên', is_extra=True, sort_order=8),
         ]
         db.session.add_all(default_groups)
         db.session.commit()

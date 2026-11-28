@@ -107,9 +107,16 @@
             }
         }
 
-        // Cập nhật thông báo số lượng
-        if (paginationText) {
-            paginationText.innerHTML = `Tìm thấy <span class="font-bold text-[#1256bb]">${results.length}</span> việc làm phù hợp với từ khóa "<span class="font-semibold text-[#1e293b]">${cleanKeyword}</span>"`;
+        // Cập nhật thông báo số lượng (ẩn nếu không có kết quả)
+        const paginationWrapper = document.getElementById('pagination-wrapper') || paginationContainer;
+        if (results.length > 0) {
+            if (paginationWrapper) paginationWrapper.classList.remove('hidden');
+            if (paginationText) {
+                paginationText.innerHTML = `Tìm thấy <span class="font-bold text-[#1256bb]">${results.length}</span> việc làm phù hợp với từ khóa "<span class="font-semibold text-[#1e293b]">${cleanKeyword}</span>"`;
+            }
+        } else {
+            if (paginationWrapper) paginationWrapper.classList.add('hidden');
+            if (paginationText) paginationText.innerHTML = '';
         }
 
         // Ẩn phân trang số khi đang xem kết quả tìm kiếm
@@ -143,8 +150,11 @@
         }
 
         const paginationText = document.getElementById('pagination-info-text');
-        const paginationContainer = paginationText ? paginationText.closest('.border-t') : null;
+        const paginationContainer = document.getElementById('pagination-wrapper') || (paginationText ? paginationText.closest('.border-t') : null);
         const paginationBtns = document.getElementById('pagination-controls-container') || (paginationContainer ? paginationContainer.querySelector('.flex.items-center.gap-1\\.5') : null);
+        if (paginationContainer) {
+            paginationContainer.classList.remove('hidden');
+        }
         if (paginationBtns) {
             paginationBtns.style.display = 'flex';
         }
@@ -205,8 +215,11 @@
 
         let itemsHtml = '';
         if (matched.length > 0) {
-            itemsHtml = matched.map(job => `
-                <a href="/chi-tiet-viec-lam/${job.id}" class="p-2.5 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group cursor-pointer block border-b border-slate-100 last:border-0">
+            itemsHtml = matched.map(job => {
+                const titleSlug = job.slug || (typeof slugify === 'function' ? slugify(job.title) : '');
+                const detailUrl = job.detail_url || (titleSlug ? `/chi-tiet-viec-lam/${titleSlug}-${job.id}` : `/chi-tiet-viec-lam/${job.id}`);
+                return `
+                <a href="${detailUrl}" class="p-2.5 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group cursor-pointer block border-b border-slate-100 last:border-0">
                     <div class="min-w-0">
                         <div class="text-[12.5px] font-semibold text-[#1e293b] group-hover:text-[#1256bb] truncate">
                             ${job.title}
@@ -217,7 +230,7 @@
                     </div>
                     <i class="fa-solid fa-arrow-right text-[#94a3b8] group-hover:text-[#1256bb] text-xs flex-shrink-0 transition-transform group-hover:translate-x-0.5"></i>
                 </a>
-            `).join('');
+            `;}).join('');
         } else {
             itemsHtml = `
                 <div class="p-3 text-center text-[12px] text-[#64748b]">

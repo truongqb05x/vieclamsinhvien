@@ -42,15 +42,28 @@ class JobService:
             where_clauses.append("category_slug = ?")
             params.append(category.strip())
 
-        where_sql = " AND ".join(where_clauses)
-
-        # 5. Sắp xếp
+        # 5. Xử lý logic lọc và sắp xếp theo tab
         if sort == 'popular':
-            order_by_sql = "views_count DESC, id DESC"
+            # Phổ biến: sắp xếp theo lượt xem nhiều nhất, điều kiện trong vòng 7 ngày gần nhất
+            where_clauses.append("created_at >= datetime('now', '-7 days', 'localtime')")
+            order_by_sql = "views_count DESC, created_at DESC, id DESC"
         elif sort == 'salary':
-            order_by_sql = "salary DESC, id ASC"
+            # Lương cao: sắp xếp theo mức lương ước tính giảm dần
+            order_by_sql = """
+                CASE 
+                    WHEN LOWER(salary) LIKE '%triệu%' OR LOWER(salary) LIKE '%tr%' THEN CAST(salary AS REAL) * 1000000
+                    WHEN LOWER(salary) LIKE '%k/ngày%' OR LOWER(salary) LIKE '%k / ngày%' THEN CAST(salary AS REAL) * 1000 * 26
+                    WHEN LOWER(salary) LIKE '%k/tháng%' OR LOWER(salary) LIKE '%k / tháng%' THEN CAST(salary AS REAL) * 1000
+                    WHEN LOWER(salary) LIKE '%k/giờ%' OR LOWER(salary) LIKE '%k/h%' OR LOWER(salary) LIKE '%k / giờ%' THEN CAST(salary AS REAL) * 1000 * 150
+                    WHEN LOWER(salary) LIKE '%k%' THEN CAST(salary AS REAL) * 1000
+                    ELSE CAST(salary AS REAL)
+                END DESC, created_at DESC, id DESC
+            """
         else:
-            order_by_sql = "id ASC"
+            # Mới nhất (mặc định): sắp xếp theo thời gian đăng giảm dần
+            order_by_sql = "created_at DESC, id DESC"
+
+        where_sql = " AND ".join(where_clauses)
 
         # Đếm tổng số bản ghi khớp tiêu chí
         count_sql = f"SELECT COUNT(*) as total FROM jobs WHERE {where_sql}"
@@ -85,15 +98,23 @@ class JobService:
         }
 
     @staticmethod
-    def get_job_by_id(job_id):
-        """Lấy thông tin chi tiết một công việc theo ID, tự động tăng view count"""
+    def get_job_by_id(job_id, increment_view=False):
+        """Lấy thông tin chi tiết một công việc theo ID, tùy chọn tăng view count"""
+        if increment_view:
+            execute_db("UPDATE jobs SET views_count = views_count + 1 WHERE id = ?", (job_id,))
+
         job_row = query_db("SELECT * FROM jobs WHERE id = ?", (job_id,), one=True)
         if not job_row:
             return None
         
-        # Tăng lượt xem
-        execute_db("UPDATE jobs SET views_count = views_count + 1 WHERE id = ?", (job_id,))
         return Job.from_row(job_row).to_dict()
+
+    @staticmethod
+    def increment_view(job_id):
+        """Tăng số lượt xem của công việc thêm 1"""
+        execute_db("UPDATE jobs SET views_count = views_count + 1 WHERE id = ?", (job_id,))
+        row = query_db("SELECT views_count FROM jobs WHERE id = ?", (job_id,), one=True)
+        return row['views_count'] if row else 0
 
     @staticmethod
     def get_related_jobs(job_id, limit=4):

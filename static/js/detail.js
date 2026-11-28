@@ -7,15 +7,22 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Lấy Job ID từ URL query (?id=...) hoặc đường dẫn (/chi-tiet-viec-lam/:id)
+    // 1. Lấy Job ID từ URL query (?id=...) hoặc đường dẫn (/chi-tiet-viec-lam/:slug-id)
     const urlParams = new URLSearchParams(window.location.search);
     let jobId = urlParams.get('id');
 
     if (!jobId) {
         const pathSegments = window.location.pathname.split('/').filter(Boolean);
         const lastPart = pathSegments[pathSegments.length - 1];
-        if (lastPart && !isNaN(lastPart)) {
-            jobId = lastPart;
+        if (lastPart) {
+            const match = lastPart.match(/(?:^|-)(\d+)$/);
+            if (match) {
+                jobId = match[1];
+            } else if (!isNaN(lastPart)) {
+                jobId = lastPart;
+            } else {
+                jobId = '1';
+            }
         } else {
             jobId = '1';
         }
@@ -39,6 +46,18 @@ document.addEventListener('DOMContentLoaded', function () {
         if (imgEl) {
             imgEl.src = data.image_url || data.image || 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop';
             imgEl.alt = data.title;
+        }
+
+        // Lượt xem
+        const viewsEl = document.getElementById('badge-job-views');
+        if (viewsEl && data.views_count !== undefined) {
+            viewsEl.textContent = `${data.views_count} lượt xem`;
+        }
+
+        // Thời gian đăng
+        const timeEl = document.getElementById('badge-job-time');
+        if (timeEl && data.time_ago) {
+            timeEl.textContent = data.time_ago;
         }
 
         // Bảng thông tin chi tiết

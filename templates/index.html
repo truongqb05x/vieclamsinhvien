@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
     <!-- Google Fonts: Inter / Be Vietnam Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Tailwind CSS CDN -->
@@ -37,6 +40,7 @@
     <link rel="stylesheet" href="../static/css/layout.css">
     <link rel="stylesheet" href="../static/css/index.css">
 </head>
+
 <body class="min-h-screen">
 
     <!-- Khởi tạo màn hình Loading giả lập ngay khi bắt đầu nạp trang -->
@@ -46,13 +50,14 @@
     <!-- Top Navigation Header -->
     <header class="bg-[#eaf2fc] border-b-[1.5px] border-[#9ec5f7] sticky top-0 z-40">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
-            
+
             <!-- Left: Logo & Slogan + Nav links -->
             <div class="flex items-center">
                 <a href="/" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
                     <!-- Briefcase Logo Icon replaced with static/image/logo.png -->
                     <div class="flex-shrink-0">
-                        <img src="../static/image/logo.png" alt="PartTime Hue Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs">
+                        <img src="../static/image/logo.png" alt="PartTime Hue Logo"
+                            class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs">
                     </div>
                     <div>
                         <div class="text-[19px] sm:text-[21px] font-bold text-[#0f52ba] leading-none tracking-tight">
@@ -66,11 +71,18 @@
 
                 <!-- Navigation menu (desktop) -->
                 <nav class="hidden lg:flex items-center gap-4">
-                    <a href="/" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
+                    <a href="/"
+                        class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
                         <i class="fa-solid fa-house text-xs"></i>
                         <span>Trang chủ</span>
                     </a>
-                    <a href="/gioi-thieu" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                    <a href="/canh-bao"
+                        class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                        <i class="fa-solid fa-triangle-exclamation text-[#0f52ba] text-xs"></i>
+                        <span>Cảnh báo</span>
+                    </a>
+                    <a href="/gioi-thieu"
+                        class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
                         <span>Về chúng tôi</span>
                     </a>
@@ -81,22 +93,22 @@
             <div class="flex items-center gap-2.5">
                 <!-- Desktop Search Bar -->
                 <div class="hidden lg:block w-[320px] md:max-w-[360px]">
-                    <form id="desktop-search-form" action="/" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
-                        <input 
-                            id="desktop-search-input"
-                            name="q"
-                            type="text" 
-                            placeholder="Tìm kiếm công việc..." 
-                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
-                        >
-                        <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                    <form id="desktop-search-form" action="/" method="GET"
+                        class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                        <input id="desktop-search-input" name="q" type="text" placeholder="Tìm kiếm công việc..."
+                            class="w-full bg-white py-1.5 pl-4 pr-3 text-[12.5px] sm:text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none">
+                        <button type="submit"
+                            class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 sm:px-4 py-2 flex items-center justify-center transition flex-shrink-0"
+                            title="Tìm kiếm">
                             <i class="fa-solid fa-magnifying-glass text-xs"></i>
                         </button>
                     </form>
                 </div>
 
                 <!-- Dấu 3 gạch (Mobile Hamburger Menu Button) -->
-                <button id="menu-btn" type="button" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 bg-[#0f52ba] text-white rounded-lg flex items-center justify-center hover:bg-[#0c4399] active:scale-95 transition shadow-xs focus:outline-none" title="Mở danh mục & tiện ích">
+                <button id="menu-btn" type="button"
+                    class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 bg-[#0f52ba] text-white rounded-lg flex items-center justify-center hover:bg-[#0c4399] active:scale-95 transition shadow-xs focus:outline-none"
+                    title="Mở danh mục & tiện ích">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
@@ -107,37 +119,50 @@
     <!-- Main Container -->
     <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-3.5 sm:py-4">
         <div class="grid grid-cols-1 lg:grid-cols-[235px_1fr_235px] xl:grid-cols-[245px_1fr_245px] gap-4 items-start">
-            
+
             <!-- ================= LEFT COLUMN (Desktop only) ================= -->
             <aside class="hidden lg:block w-full space-y-4">
-                
+
                 <!-- Box 1: Danh mục -->
                 <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div
+                        class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                         <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
                             <i class="fa-solid fa-bars-staggered text-sm"></i>
                             <span>Danh mục</span>
                         </div>
-                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                        <i
+                            class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                     </div>
                     <div class="accordion-content divide-y divide-[#f8fafc]">
                         <!-- Tất cả việc làm -->
-                        <a href="/" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                        {% set is_all_active = not current_filters or not current_filters.category %}
+                        <a href="/"
+                            class="flex items-center justify-between px-3.5 py-2.5 transition group {% if is_all_active %}bg-[#eaf2fc]{% else %}hover:bg-[#f1f6fd]{% endif %}">
                             <div class="flex items-center gap-2.5">
                                 <i class="fa-solid fa-briefcase text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Tất cả việc làm</span>
+                                <span
+                                    class="text-[12.5px] {% if is_all_active %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">Tất
+                                    cả việc làm</span>
                             </div>
-                            <span class="badge-count">{{ stats.total_jobs or 0 }}</span>
+                            <span class="badge-count {% if is_all_active %}!text-[#1256bb] font-bold{% endif %}">{{
+                                stats.total_jobs or 0 }}</span>
                         </a>
 
                         <!-- Danh mục lấy động từ Database -->
                         {% for cat in categories %}
-                        <a href="/?category={{ cat.slug }}" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                        {% set is_active = (current_filters and current_filters.category == cat.slug) %}
+                        <a href="/?category={{ cat.slug }}"
+                            class="flex items-center justify-between px-3.5 py-2.5 transition group {% if is_active %}bg-[#eaf2fc]{% else %}hover:bg-[#f1f6fd]{% endif %}">
                             <div class="flex items-center gap-2.5">
-                                <i class="{{ cat.icon or 'fa-solid fa-tag' }} text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">{{ cat.name }}</span>
+                                <i
+                                    class="{{ cat.icon or 'fa-solid fa-tag' }} text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span
+                                    class="text-[12.5px] {% if is_active %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">{{
+                                    cat.name }}</span>
                             </div>
-                            <span class="badge-count">{{ cat.job_count or 0 }}</span>
+                            <span class="badge-count {% if is_active %}!text-[#1256bb] font-bold{% endif %}">{{
+                                cat.job_count or 0 }}</span>
                         </a>
                         {% endfor %}
                     </div>
@@ -145,56 +170,67 @@
 
                 <!-- Box 2: Bộ lọc tìm kiếm (thay thế vào vị trí cũ) -->
                 <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div
+                        class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                         <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
                             <i class="fa-solid fa-filter text-sm"></i>
                             <span>Bộ lọc tìm kiếm</span>
                         </div>
-                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                        <i
+                            class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                     </div>
                     <div class="accordion-content p-3.5 space-y-3.5">
                         <!-- Khu vực -->
                         <div>
-                            <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <label
+                                class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                                 <i class="fa-solid fa-location-dot text-[#1256bb]"></i>
                                 <span>Khu vực tại Huế</span>
                             </label>
-                            <select id="filter-location-select" class="w-full text-[12.5px] bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb] transition cursor-pointer">
-                                <option value="" {% if not current_filters or not current_filters.location %}selected{% endif %}>Tất cả khu vực</option>
-                                <option value="bo-nam" {% if current_filters and current_filters.location == 'bo-nam' %}selected{% endif %}>Bờ Nam (Phú Nhuận, An Cựu...)</option>
-                                <option value="bo-bac" {% if current_filters and current_filters.location == 'bo-bac' %}selected{% endif %}>Bờ Bắc (Thuận Thành, Tây Lộc...)</option>
-                                <option value="truong-bia" {% if current_filters and current_filters.location == 'truong-bia' %}selected{% endif %}>Làng Đại học (Trường Bia, An Tây)</option>
-                                <option value="pho-tay" {% if current_filters and current_filters.location == 'pho-tay' %}selected{% endif %}>Phố Tây (Chu Văn An, Võ Thị Sáu)</option>
-                                <option value="huong-thuy" {% if current_filters and current_filters.location == 'huong-thuy' %}selected{% endif %}>Thị xã Hương Thủy</option>
-                                <option value="huong-tra" {% if current_filters and current_filters.location == 'huong-tra' %}selected{% endif %}>Thị xã Hương Trà</option>
+                            <select id="filter-location-select"
+                                class="w-full text-[12.5px] bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb] transition cursor-pointer">
+                                <option value="" {% if not current_filters or not current_filters.location %}selected{%
+                                    endif %}>Tất cả khu vực</option>
+                                <option value="bo-nam" {% if current_filters and current_filters.location=='bo-nam'
+                                    %}selected{% endif %}>Bờ Nam (Phú Nhuận, An Cựu...)</option>
+                                <option value="bo-bac" {% if current_filters and current_filters.location=='bo-bac'
+                                    %}selected{% endif %}>Bờ Bắc (Thuận Thành, Tây Lộc...)</option>
+                                <option value="truong-bia" {% if current_filters and
+                                    current_filters.location=='truong-bia' %}selected{% endif %}>Làng Đại học (Trường
+                                    Bia, An Tây)</option>
+                                <option value="pho-tay" {% if current_filters and current_filters.location=='pho-tay'
+                                    %}selected{% endif %}>Phố Tây (Chu Văn An, Võ Thị Sáu)</option>
+                                <option value="huong-thuy" {% if current_filters and
+                                    current_filters.location=='huong-thuy' %}selected{% endif %}>Thị xã Hương Thủy
+                                </option>
+                                <option value="huong-tra" {% if current_filters and
+                                    current_filters.location=='huong-tra' %}selected{% endif %}>Thị xã Hương Trà
+                                </option>
                             </select>
                         </div>
 
                         <!-- Buổi làm việc -->
                         <div>
-                            <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <label
+                                class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                                 <i class="fa-solid fa-clock text-[#1256bb]"></i>
                                 <span>Buổi làm việc</span>
                             </label>
-                            <select id="filter-shift-select" class="w-full text-[12.5px] bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb] transition cursor-pointer">
-                                <option value="" {% if not current_filters or not current_filters.shift %}selected{% endif %}>Tất cả buổi</option>
-                                <option value="sang" {% if current_filters and current_filters.shift == 'sang' %}selected{% endif %}>Buổi sáng</option>
-                                <option value="trua" {% if current_filters and current_filters.shift == 'trua' %}selected{% endif %}>Buổi trưa</option>
-                                <option value="toi" {% if current_filters and current_filters.shift == 'toi' %}selected{% endif %}>Buổi tối</option>
-                                <option value="ca-ngay" {% if current_filters and current_filters.shift == 'ca-ngay' %}selected{% endif %}>Cả ngày</option>
+                            <select id="filter-shift-select"
+                                class="w-full text-[12.5px] bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] focus:ring-1 focus:ring-[#1256bb] transition cursor-pointer">
+                                <option value="" {% if not current_filters or not current_filters.shift %}selected{%
+                                    endif %}>Tất cả buổi</option>
+                                <option value="sang" {% if current_filters and current_filters.shift=='sang'
+                                    %}selected{% endif %}>Buổi sáng</option>
+                                <option value="trua" {% if current_filters and current_filters.shift=='trua'
+                                    %}selected{% endif %}>Buổi trưa</option>
+                                <option value="toi" {% if current_filters and current_filters.shift=='toi' %}selected{%
+                                    endif %}>Buổi tối</option>
+                                <option value="ca-ngay" {% if current_filters and current_filters.shift=='ca-ngay'
+                                    %}selected{% endif %}>Cả ngày</option>
                             </select>
                         </div>
 
-                        <!-- Đặt lại bộ lọc -->
-                        <div class="pt-1 flex items-center justify-between">
-                            <span id="filter-status-text" class="text-[11px] text-[#64748b] hidden">
-                                <i class="fa-solid fa-check text-emerald-500 mr-1"></i>Đã lọc
-                            </span>
-                            <button id="reset-filter-btn" type="button" class="ml-auto text-[11.5px] text-[#64748b] hover:text-[#1256bb] hover:underline flex items-center gap-1 transition cursor-pointer" title="Đặt lại bộ lọc">
-                                <i class="fa-solid fa-rotate-left text-[10px]"></i>
-                                <span>Đặt lại</span>
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -202,9 +238,10 @@
 
             <!-- ================= CENTER COLUMN ================= -->
             <section class="w-full min-w-0 space-y-3">
-                
+
                 <!-- Notice Banner -->
-                <div class="bg-[#e4effb] border border-[#bfd8f5] rounded-lg p-3 sm:p-3.5 flex items-center gap-3 shadow-xs">
+                <div
+                    class="bg-[#e4effb] border border-[#bfd8f5] rounded-lg p-3 sm:p-3.5 flex items-center gap-3 shadow-xs">
                     <div class="flex items-start gap-2.5 sm:gap-3">
                         <div class="text-[#1256bb] text-xl sm:text-2xl mt-0.5 flex-shrink-0">
                             <i class="fa-solid fa-bullhorn"></i>
@@ -222,108 +259,129 @@
 
                 <!-- Main Job List Card -->
                 <div id="main-job-card" class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    
+
                     <!-- Sorting Tabs -->
-                    <div class="flex items-stretch border-b-2 border-[#1256bb] bg-white overflow-x-auto whitespace-nowrap scrollbar-none">
-                        <button type="button" class="filter-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#1256bb] text-white text-[13px] font-medium rounded-tl-lg rounded-tr-md -mb-[2px] transition flex-shrink-0" data-tab="latest">
-                            <i class="fa-regular fa-clock text-white text-xs"></i>
+                    <div
+                        class="flex items-stretch border-b-2 border-[#1256bb] bg-white overflow-x-auto whitespace-nowrap scrollbar-none">
+                        {% set current_sort = current_filters.sort if current_filters and current_filters.sort else
+                        'latest' %}
+                        <button type="button"
+                            class="filter-tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 {% if current_sort == 'latest' %}bg-[#1256bb] text-white rounded-tl-lg rounded-tr-md -mb-[2px]{% else %}text-[#1e293b] hover:text-[#1256bb]{% endif %} text-[13px] font-medium transition flex-shrink-0"
+                            data-tab="latest">
+                            <i
+                                class="fa-regular fa-clock {% if current_sort == 'latest' %}text-white{% else %}text-[#1256bb]{% endif %} text-xs"></i>
                             <span>Mới nhất</span>
                         </button>
-                        <button type="button" class="filter-tab-btn flex items-center gap-2 px-4 py-2.5 text-[#1e293b] hover:text-[#1256bb] text-[13px] font-medium transition flex-shrink-0" data-tab="popular">
-                            <i class="fa-solid fa-fire text-[#1256bb] text-xs"></i>
+                        <button type="button"
+                            class="filter-tab-btn flex items-center gap-2 px-4 py-2.5 {% if current_sort == 'popular' %}bg-[#1256bb] text-white rounded-t-md -mb-[2px]{% else %}text-[#1e293b] hover:text-[#1256bb]{% endif %} text-[13px] font-medium transition flex-shrink-0"
+                            data-tab="popular">
+                            <i
+                                class="fa-solid fa-fire {% if current_sort == 'popular' %}text-white{% else %}text-[#1256bb]{% endif %} text-xs"></i>
                             <span>Phổ biến</span>
                         </button>
-                        <button type="button" class="filter-tab-btn flex items-center gap-2 px-4 py-2.5 text-[#1e293b] hover:text-[#1256bb] text-[13px] font-medium transition flex-shrink-0" data-tab="salary">
-                            <i class="fa-solid fa-star text-[#1256bb] text-xs"></i>
+                        <button type="button"
+                            class="filter-tab-btn flex items-center gap-2 px-4 py-2.5 {% if current_sort == 'salary' %}bg-[#1256bb] text-white rounded-t-md -mb-[2px]{% else %}text-[#1e293b] hover:text-[#1256bb]{% endif %} text-[13px] font-medium transition flex-shrink-0"
+                            data-tab="salary">
+                            <i
+                                class="fa-solid fa-star {% if current_sort == 'salary' %}text-white{% else %}text-[#1256bb]{% endif %} text-xs"></i>
                             <span>Lương cao</span>
                         </button>
                     </div>
 
                     <!-- Simulated Loading Progress Bar -->
-                    <div id="loading-bar" class="h-[2.5px] bg-[#0284c7] w-0 transition-all duration-300 opacity-0 relative z-10"></div>
+                    <div id="loading-bar"
+                        class="h-[2.5px] bg-[#0284c7] w-0 transition-all duration-300 opacity-0 relative z-10"></div>
 
                     <!-- Job Listings -->
                     <div id="job-list-container" class="divide-y divide-[#f1f5f9]">
                         {% if jobs %}
-                            {% for job in jobs %}
-                            <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer opacity-100 transition-opacity duration-200" data-id="{{ job.id }}">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    {% if job.avatar_type == 'dog' %}
-                                    <div class="w-12 h-12 rounded-full bg-[#fde68a] flex items-center justify-center flex-shrink-0 border border-amber-200 overflow-hidden">
-                                        <svg viewBox="0 0 100 100" class="w-10 h-10">
-                                            <polygon points="20,40 10,15 35,28" fill="#d97706" />
-                                            <polygon points="80,40 90,15 65,28" fill="#d97706" />
-                                            <circle cx="50" cy="52" r="34" fill="#fbbf24" />
-                                            <ellipse cx="50" cy="62" rx="20" ry="16" fill="#fef3c7" />
-                                            <circle cx="38" cy="48" r="4.5" fill="#1e293b" />
-                                            <circle cx="62" cy="48" r="4.5" fill="#1e293b" />
-                                            <circle cx="39" cy="46" r="1.5" fill="#ffffff" />
-                                            <circle cx="63" cy="46" r="1.5" fill="#ffffff" />
-                                            <ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#1e293b" />
-                                            <path d="M 45 61 Q 50 66 55 61" stroke="#1e293b" stroke-width="2" fill="none" />
-                                        </svg>
-                                    </div>
-                                    {% elif job.avatar_type == 'letter' %}
-                                    <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs" style="background-color: {{ job.avatar_letter_bg or '#1256bb' }};">
-                                        {% if job.avatar_letter %}
-                                            {{ job.avatar_letter }}
-                                        {% elif job.title %}
-                                            {{ job.title[:1] }}
-                                        {% else %}
-                                            V
-                                        {% endif %}
-                                    </div>
-                                    {% elif job.image_url %}
-                                    <img src="{{ job.image_url }}" alt="Avatar" class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                        {% for job in jobs %}
+                        <div class="job-item p-3 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer opacity-100 transition-opacity duration-200"
+                            data-id="{{ job.id }}" data-url="{{ job.detail_url or ('/chi-tiet-viec-lam/' ~ job.id) }}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                {% if job.avatar_type == 'dog' %}
+                                <div
+                                    class="w-12 h-12 rounded-full bg-[#fde68a] flex items-center justify-center flex-shrink-0 border border-amber-200 overflow-hidden">
+                                    <svg viewBox="0 0 100 100" class="w-10 h-10">
+                                        <polygon points="20,40 10,15 35,28" fill="#d97706" />
+                                        <polygon points="80,40 90,15 65,28" fill="#d97706" />
+                                        <circle cx="50" cy="52" r="34" fill="#fbbf24" />
+                                        <ellipse cx="50" cy="62" rx="20" ry="16" fill="#fef3c7" />
+                                        <circle cx="38" cy="48" r="4.5" fill="#1e293b" />
+                                        <circle cx="62" cy="48" r="4.5" fill="#1e293b" />
+                                        <circle cx="39" cy="46" r="1.5" fill="#ffffff" />
+                                        <circle cx="63" cy="46" r="1.5" fill="#ffffff" />
+                                        <ellipse cx="50" cy="56" rx="4" ry="2.5" fill="#1e293b" />
+                                        <path d="M 45 61 Q 50 66 55 61" stroke="#1e293b" stroke-width="2" fill="none" />
+                                    </svg>
+                                </div>
+                                {% elif job.avatar_type == 'letter' %}
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs"
+                                    style="background-color: {{ job.avatar_letter_bg or '#1256bb' }};">
+                                    {% if job.avatar_letter %}
+                                    {{ job.avatar_letter }}
+                                    {% elif job.title %}
+                                    {{ job.title[:1] }}
                                     {% else %}
-                                    <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs" style="background-color: #1256bb;">
-                                        {% if job.title %}
-                                            {{ job.title[:1] }}
-                                        {% else %}
-                                            V
-                                        {% endif %}
-                                    </div>
+                                    V
                                     {% endif %}
-                                    <div class="min-w-0">
-                                        <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                </div>
+                                {% elif job.image_url %}
+                                <img src="{{ job.image_url }}" alt="Avatar"
+                                    class="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                {% else %}
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-bold flex-shrink-0 shadow-xs"
+                                    style="background-color: #1256bb;">
+                                    {% if job.title %}
+                                    {{ job.title[:1] }}
+                                    {% else %}
+                                    V
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                <div class="min-w-0">
+                                    <h2 class="text-[13.5px] font-bold text-[#1256bb] hover:underline truncate">
+                                        <a href="{{ job.detail_url or ('/chi-tiet-viec-lam/' ~ job.id) }}"
+                                            class="hover:underline">
                                             {{ job.title }}
-                                        </h2>
-                                        <p class="text-[12px] text-[#64748b] truncate mt-0.5">
-                                            {{ job.description }}
-                                        </p>
-                                        <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
-                                            <span class="flex items-center gap-1.5 text-[#64748b]">
-                                                <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
-                                                <span>{{ job.group_name or 'PartTime Hue' }}</span>
-                                            </span>
-                                            <span>•</span>
-                                            <span>{{ job.time_ago or 'Vừa xong' }}</span>
-                                        </div>
+                                        </a>
+                                    </h2>
+                                    <p class="text-[12px] text-[#64748b] truncate mt-0.5">
+                                        {{ job.description }}
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-[#94a3b8] mt-1 font-medium">
+                                        <span class="flex items-center gap-1.5 text-[#64748b]">
+                                            <i class="fa-solid fa-users text-[#1256bb] text-[10px]"></i>
+                                            <span>{{ job.group_name or 'PartTime Hue' }}</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>{{ job.time_ago or 'Vừa xong' }}</span>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-3 flex-shrink-0">
-                                    <span class="salary-badge">
-                                        {{ job.salary }}
-                                    </span>
-                                    <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
-                                </div>
                             </div>
-                            {% endfor %}
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="salary-badge">
+                                    {{ job.salary }}
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-[#94a3b8] text-xs"></i>
+                            </div>
+                        </div>
+                        {% endfor %}
                         {% else %}
-                            <div class="py-12 px-4 text-center">
-                                <div class="w-14 h-14 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center text-xl mx-auto mb-3">
-                                    <i class="fa-solid fa-spinner fa-spin"></i>
-                                </div>
-                                <p class="text-xs text-[#64748b]">Đang tải dữ liệu việc làm từ hệ thống...</p>
+                        <div class="py-12 px-4 text-center">
+                            <div
+                                class="w-14 h-14 rounded-full bg-blue-50 text-[#1256bb] flex items-center justify-center text-xl mx-auto mb-3">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
                             </div>
+                            <p class="text-xs text-[#64748b]">Đang tải dữ liệu việc làm từ hệ thống...</p>
+                        </div>
                         {% endif %}
                     </div>
 
-                    <!-- Phân trang (Pagination: 10 công việc / trang) -->
-                    <div id="pagination-wrapper" class="px-4 py-3 border-t border-[#f1f5f9] bg-[#fbfcfe] flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div id="pagination-info-text" class="text-[12px] text-[#64748b]">
-                            Đang tải thông tin việc làm...
-                        </div>
+                    <!-- Phân trang (Pagination: 10 công việc / trang) - Mặc định ẩn nếu 0 việc làm -->
+                    <div id="pagination-wrapper"
+                        class="hidden px-4 py-3 border-t border-[#f1f5f9] bg-[#fbfcfe] flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div id="pagination-info-text" class="text-[12px] text-[#64748b]"></div>
 
                         <!-- Các nút phân trang động (tự động render dựa trên số lượng công việc thực tế trong Database) -->
                         <div id="pagination-controls-container" class="flex items-center gap-1.5 text-[12.5px]">
@@ -335,65 +393,53 @@
 
             <!-- ================= RIGHT COLUMN (Desktop only) ================= -->
             <aside class="hidden lg:block w-full space-y-4">
-                
+
                 <!-- Box 1: Nhóm Facebook nguồn (đã chuyển sang phải) -->
                 <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div
+                        class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                         <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
                             <i class="fa-brands fa-facebook text-sm"></i>
                             <span>Nhóm Facebook nguồn</span>
                         </div>
-                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                        <i
+                            class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200"></i>
                     </div>
-                    <div class="accordion-content p-2 space-y-1">
+                    <div class="accordion-content hidden p-2 space-y-1">
                         <!-- Nhóm Facebook lấy động từ Database -->
                         {% for grp in groups.main %}
-                        <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                {% if grp.avatar_type == 'letter' or grp.letter %}
-                                <div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0" style="background-color: {{ grp.letter_bg or '#1e40af' }};">
-                                    {{ grp.letter }}
-                                </div>
-                                {% elif grp.avatar %}
-                                <img src="{{ grp.avatar }}" alt="{{ grp.name }}" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                                {% else %}
-                                <div class="w-6 h-6 rounded-full bg-[#1256bb] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">
-                                    {{ grp.name[:2]|upper }}
-                                </div>
-                                {% endif %}
-                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{ grp.name }}</span>
-                            </div>
+                        <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                            <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{
+                                grp.name }}</span>
+                            <i
+                                class="fa-solid fa-arrow-up-right-from-square text-[10.5px] text-[#94a3b8] opacity-0 group-hover:opacity-100 transition flex-shrink-0 ml-1"></i>
                         </a>
                         {% endfor %}
 
                         <!-- Nhóm mở rộng khi nhấn xem thêm -->
                         {% if groups.extra %}
-                        <div id="extra-groups-container" class="hidden space-y-1 pt-1 border-t border-dashed border-[#e2e8f0]">
+                        <div id="extra-groups-container"
+                            class="hidden space-y-1 pt-1 border-t border-dashed border-[#e2e8f0]">
                             {% for grp in groups.extra %}
-                            <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    {% if grp.avatar_type == 'letter' or grp.letter %}
-                                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0" style="background-color: {{ grp.letter_bg or '#1e40af' }};">
-                                        {{ grp.letter }}
-                                    </div>
-                                    {% elif grp.avatar %}
-                                    <img src="{{ grp.avatar }}" alt="{{ grp.name }}" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                                    {% else %}
-                                    <div class="w-6 h-6 rounded-full bg-[#1256bb] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">
-                                        {{ grp.name[:2]|upper }}
-                                    </div>
-                                    {% endif %}
-                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{ grp.name }}</span>
-                                </div>
+                            <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
+                                <span
+                                    class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{
+                                    grp.name }}</span>
+                                <i
+                                    class="fa-solid fa-arrow-up-right-from-square text-[10.5px] text-[#94a3b8] opacity-0 group-hover:opacity-100 transition flex-shrink-0 ml-1"></i>
                             </a>
                             {% endfor %}
                         </div>
 
                         <!-- Nút bấm Xem thêm nhóm -->
                         <div class="pt-2 text-center border-t border-[#f1f5f9]">
-                            <button type="button" id="toggle-more-groups-btn" class="text-[12px] font-semibold text-[#1256bb] hover:text-[#0c4399] hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1 px-2 rounded transition active:scale-95">
+                            <button type="button" id="toggle-more-groups-btn"
+                                class="text-[12px] font-semibold text-[#1256bb] hover:text-[#0c4399] hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1 px-2 rounded transition active:scale-95">
                                 <span id="toggle-groups-text">Xem thêm {{ groups.extra|length }} nhóm khác</span>
-                                <i id="toggle-groups-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                                <i id="toggle-groups-icon"
+                                    class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
                             </button>
                         </div>
                         {% endif %}
@@ -402,12 +448,14 @@
 
                 <!-- Box 2: Thống kê nhanh (Dữ liệu thực tế từ Database) -->
                 <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
-                    <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                    <div
+                        class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                         <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
                             <i class="fa-solid fa-chart-simple text-sm"></i>
                             <span>Thống kê nhanh</span>
                         </div>
-                        <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
+                        <i
+                            class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                     </div>
                     <div class="accordion-content p-3.5 space-y-3">
                         <!-- Stat 1: Tổng số tin -->
@@ -437,23 +485,21 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-[#e2e8f0] mt-8 py-4 text-[#64748b]">
-        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
+        <div
+            class="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-center sm:text-left">
             <div>
                 © 2026 <strong class="text-[#0f52ba]">PartTime Hue</strong>. All rights reserved.
             </div>
             <!-- Các mục liên kết nhanh -->
             <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
-                <a href="/" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
-                    <i class="fa-solid fa-house text-[#1256bb] text-xs"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <span class="text-[#cbd5e1] select-none">•</span>
-                <a href="/gioi-thieu" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="/gioi-thieu"
+                    class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
                     <span>Về chúng tôi</span>
                 </a>
                 <span class="text-[#cbd5e1] select-none">•</span>
-                <a href="#lien-he" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="#lien-he"
+                    class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-envelope text-[#1256bb] text-xs"></i>
                     <span>Liên hệ</span>
                 </a>
@@ -462,17 +508,21 @@
     </footer>
 
     <!-- Mobile Offcanvas Backdrop (Màn đen phủ mờ) -->
-    <div id="drawer-backdrop" class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="drawer-backdrop"
+        class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
     <!-- Mobile Offcanvas Drawer (Trượt từ cạnh phải) -->
-    <div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[320px] max-w-[85vw] bg-[#edf3f8] z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+    <div id="mobile-drawer"
+        class="fixed top-0 right-0 bottom-0 w-[320px] max-w-[85vw] bg-[#edf3f8] z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
         <!-- Header Drawer -->
         <div class="bg-[#1256bb] text-white px-4 py-3 flex items-center justify-between shadow-xs flex-shrink-0">
             <div class="flex items-center gap-2 font-bold text-[14.5px]">
                 <i class="fa-solid fa-bars text-sm"></i>
                 <span>Menu & Tiện ích</span>
             </div>
-            <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white transition focus:outline-none" title="Đóng menu">
+            <button id="close-drawer-btn" type="button"
+                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 flex items-center justify-center text-white transition focus:outline-none"
+                title="Đóng menu">
                 <i class="fa-solid fa-xmark text-base"></i>
             </button>
         </div>
@@ -482,31 +532,30 @@
 
             <!-- 1. KHỐI TÌM KIẾM -->
             <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
-                <form id="mobile-search-form" action="/" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
-                    <input 
-                        id="mobile-search-input"
-                        name="q"
-                        type="text" 
-                        placeholder="Tìm kiếm công việc..." 
-                        class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none"
-                    >
-                    <button type="submit" class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0" title="Tìm kiếm">
+                <form id="mobile-search-form" action="/" method="GET"
+                    class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                    <input id="mobile-search-input" name="q" type="text" placeholder="Tìm kiếm công việc..."
+                        class="w-full bg-transparent py-2 pl-3 pr-2 text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:outline-none">
+                    <button type="submit"
+                        class="bg-[#0f52ba] hover:bg-[#0c4399] text-white px-3.5 py-2 flex items-center justify-center transition flex-shrink-0"
+                        title="Tìm kiếm">
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </button>
                 </form>
             </div>
 
             <!-- Điều hướng nhanh -->
-            <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
-                <a href="/" class="flex flex-col items-center gap-1 py-1 px-4 text-[#0f52ba] font-bold">
+            <div
+                class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
+                <a href="/" class="flex flex-col items-center gap-1 py-1 px-3 text-[#0f52ba] font-bold">
                     <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
                     <span>Trang chủ</span>
                 </a>
-                <a href="/gioi-thieu" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
-                    <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
-                    <span>Về chúng tôi</span>
+                <a href="/canh-bao" class="flex flex-col items-center gap-1 py-1 px-3 hover:text-[#0f52ba]">
+                    <i class="fa-solid fa-triangle-exclamation text-[#0f52ba] text-sm"></i>
+                    <span>Cảnh báo</span>
                 </a>
-            </div>
+                <a href="/gioi-thieu" class="flex flex-col items-center gap-1 py-1 px-3 hover:text-[#0f52ba]">
                     <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
                     <span>Về chúng tôi</span>
                 </a>
@@ -514,28 +563,40 @@
 
             <!-- 2. KHỐI DANH MỤC (Lấy động từ DB) -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
-                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                <div
+                    class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                     <div class="flex items-center gap-2 font-semibold text-[13px]">
                         <i class="fa-solid fa-bars-staggered text-xs"></i>
                         <span>Danh mục</span>
                     </div>
-                    <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200"></i>
+                    <i
+                        class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                 </div>
-                <div class="accordion-content hidden divide-y divide-[#f8fafc]">
-                    <a href="/" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                <div class="accordion-content divide-y divide-[#f8fafc]">
+                    {% set is_all_active = not current_filters or not current_filters.category %}
+                    <a href="/"
+                        class="flex items-center justify-between px-3 py-2 transition group {% if is_all_active %}bg-[#eaf2fc]{% else %}hover:bg-[#f1f6fd]{% endif %}">
                         <div class="flex items-center gap-2.5">
                             <i class="fa-solid fa-briefcase text-[#1256bb] text-xs w-4 text-center"></i>
-                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">Tất cả việc làm</span>
+                            <span
+                                class="text-[12px] {% if is_all_active %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">Tất
+                                cả việc làm</span>
                         </div>
-                        <span class="badge-count">{{ stats.total_jobs or 0 }}</span>
+                        <span class="badge-count {% if is_all_active %}!text-[#1256bb] font-bold{% endif %}">{{
+                            stats.total_jobs or 0 }}</span>
                     </a>
                     {% for cat in categories %}
-                    <a href="/?category={{ cat.slug }}" class="flex items-center justify-between px-3 py-2 hover:bg-[#f1f6fd] transition group">
+                    {% set is_active = (current_filters and current_filters.category == cat.slug) %}
+                    <a href="/?category={{ cat.slug }}"
+                        class="flex items-center justify-between px-3 py-2 transition group {% if is_active %}bg-[#eaf2fc]{% else %}hover:bg-[#f1f6fd]{% endif %}">
                         <div class="flex items-center gap-2.5">
                             <i class="{{ cat.icon or 'fa-solid fa-tag' }} text-[#1256bb] text-xs w-4 text-center"></i>
-                            <span class="text-[12px] text-[#334155] font-medium group-hover:text-[#1256bb]">{{ cat.name }}</span>
+                            <span
+                                class="text-[12px] {% if is_active %}text-[#1256bb] font-bold{% else %}text-[#334155] font-medium group-hover:text-[#1256bb]{% endif %}">{{
+                                cat.name }}</span>
                         </div>
-                        <span class="badge-count">{{ cat.job_count or 0 }}</span>
+                        <span class="badge-count {% if is_active %}!text-[#1256bb] font-bold{% endif %}">{{
+                            cat.job_count or 0 }}</span>
                     </a>
                     {% endfor %}
                 </div>
@@ -543,7 +604,8 @@
 
             <!-- 3. KHỐI BỘ LỌC TÌM KIẾM -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
-                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                <div
+                    class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                     <div class="flex items-center gap-2 font-semibold text-[13px]">
                         <i class="fa-solid fa-filter text-xs"></i>
                         <span>Bộ lọc tìm kiếm</span>
@@ -552,42 +614,50 @@
                 </div>
                 <div class="accordion-content hidden p-3 space-y-3">
                     <div>
-                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Khu vực</label>
-                        <select id="mobile-filter-location-select" class="w-full text-[12px] bg-[#f8fafc] border border-[#cbd5e1] rounded px-2 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] cursor-pointer">
-                            <option value="" {% if not current_filters or not current_filters.location %}selected{% endif %}>Tất cả khu vực tại Huế</option>
-                            <option value="bo-nam" {% if current_filters and current_filters.location == 'bo-nam' %}selected{% endif %}>Bờ Nam (Phú Nhuận, An Cựu...)</option>
-                            <option value="bo-bac" {% if current_filters and current_filters.location == 'bo-bac' %}selected{% endif %}>Bờ Bắc (Thuận Thành, Tây Lộc...)</option>
-                            <option value="truong-bia" {% if current_filters and current_filters.location == 'truong-bia' %}selected{% endif %}>Làng Đại học (Trường Bia, An Tây)</option>
-                            <option value="pho-tay" {% if current_filters and current_filters.location == 'pho-tay' %}selected{% endif %}>Phố Tây (Chu Văn An, Võ Thị Sáu)</option>
-                            <option value="huong-thuy" {% if current_filters and current_filters.location == 'huong-thuy' %}selected{% endif %}>Thị xã Hương Thủy</option>
-                            <option value="huong-tra" {% if current_filters and current_filters.location == 'huong-tra' %}selected{% endif %}>Thị xã Hương Trà</option>
+                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Khu
+                            vực</label>
+                        <select id="mobile-filter-location-select"
+                            class="w-full text-[12px] bg-[#f8fafc] border border-[#cbd5e1] rounded px-2 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] cursor-pointer">
+                            <option value="" {% if not current_filters or not current_filters.location %}selected{%
+                                endif %}>Tất cả khu vực tại Huế</option>
+                            <option value="bo-nam" {% if current_filters and current_filters.location=='bo-nam'
+                                %}selected{% endif %}>Bờ Nam (Phú Nhuận, An Cựu...)</option>
+                            <option value="bo-bac" {% if current_filters and current_filters.location=='bo-bac'
+                                %}selected{% endif %}>Bờ Bắc (Thuận Thành, Tây Lộc...)</option>
+                            <option value="truong-bia" {% if current_filters and current_filters.location=='truong-bia'
+                                %}selected{% endif %}>Làng Đại học (Trường Bia, An Tây)</option>
+                            <option value="pho-tay" {% if current_filters and current_filters.location=='pho-tay'
+                                %}selected{% endif %}>Phố Tây (Chu Văn An, Võ Thị Sáu)</option>
+                            <option value="huong-thuy" {% if current_filters and current_filters.location=='huong-thuy'
+                                %}selected{% endif %}>Thị xã Hương Thủy</option>
+                            <option value="huong-tra" {% if current_filters and current_filters.location=='huong-tra'
+                                %}selected{% endif %}>Thị xã Hương Trà</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Buổi làm việc</label>
-                        <select id="mobile-filter-shift-select" class="w-full text-[12px] bg-[#f8fafc] border border-[#cbd5e1] rounded px-2 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] cursor-pointer">
-                            <option value="" {% if not current_filters or not current_filters.shift %}selected{% endif %}>Tất cả buổi</option>
-                            <option value="sang" {% if current_filters and current_filters.shift == 'sang' %}selected{% endif %}>Buổi sáng</option>
-                            <option value="trua" {% if current_filters and current_filters.shift == 'trua' %}selected{% endif %}>Buổi trưa</option>
-                            <option value="toi" {% if current_filters and current_filters.shift == 'toi' %}selected{% endif %}>Buổi tối</option>
-                            <option value="ca-ngay" {% if current_filters and current_filters.shift == 'ca-ngay' %}selected{% endif %}>Cả ngày</option>
+                        <label class="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Buổi làm
+                            việc</label>
+                        <select id="mobile-filter-shift-select"
+                            class="w-full text-[12px] bg-[#f8fafc] border border-[#cbd5e1] rounded px-2 py-1.5 text-[#334155] focus:outline-none focus:border-[#1256bb] cursor-pointer">
+                            <option value="" {% if not current_filters or not current_filters.shift %}selected{% endif
+                                %}>Tất cả buổi</option>
+                            <option value="sang" {% if current_filters and current_filters.shift=='sang' %}selected{%
+                                endif %}>Buổi sáng</option>
+                            <option value="trua" {% if current_filters and current_filters.shift=='trua' %}selected{%
+                                endif %}>Buổi trưa</option>
+                            <option value="toi" {% if current_filters and current_filters.shift=='toi' %}selected{%
+                                endif %}>Buổi tối</option>
+                            <option value="ca-ngay" {% if current_filters and current_filters.shift=='ca-ngay'
+                                %}selected{% endif %}>Cả ngày</option>
                         </select>
-                    </div>
-                    <div class="pt-1 flex items-center justify-between">
-                        <span id="mobile-filter-status-text" class="text-[11px] text-[#64748b] hidden">
-                            <i class="fa-solid fa-check text-emerald-500 mr-1"></i>Đã lọc
-                        </span>
-                        <button id="mobile-reset-filter-btn" type="button" class="ml-auto text-[11.5px] text-[#64748b] hover:text-[#1256bb] hover:underline flex items-center gap-1 transition cursor-pointer" title="Đặt lại bộ lọc">
-                            <i class="fa-solid fa-rotate-left text-[10px]"></i>
-                            <span>Đặt lại</span>
-                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- 4. KHỐI NHÓM FACEBOOK NGUỒN (Lấy động từ DB) -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
-                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                <div
+                    class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                     <div class="flex items-center gap-2 font-semibold text-[13px]">
                         <i class="fa-brands fa-facebook text-xs"></i>
                         <span>Nhóm Facebook nguồn</span>
@@ -596,52 +666,38 @@
                 </div>
                 <div class="accordion-content hidden p-2 space-y-1">
                     {% for grp in groups.main %}
-                    <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
-                        <div class="flex items-center gap-2 min-w-0">
-                            {% if grp.avatar_type == 'letter' or grp.letter %}
-                            <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-[8px] font-bold flex-shrink-0" style="background-color: {{ grp.letter_bg or '#1e40af' }};">
-                                {{ grp.letter }}
-                            </div>
-                            {% elif grp.avatar %}
-                            <img src="{{ grp.avatar }}" alt="{{ grp.name }}" class="w-5 h-5 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                            {% else %}
-                            <div class="w-5 h-5 rounded-full bg-[#1256bb] flex items-center justify-center text-white text-[8px] font-bold flex-shrink-0">
-                                {{ grp.name[:2]|upper }}
-                            </div>
-                            {% endif %}
-                            <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{ grp.name }}</span>
-                        </div>
+                    <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
+                        <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{
+                            grp.name }}</span>
+                        <i
+                            class="fa-solid fa-arrow-up-right-from-square text-[9.5px] text-[#94a3b8] opacity-0 group-hover:opacity-100 transition flex-shrink-0 ml-1"></i>
                     </a>
                     {% endfor %}
 
                     <!-- Nhóm mở rộng trên mobile -->
                     {% if groups.extra %}
-                    <div id="mobile-extra-groups-container" class="hidden space-y-1 pt-1 border-t border-dashed border-[#e2e8f0]">
+                    <div id="mobile-extra-groups-container"
+                        class="hidden space-y-1 pt-1 border-t border-dashed border-[#e2e8f0]">
                         {% for grp in groups.extra %}
-                        <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
-                            <div class="flex items-center gap-2 min-w-0">
-                                {% if grp.avatar_type == 'letter' or grp.letter %}
-                                <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-[8px] font-bold flex-shrink-0" style="background-color: {{ grp.letter_bg or '#1e40af' }};">
-                                    {{ grp.letter }}
-                                </div>
-                                {% elif grp.avatar %}
-                                <img src="{{ grp.avatar }}" alt="{{ grp.name }}" class="w-5 h-5 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                                {% else %}
-                                <div class="w-5 h-5 rounded-full bg-[#1256bb] flex items-center justify-center text-white text-[8px] font-bold flex-shrink-0">
-                                    {{ grp.name[:2]|upper }}
-                                </div>
-                                {% endif %}
-                                <span class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{ grp.name }}</span>
-                            </div>
+                        <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-between p-1.5 hover:bg-[#f1f6fd] rounded transition group">
+                            <span
+                                class="text-[11.5px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{
+                                grp.name }}</span>
+                            <i
+                                class="fa-solid fa-arrow-up-right-from-square text-[9.5px] text-[#94a3b8] opacity-0 group-hover:opacity-100 transition flex-shrink-0 ml-1"></i>
                         </a>
                         {% endfor %}
                     </div>
 
                     <!-- Nút xem thêm mobile -->
                     <div class="pt-1.5 text-center border-t border-[#f1f5f9]">
-                        <button type="button" id="mobile-toggle-more-groups-btn" class="text-[11.5px] font-semibold text-[#1256bb] hover:underline inline-flex items-center gap-1 cursor-pointer py-0.5">
+                        <button type="button" id="mobile-toggle-more-groups-btn"
+                            class="text-[11.5px] font-semibold text-[#1256bb] hover:underline inline-flex items-center gap-1 cursor-pointer py-0.5">
                             <span id="mobile-toggle-groups-text">Xem thêm {{ groups.extra|length }} nhóm khác</span>
-                            <i id="mobile-toggle-groups-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform"></i>
+                            <i id="mobile-toggle-groups-icon"
+                                class="fa-solid fa-chevron-down text-[9px] transition-transform"></i>
                         </button>
                     </div>
                     {% endif %}
@@ -650,7 +706,8 @@
 
             <!-- 5. KHỐI THỐNG KÊ NHANH -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] overflow-hidden">
-                <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
+                <div
+                    class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                     <div class="flex items-center gap-2 font-semibold text-[13px]">
                         <i class="fa-solid fa-chart-simple text-xs"></i>
                         <span>Thống kê nhanh</span>
@@ -684,5 +741,5 @@
     <!-- Tiện ích tìm kiếm công việc thời gian thực (Live Search) -->
     <script src="../static/js/utils/search.js"></script>
 </body>
-</html>
 
+</html>
