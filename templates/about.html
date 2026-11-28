@@ -31,28 +31,9 @@
             }
         }
     </script>
-    <style>
-        body {
-            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #edf3f8;
-            color: #334155;
-            -webkit-font-smoothing: antialiased;
-        }
-        .curved-underline {
-            position: relative;
-            display: inline-block;
-        }
-        .curved-underline::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -6px;
-            width: 100%;
-            height: 6px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q50,0 100,8' stroke='%230f52ba' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom;
-            background-size: 100% 100%;
-        }
-    </style>
+    <!-- CSS dùng chung (Layout) & CSS riêng cho trang giới thiệu -->
+    <link rel="stylesheet" href="../static/css/layout.css">
+    <link rel="stylesheet" href="../static/css/about.css">
 </head>
 <body class="min-h-screen bg-[#edf3f8]">
 
@@ -66,7 +47,7 @@
             
             <!-- Left: Logo & Slogan + Nav links -->
             <div class="flex items-center">
-                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
+                <a href="/" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
                     <!-- Briefcase Logo Icon -->
                     <div class="flex-shrink-0">
                         <img src="../static/image/logo.png" alt="PartTime Hue Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs">
@@ -83,12 +64,12 @@
 
                 <!-- Navigation menu (desktop) -->
                 <nav class="hidden lg:flex items-center gap-4">
-                    <a href="index.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                    <a href="/" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-house text-[#0f52ba] text-xs"></i>
                         <span>Trang chủ</span>
                     </a>
                     <!-- Về chúng tôi (Active pill matching screenshot) -->
-                    <a href="about.html" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
+                    <a href="/gioi-thieu" class="flex items-center gap-2 px-4 py-1.5 bg-[#0f52ba] text-white rounded-full text-[13px] font-medium shadow-xs transition">
                         <i class="fa-solid fa-circle-info text-xs"></i>
                         <span>Về chúng tôi</span>
                     </a>
@@ -99,7 +80,7 @@
             <div class="flex items-center gap-2.5">
                 <!-- Desktop Search Bar -->
                 <div class="hidden lg:block w-[320px] md:max-w-[360px]">
-                    <form id="desktop-search-form" action="index.html" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                    <form id="desktop-search-form" action="/" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
                         <input 
                             id="desktop-search-input"
                             name="q"
@@ -382,12 +363,12 @@
             </div>
             <!-- Các mục liên kết nhanh -->
             <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
-                <a href="index.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="/" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-house text-[#1256bb] text-xs"></i>
                     <span>Trang chủ</span>
                 </a>
                 <span class="text-[#cbd5e1] select-none">•</span>
-                <a href="about.html" class="text-[#0f52ba] font-bold transition flex items-center gap-1.5">
+                <a href="/gioi-thieu" class="text-[#0f52ba] font-bold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
                     <span>Về chúng tôi</span>
                 </a>
@@ -420,7 +401,7 @@
         <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
             <!-- Tìm kiếm việc làm trên mobile -->
             <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
-                <form id="mobile-search-form" action="index.html" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                <form id="mobile-search-form" action="/" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
                     <input 
                         id="mobile-search-input"
                         name="q"
@@ -436,11 +417,11 @@
 
             <!-- Điều hướng nhanh -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
-                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
+                <a href="/" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
                     <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
                     <span>Trang chủ</span>
                 </a>
-                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-4 text-[#0f52ba] font-bold">
+                <a href="/gioi-thieu" class="flex flex-col items-center gap-1 py-1 px-4 text-[#0f52ba] font-bold">
                     <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
                     <span>Về chúng tôi</span>
                 </a>

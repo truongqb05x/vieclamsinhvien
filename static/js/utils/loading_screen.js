@@ -1,10 +1,11 @@
 /**
  * Loading Screen Utility - PartTime Hue
- * Chứa toàn bộ mã HTML, CSS và logic hiển thị màn hình tải trang giả lập khi vừa vào trang
+ * Hiển thị màn hình tải trang khi vừa truy cập.
+ * Logic: Chờ đến khi MỌI THỨ về file (window load) VÀ dữ liệu (API data) sẵn sàng thì mới ẩn.
+ * Hoàn toàn loại bỏ giả lập thời gian trễ tĩnh.
  */
 
 (function () {
-    // 1. Toàn bộ mã CSS của màn hình Loading
     const loadingStyles = `
     #app-loading-screen {
         position: fixed;
@@ -19,7 +20,7 @@
         align-items: center;
         justify-content: center;
         font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.5s ease;
+        transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s ease;
         user-select: none;
         -webkit-user-select: none;
     }
@@ -38,13 +39,13 @@
         padding: 24px;
         max-width: 420px;
         width: 90%;
-        animation: loadingFadeIn 0.5s ease-out forwards;
+        animation: loadingFadeIn 0.3s ease-out forwards;
     }
 
     @keyframes loadingFadeIn {
         from {
             opacity: 0;
-            transform: translateY(12px) scale(0.97);
+            transform: translateY(8px) scale(0.98);
         }
         to {
             opacity: 1;
@@ -69,7 +70,7 @@
         border: 2.5px solid transparent;
         border-top-color: #1256bb;
         border-right-color: #38bdf8;
-        animation: loadingSpin 1.3s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
+        animation: loadingSpin 1s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite;
     }
 
     .loading-logo-pulse {
@@ -77,7 +78,7 @@
         inset: 0;
         border-radius: 50%;
         background: rgba(18, 86, 187, 0.08);
-        animation: loadingPulse 1.8s ease-in-out infinite;
+        animation: loadingPulse 1.5s ease-in-out infinite;
     }
 
     @keyframes loadingSpin {
@@ -94,12 +95,6 @@
         position: relative;
         z-index: 2;
         filter: drop-shadow(0 6px 16px rgba(15, 82, 186, 0.28));
-        animation: loadingFloat 2.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes loadingFloat {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(-4px); }
     }
 
     .loading-brand-title {
@@ -120,13 +115,10 @@
     }
     `;
 
-    // 2. Toàn bộ mã HTML của màn hình Loading (tối giản, không có text chạy qua lại)
     function createLoadingHTML() {
         return `
         <div id="app-loading-screen" role="dialog" aria-modal="true" aria-label="Đang tải trang">
             <div class="loading-content-box">
-                
-                <!-- Logo & Hiệu ứng sóng/vòng xoay -->
                 <div class="loading-logo-wrapper">
                     <div class="loading-logo-ring"></div>
                     <div class="loading-logo-pulse"></div>
@@ -134,30 +126,54 @@
                         <img src="../static/image/logo.png" alt="PartTime Hue Logo" class="w-12 h-12 object-contain drop-shadow-md">
                     </div>
                 </div>
-
-                <!-- Tên thương hiệu & Khẩu hiệu cố định -->
                 <h1 class="loading-brand-title">PartTime Hue</h1>
                 <p class="loading-brand-subtitle">Kho việc làm sinh viên Huế</p>
-
             </div>
         </div>
         `;
     }
 
-    // 3. Hàm kích hoạt màn hình loading
-    function initLoadingScreen(options) {
+    let isPageLoaded = (document.readyState === 'complete');
+    let isDataReady = false;
+    let isHidden = false;
+
+    function checkAndHide() {
+        if (isPageLoaded && isDataReady && !isHidden) {
+            isHidden = true;
+            const el = document.getElementById('app-loading-screen');
+            if (el) {
+                el.classList.add('loading-hidden');
+                setTimeout(() => {
+                    el.remove();
+                    const style = document.getElementById('loading-screen-styles');
+                    if (style) style.remove();
+                }, 400);
+            }
+        }
+    }
+
+    // 1. Khi toàn bộ file, tài nguyên hình ảnh, css, scripts tải xong
+    if (document.readyState === 'complete') {
+        isPageLoaded = true;
+    } else {
+        window.addEventListener('load', function () {
+            isPageLoaded = true;
+            checkAndHide();
+        });
+    }
+
+    // 2. Hàm kích hoạt màn hình loading
+    function initLoadingScreen() {
         if (typeof document === 'undefined') return;
         if (document.getElementById('app-loading-screen')) return;
 
-        const duration = (options && options.duration) ? options.duration : 2000;
-
-        // A. Chèn CSS vào thẻ <head>
+        // Chèn CSS
         const styleTag = document.createElement('style');
         styleTag.id = 'loading-screen-styles';
         styleTag.textContent = loadingStyles;
         document.head.appendChild(styleTag);
 
-        // B. Chèn HTML vào đầu thẻ <body>
+        // Chèn HTML
         const divWrapper = document.createElement('div');
         divWrapper.innerHTML = createLoadingHTML();
         const loadingScreenEl = divWrapper.firstElementChild;
@@ -170,20 +186,33 @@
             });
         }
 
-        // C. Sau 5 giây thì ẩn mờ dần và giải phóng bộ nhớ
+        // Fallback an toàn (phòng trường hợp mất mạng hoặc lỗi không gọi được API thì vẫn hiển thị nội dung)
         setTimeout(() => {
-            if (loadingScreenEl) {
-                loadingScreenEl.classList.add('loading-hidden');
-                setTimeout(() => {
-                    loadingScreenEl.remove();
-                    styleTag.remove();
-                }, 550);
+            if (!isHidden) {
+                isPageLoaded = true;
+                isDataReady = true;
+                checkAndHide();
             }
-        }, duration);
+        }, 5000);
     }
 
-    // Gắn vào window an toàn, không trùng lặp định danh
-    if (typeof window !== 'undefined') {
-        window.initLoadingScreen = initLoadingScreen;
+    // 3. Hàm gọi khi dữ liệu từ database đã tải xong
+    function markDataReady() {
+        isDataReady = true;
+        checkAndHide();
     }
+
+    function hideLoadingScreen() {
+        isPageLoaded = true;
+        isDataReady = true;
+        checkAndHide();
+    }
+
+    // Gắn vào window
+    window.initLoadingScreen = initLoadingScreen;
+    window.markDataReady = markDataReady;
+    window.hideLoadingScreen = hideLoadingScreen;
+
+    // Tự động khởi chạy ngay khi script được nạp
+    initLoadingScreen();
 })();

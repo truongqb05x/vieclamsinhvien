@@ -1,0 +1,35 @@
+/**
+ * Layout & Common Styles - PartTime Hue
+ * Dùng chung cho toàn bộ các trang (Trang chủ, Chi tiết việc làm, Về chúng tôi)
+ */
+
+body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #edf3f8;
+    color: #334155;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Badge số lượng danh mục (Định dạng text số gọn gàng, không nền) */
+.badge-count {
+    background-color: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+    transition: color 0.15s ease;
+}
+
+.group:hover .badge-count {
+    color: #1256bb;
+}
+
+/* Ẩn thanh cuộn nhưng vẫn cuộn được nội dung */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}

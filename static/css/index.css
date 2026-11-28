@@ -1,0 +1,24 @@
+/**
+ * Index Page Styles - PartTime Hue
+ * Định dạng riêng cho trang chủ danh sách việc làm
+ */
+
+/* Tương tác khi di chuột qua từng thẻ công việc */
+.job-item {
+    transition: background-color 0.15s ease;
+}
+
+.job-item:hover {
+    background-color: #f8fafc;
+}
+
+/* Badge mức lương công việc */
+.salary-badge {
+    background-color: #dcfce7;
+    color: #166534;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}

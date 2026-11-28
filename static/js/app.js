@@ -1,11 +1,14 @@
 /**
  * PartTime Hue - Application Main Script (app.js)
- * Tích hợp tiện ích loading_screen và điều phối ứng dụng
+ * Khởi tạo ứng dụng & đồng bộ loading screen
  */
 
 (function () {
-    // Khởi chạy màn hình Loading Screen
-    if (typeof window !== 'undefined' && typeof window.initLoadingScreen === 'function') {
-        window.initLoadingScreen({ duration: 2000 });
-    }
+    // Nếu trang tĩnh (như about) không có dữ liệu động, tự động đánh dấu sẵn sàng khi window load
+    window.addEventListener('load', function () {
+        const isDynamicPage = document.getElementById('job-list-container') || document.getElementById('job-detail-title');
+        if (!isDynamicPage && typeof window.markDataReady === 'function') {
+            window.markDataReady();
+        }
+    });
 })();

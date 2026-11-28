@@ -32,29 +32,9 @@
             }
         }
     </script>
-    <style>
-        body {
-            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #edf3f8;
-            color: #334155;
-            -webkit-font-smoothing: antialiased;
-        }
-        .badge-count {
-            background-color: #eaf2fc;
-            color: #1256bb;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 1px 7px;
-            border-radius: 9999px;
-        }
-        .scrollbar-none::-webkit-scrollbar {
-            display: none;
-        }
-        .scrollbar-none {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+    <!-- CSS dùng chung (Layout) & CSS riêng cho trang chi tiết -->
+    <link rel="stylesheet" href="../static/css/layout.css">
+    <link rel="stylesheet" href="../static/css/detail.css">
 </head>
 <body class="min-h-screen bg-[#edf3f8]">
 
@@ -69,7 +49,7 @@
             
             <!-- Left: Logo & Slogan + Nav links -->
             <div class="flex items-center">
-                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
+                <a href="/" class="flex items-center gap-2.5 sm:gap-3 no-underline pr-2 sm:pr-4">
                     <div class="flex-shrink-0">
                         <img src="../static/image/logo.png" alt="PartTime Hue Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs">
                     </div>
@@ -85,11 +65,11 @@
 
                 <!-- Nav Menu links -->
                 <nav class="hidden lg:flex items-center gap-4">
-                    <a href="index.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                    <a href="/" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-house text-[#0f52ba] text-xs"></i>
                         <span>Trang chủ</span>
                     </a>
-                    <a href="about.html" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
+                    <a href="/gioi-thieu" class="flex items-center gap-2 text-[#1e293b] hover:text-[#0f52ba] px-3 py-1.5 rounded-full text-[13px] font-medium transition">
                         <i class="fa-solid fa-circle-info text-[#0f52ba] text-[13px]"></i>
                         <span>Về chúng tôi</span>
                     </a>
@@ -100,7 +80,7 @@
             <div class="flex items-center gap-2.5">
                 <!-- Desktop Search Bar -->
                 <div class="hidden lg:block w-[320px] md:max-w-[360px]">
-                    <form id="desktop-search-form" action="index.html" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
+                    <form id="desktop-search-form" action="/" method="GET" class="relative flex items-center bg-white border border-[#bfd8f5] rounded-full overflow-hidden shadow-xs focus-within:border-[#0f52ba] transition">
                         <input 
                             id="desktop-search-input"
                             name="q"
@@ -140,52 +120,29 @@
                         <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                     </div>
                     <div class="accordion-content divide-y divide-[#f8fafc]">
-                        <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+                        <!-- Tất cả việc làm -->
+                        <a href="/" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
                             <div class="flex items-center gap-2.5">
                                 <i class="fa-solid fa-briefcase text-[#1256bb] text-[13px] w-4 text-center"></i>
                                 <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Tất cả việc làm</span>
                             </div>
-                            <span class="badge-count">1.2k</span>
+                            <span class="badge-count">{{ stats.total_jobs or 0 }}</span>
                         </a>
-                        <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
+
+                        <!-- Danh mục lấy động từ Database -->
+                        {% for cat in categories %}
+                        <a href="/?category={{ cat.slug }}" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
                             <div class="flex items-center gap-2.5">
-                                <i class="fa-brands fa-facebook-f text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Part-time</span>
+                                <i class="{{ cat.icon or 'fa-solid fa-tag' }} text-[#1256bb] text-[13px] w-4 text-center"></i>
+                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">{{ cat.name }}</span>
                             </div>
-                            <span class="badge-count">732</span>
+                            <span class="badge-count">{{ cat.job_count or 0 }}</span>
                         </a>
-                        <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
-                            <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-graduation-cap text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Full-time (thực tập)</span>
-                            </div>
-                            <span class="badge-count">284</span>
-                        </a>
-                        <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
-                            <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-chalkboard-user text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Gia sư - Trợ giảng</span>
-                            </div>
-                            <span class="badge-count">176</span>
-                        </a>
-                        <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
-                            <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-basket-shopping text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Bán hàng - CSKH</span>
-                            </div>
-                            <span class="badge-count">124</span>
-                        </a>
-                        <a href="index.html" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#f1f6fd] transition group">
-                            <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-life-ring text-[#1256bb] text-[13px] w-4 text-center"></i>
-                                <span class="text-[12.5px] text-[#334155] font-medium group-hover:text-[#1256bb]">Khác</span>
-                            </div>
-                            <span class="badge-count">92</span>
-                        </a>
+                        {% endfor %}
                     </div>
                 </div>
 
-                <!-- Box 2: Nhóm Facebook nguồn -->
+                <!-- Box 2: Nhóm Facebook nguồn (Lấy động từ Database) -->
                 <div class="bg-white rounded-lg shadow-sm border border-[#e2e8f0] overflow-hidden">
                     <div class="accordion-header bg-[#1256bb] text-white px-3.5 py-2.5 flex items-center justify-between cursor-pointer select-none hover:bg-[#0e4da8] transition">
                         <div class="flex items-center gap-2.5 font-semibold text-[13.5px]">
@@ -195,78 +152,56 @@
                         <i class="fa-solid fa-chevron-down accordion-icon text-xs transition-transform duration-200 rotate-180"></i>
                     </div>
                     <div class="accordion-content p-2 space-y-1">
-                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
+                        {% for grp in groups.main %}
+                        <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=80&h=80&fit=crop" alt="Việc Làm Sinh Viên Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Sinh Viên Huế</span>
+                                {% if grp.avatar_type == 'letter' or grp.letter %}
+                                <div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0" style="background-color: {{ grp.letter_bg or '#1e40af' }};">
+                                    {{ grp.letter }}
+                                </div>
+                                {% elif grp.avatar %}
+                                <img src="{{ grp.avatar }}" alt="{{ grp.name }}" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                {% else %}
+                                <div class="w-6 h-6 rounded-full bg-[#1256bb] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">
+                                    {{ grp.name[:2]|upper }}
+                                </div>
+                                {% endif %}
+                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{ grp.name }}</span>
                             </div>
-                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">12k+</span>
                         </a>
-                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=80&h=80&fit=crop" alt="Part-time Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Part-time Huế</span>
-                            </div>
-                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">8.7k+</span>
-                        </a>
-                        <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-6 h-6 rounded-full bg-[#1e40af] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">TD</div>
-                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Tuyển Dụng Sinh Viên Huế</span>
-                            </div>
-                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">6.3k+</span>
-                        </a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=80&h=80&fit=crop" alt="Việc Làm Thêm - Huế" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
-                                <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Thêm - Huế</span>
-                            </div>
-                            <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">5.9k+</span>
-                        </a>
+                        {% endfor %}
 
-                        <!-- Nhóm mở rộng khi nhấn xem thêm (mặc định ẩn) -->
+                        <!-- Nhóm mở rộng khi nhấn xem thêm -->
+                        {% if groups.extra %}
                         <div id="extra-groups-container" class="hidden space-y-1 pt-1 border-t border-dashed border-[#e2e8f0]">
-                            <!-- Group 5 -->
-                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
+                            {% for grp in groups.extra %}
+                            <a href="{{ grp.link or '#' }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-6 h-6 rounded-full bg-[#059669] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">GS</div>
-                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Gia Sư Sư Phạm Huế</span>
+                                    {% if grp.avatar_type == 'letter' or grp.letter %}
+                                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0" style="background-color: {{ grp.letter_bg or '#1e40af' }};">
+                                        {{ grp.letter }}
+                                    </div>
+                                    {% elif grp.avatar %}
+                                    <img src="{{ grp.avatar }}" alt="{{ grp.name }}" class="w-6 h-6 rounded-full object-cover flex-shrink-0 border border-slate-200">
+                                    {% else %}
+                                    <div class="w-6 h-6 rounded-full bg-[#1256bb] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">
+                                        {{ grp.name[:2]|upper }}
+                                    </div>
+                                    {% endif %}
+                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">{{ grp.name }}</span>
                                 </div>
-                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">4.8k+</span>
                             </a>
-                            <!-- Group 6 -->
-                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-6 h-6 rounded-full bg-[#d97706] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">CF</div>
-                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Tuyển Dụng Cafe & Nhà Hàng</span>
-                                </div>
-                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">4.2k+</span>
-                            </a>
-                            <!-- Group 7 -->
-                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-6 h-6 rounded-full bg-[#7c3aed] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">SK</div>
-                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">PG - PB & Sự Kiện Cố Đô</span>
-                                </div>
-                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">3.6k+</span>
-                            </a>
-                            <!-- Group 8 -->
-                            <a href="#" class="flex items-center justify-between p-2 hover:bg-[#f1f6fd] rounded-md transition group animate-fade-in">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-6 h-6 rounded-full bg-[#0284c7] flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0">OL</div>
-                                    <span class="text-[12px] font-medium text-[#334155] group-hover:text-[#1256bb] truncate">Việc Làm Online Sinh Viên</span>
-                                </div>
-                                <span class="text-[10.5px] text-[#64748b] font-medium bg-[#f1f5f9] px-1.5 py-0.5 rounded flex-shrink-0">3.1k+</span>
-                            </a>
+                            {% endfor %}
                         </div>
 
-                        <!-- Nút bấm giả lập Xem thêm nhóm -->
+                        <!-- Nút bấm Xem thêm nhóm -->
                         <div class="pt-2 text-center border-t border-[#f1f5f9]">
                             <button type="button" id="toggle-more-groups-btn" class="text-[12px] font-semibold text-[#1256bb] hover:text-[#0c4399] hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1 px-2 rounded transition active:scale-95">
-                                <span id="toggle-groups-text">Xem thêm 4 nhóm khác</span>
+                                <span id="toggle-groups-text">Xem thêm {{ groups.extra|length }} nhóm khác</span>
                                 <i id="toggle-groups-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
                             </button>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -277,7 +212,7 @@
                 
                 <!-- Thanh điều hướng Back -->
                 <div class="flex items-center justify-between gap-3">
-                    <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#cbd5e1] text-[12.5px] font-semibold text-[#334155] hover:text-[#1256bb] hover:border-[#1256bb] hover:bg-[#f8fafc] transition shadow-2xs">
+                    <a href="/" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-[#cbd5e1] text-[12.5px] font-semibold text-[#334155] hover:text-[#1256bb] hover:border-[#1256bb] hover:bg-[#f8fafc] transition shadow-2xs">
                         <i class="fa-solid fa-arrow-left text-xs"></i>
                         <span>Quay lại danh sách</span>
                     </a>
@@ -288,7 +223,7 @@
                     
                     <!-- Header Card: Ảnh thumbnail + Tiêu đề + Huy hiệu meta -->
                     <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-                        <img id="job-detail-img" src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop" alt="Thumbnail việc làm" class="w-full sm:w-44 h-40 sm:h-32 rounded-lg object-cover flex-shrink-0 border border-slate-200 shadow-xs cursor-pointer hover:opacity-90 active:scale-98 transition zoomable-img" title="Nhấn để xem ảnh phóng to">
+                        <img id="job-detail-image" src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&h=350&fit=crop" alt="Thumbnail việc làm" class="w-full sm:w-44 h-40 sm:h-32 rounded-lg object-cover flex-shrink-0 border border-slate-200 shadow-xs cursor-pointer hover:opacity-90 active:scale-98 transition zoomable-img" title="Nhấn để xem ảnh phóng to">
                         
                         <div class="min-w-0 flex-1">
                             <h1 id="job-detail-title" class="text-[18px] sm:text-[21px] font-bold text-[#1e293b] leading-tight">
@@ -489,7 +424,7 @@
                     <!-- Danh sách việc làm tương tự -->
                     <div class="divide-y divide-[#f8fafc]">
                         <!-- Job 1 -->
-                        <a href="detail.html?id=1" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
+                        <a href="/chi-tiet-viec-lam/1" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=80&h=80&fit=crop" alt="Cộng tác viên nhập liệu" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-slate-200">
                                 <div class="min-w-0">
@@ -502,7 +437,7 @@
                         </a>
 
                         <!-- Job 2 -->
-                        <a href="detail.html?id=2" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
+                        <a href="/chi-tiet-viec-lam/2" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=80&h=80&fit=crop" alt="Tuyển nhân viên phục vụ" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-slate-200">
                                 <div class="min-w-0">
@@ -515,7 +450,7 @@
                         </a>
 
                         <!-- Job 3 -->
-                        <a href="detail.html?id=3" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
+                        <a href="/chi-tiet-viec-lam/3" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=80&h=80&fit=crop" alt="Gia sư Toán" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-slate-200">
                                 <div class="min-w-0">
@@ -528,7 +463,7 @@
                         </a>
 
                         <!-- Job 4 -->
-                        <a href="detail.html?id=1" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
+                        <a href="/chi-tiet-viec-lam/1" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=80&h=80&fit=crop" alt="Bán hàng online" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-slate-200">
                                 <div class="min-w-0">
@@ -541,7 +476,7 @@
                         </a>
 
                         <!-- Job 5 -->
-                        <a href="detail.html?id=2" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
+                        <a href="/chi-tiet-viec-lam/2" class="p-3 hover:bg-[#f1f6fd] transition flex items-center justify-between gap-2.5 group">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=80&h=80&fit=crop" alt="Cộng tác viên viết bài" class="w-10 h-10 rounded-full object-cover flex-shrink-0 border border-slate-200">
                                 <div class="min-w-0">
@@ -556,7 +491,7 @@
 
                     <!-- Bottom Xem thêm -->
                     <div class="p-2.5 text-center border-t border-[#f1f5f9] bg-[#fbfcfe]">
-                        <a href="index.html" class="text-[12px] font-semibold text-[#1256bb] hover:underline inline-flex items-center gap-1">
+                        <a href="/" class="text-[12px] font-semibold text-[#1256bb] hover:underline inline-flex items-center gap-1">
                             <span>Xem thêm</span>
                             <span>&rarr;</span>
                         </a>
@@ -576,12 +511,12 @@
             </div>
             <!-- Các mục liên kết nhanh -->
             <div class="flex items-center justify-center gap-3 sm:gap-4 text-[12px] flex-wrap">
-                <a href="index.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="/" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-house text-[#1256bb] text-xs"></i>
                     <span>Trang chủ</span>
                 </a>
                 <span class="text-[#cbd5e1] select-none">•</span>
-                <a href="about.html" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
+                <a href="/gioi-thieu" class="text-[#64748b] hover:text-[#1256bb] transition flex items-center gap-1.5 font-medium">
                     <i class="fa-solid fa-circle-info text-[#1256bb] text-xs"></i>
                     <span>Về chúng tôi</span>
                 </a>
@@ -613,7 +548,7 @@
         <!-- Nội dung cuộn bên trong Drawer -->
         <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
             <div class="bg-white rounded-lg shadow-xs border border-[#bfd8f5] overflow-hidden p-1">
-                <form id="mobile-search-form" action="index.html" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
+                <form id="mobile-search-form" action="/" method="GET" class="relative flex items-center bg-[#f8fafc] rounded-md overflow-hidden">
                     <input 
                         id="mobile-search-input"
                         name="q"
@@ -629,11 +564,11 @@
 
             <!-- Điều hướng nhanh -->
             <div class="bg-white rounded-lg shadow-xs border border-[#e2e8f0] p-2 flex items-center justify-around text-[12px] font-medium text-[#1e293b]">
-                <a href="index.html" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
+                <a href="/" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
                     <i class="fa-solid fa-house text-[#0f52ba] text-sm"></i>
                     <span>Trang chủ</span>
                 </a>
-                <a href="about.html" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
+                <a href="/gioi-thieu" class="flex flex-col items-center gap-1 py-1 px-4 hover:text-[#0f52ba]">
                     <i class="fa-solid fa-circle-info text-[#0f52ba] text-sm"></i>
                     <span>Về chúng tôi</span>
                 </a>

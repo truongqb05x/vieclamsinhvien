@@ -1,0 +1,9 @@
+/**
+ * Job Detail Page Styles - PartTime Hue
+ * Định dạng riêng cho trang chi tiết công việc
+ */
+
+/* Ảnh có thể phóng to modal */
+.zoomable-img {
+    cursor: pointer;
+}
